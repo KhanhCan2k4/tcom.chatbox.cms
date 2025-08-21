@@ -21,7 +21,7 @@ export default function AdminLayout({
         className="flex-1 overflow-y-auto 
                       bg-white dark:bg-gray-800 
                       text-gray-900 dark:text-gray-100 
-                      transition-colors duration-300 py-6 px-4"
+                      transition-colors duration-300 py-6 px-6"
       >
         {children}
       </div>
