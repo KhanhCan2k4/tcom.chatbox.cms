@@ -7,12 +7,12 @@ export default function SidebarLeft() {
   const dataMenu = [
     { name: "Home", icon: <Icons.IoGrid size={20} />, href: URLS.HOME },
     {
-      name: "Chat",
+      name: "Chats",
       icon: <Icons.IoChatbubbleEllipsesOutline size={20} />,
-      href: URLS.CHAT,
+      href: URLS.CHATS,
     },
     {
-      name: "Document",
+      name: "Documents",
       icon: <Icons.IoDocumentsOutline size={20} />,
       href: URLS.DOCUMENTS,
     },
@@ -20,7 +20,7 @@ export default function SidebarLeft() {
   ];
 
   return (
-    <aside className="w-full h-screen bg-white dark:bg-gray-900 flex flex-col justify-start pr-3">
+    <aside className="w-full h-screen flex flex-col">
       <div className="flex flex-col items-center py-6">
         <img
           src="https://i.pravatar.cc/150?img=3"
@@ -46,15 +46,13 @@ export default function SidebarLeft() {
         ))}
       </nav>
 
-      <div className="px-6 py-16">
-        <Link
-          to={URLS.LOGOUT}
-          className="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-red-500 transition"
-        >
-          <Icons.IoLogOutOutline size={20} />
-          Log Out
-        </Link>
-      </div>
+      <Link
+        to={URLS.LOGOUT}
+        className="border-t border-gray-300 dark:border-gray-700 flex cursor-pointerflex items-center gap-3 px-3 py-6 text-sm font-bold text-gray-600 dark:text-gray-300 hover:text-red-500 transition"
+      >
+        <Icons.IoLogOutOutline size={24} />
+        Log Out
+      </Link>
     </aside>
   );
 }

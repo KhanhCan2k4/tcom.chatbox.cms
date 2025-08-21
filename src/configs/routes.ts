@@ -21,7 +21,7 @@ export const privateRoutes = [
     child: null,
   },
   {
-    path: URLS.CHAT,
+    path: URLS.CHATS,
     element: ChatPage,
     layout: "main",
     child: null,

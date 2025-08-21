@@ -1,10 +1,11 @@
 const URLS = {
   HOME: "/home",
-  CHAT: "/chat",
+  CHATS: "/chats",
   DOCUMENTS: "/documents",
   USERS: "/users",
   LOGOUT: "/logout",
   LOGIN: "/login",
+  SETTING: "/setting",
 };
 
 export default URLS;
