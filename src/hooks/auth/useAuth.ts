@@ -10,13 +10,14 @@ export function useAuth() {
       const token = getToken();
       // if (!token) return null;
 
-      const res = await meApi();
+      // const res = await meApi();
 
-      if (res.status !== 200) {
-        removeToken();
-        return null;
-      }
-      return res.data;
+      // if (res.status !== 200) {
+      //   removeToken();
+      //   return null;
+      // }
+      // return res.data;
+      return null;
     },
   });
 

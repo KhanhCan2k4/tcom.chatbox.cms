@@ -1,11 +1,11 @@
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import React from "react";
 import { privateRoutes, publicRoutes } from "../configs/routes";
-import AuthLayout from "../components/layout/AuthLayout";
-import NotFound from "../pages/_NotFound";
+import AuthLayout from "../components/layout/auth-layout";
+import NotFound from "../pages/not-found";
 import ProtectedRoute from "./ProtectedRoute";
 import { useAuth } from "../hooks/auth/useAuth";
-import MainLayout from "../components/layout/MainLayout";
+import MainLayout from "../components/layout/main-layout";
 import UnProtectedRoute from "./UnProtectedRoute";
 export default function AppRouter() {
   const { isLoading } = useAuth();
@@ -54,11 +54,9 @@ export default function AppRouter() {
               key={index}
               path={route.path}
               element={
-                <ProtectedRoute>
-                  <Layout>
-                    <Element />
-                  </Layout>
-                </ProtectedRoute>
+                <Layout>
+                  <Element />
+                </Layout>
               }
             />
           );
