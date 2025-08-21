@@ -1,7 +1,3 @@
 export default function DocumentPage() {
-  return (
-    <div>
-      <h1>DocumentPage</h1>
-    </div>
-  );
+  return <div>DocumentPage</div>;
 }

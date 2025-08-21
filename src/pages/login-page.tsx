@@ -7,7 +7,6 @@ function LoginPage() {
       <h1 className="text-3xl font-semibold text-center dark:text-white">
         Welcome TCOM
       </h1>
-
       <form className="space-y-4">
         <Input type="email" placeholder="Email address" label="Email" />
         <Input

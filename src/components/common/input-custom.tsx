@@ -1,12 +1,10 @@
-"use client";
-
 import React from "react";
-interface TInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+interface IInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
 }
 
-const Input: React.FC<TInputProps> = ({
+const Input: React.FC<IInputProps> = ({
   label,
   error,
   className,

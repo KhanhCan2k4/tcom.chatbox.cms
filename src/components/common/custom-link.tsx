@@ -18,7 +18,6 @@ export default function LinkCustom({
 
   let baseStyle = "flex items-center gap-3 px-3 py-3 text-sm transition";
 
-  // Style theo loại link
   let variantStyle = "";
   if (variant === "sidebar") {
     variantStyle = `border-l-4 uppercase font-bold 

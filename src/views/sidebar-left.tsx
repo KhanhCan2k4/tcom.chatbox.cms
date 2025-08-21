@@ -1,21 +1,22 @@
 import { Link } from "react-router-dom";
 import Icons from "../constants/icons";
 import LinkCustom from "../components/common/custom-link";
+import URLS from "../constants/urls";
 
 export default function SidebarLeft() {
   const dataMenu = [
-    { name: "Home", icon: <Icons.IoGrid size={20} />, href: "/home" },
+    { name: "Home", icon: <Icons.IoGrid size={20} />, href: URLS.HOME },
     {
       name: "Chat",
       icon: <Icons.IoChatbubbleEllipsesOutline size={20} />,
-      href: "/chat",
+      href: URLS.CHAT,
     },
     {
       name: "Document",
       icon: <Icons.IoDocumentsOutline size={20} />,
-      href: "/document",
+      href: URLS.DOCUMENTS,
     },
-    { name: "Users", icon: <Icons.TbUsers size={20} />, href: "/users" },
+    { name: "Users", icon: <Icons.TbUsers size={20} />, href: URLS.USERS },
   ];
 
   return (
@@ -47,7 +48,7 @@ export default function SidebarLeft() {
 
       <div className="px-6 py-16">
         <Link
-          to="/logout"
+          to={URLS.LOGOUT}
           className="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-red-500 transition"
         >
           <Icons.IoLogOutOutline size={20} />

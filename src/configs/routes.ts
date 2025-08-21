@@ -1,3 +1,4 @@
+import URLS from "../constants/urls";
 import ChatPage from "../pages/chat-page";
 import DocumentPage from "../pages/document-page";
 import HomePage from "../pages/home-page";
@@ -14,25 +15,25 @@ export const publicRoutes = [
 
 export const privateRoutes = [
   {
-    path: "/home",
+    path: URLS.HOME,
     element: HomePage,
     layout: "main",
     child: null,
   },
   {
-    path: "/chat",
+    path: URLS.CHAT,
     element: ChatPage,
     layout: "main",
     child: null,
   },
   {
-    path: "/document",
+    path: URLS.DOCUMENTS,
     element: DocumentPage,
     layout: "main",
     child: null,
   },
   {
-    path: "/users",
+    path: URLS.USERS,
     element: UsersPage,
     layout: "main",
     child: null,
