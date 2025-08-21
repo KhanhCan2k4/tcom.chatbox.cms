@@ -1,0 +1,70 @@
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import React from "react";
+import { privateRoutes, publicRoutes } from "../configs/routes";
+import AuthLayout from "../components/layout/AuthLayout";
+import NotFound from "../pages/_NotFound";
+import ProtectedRoute from "./ProtectedRoute";
+import { useAuth } from "../hooks/auth/useAuth";
+import MainLayout from "../components/layout/MainLayout";
+import UnProtectedRoute from "./UnProtectedRoute";
+export default function AppRouter() {
+  const { isLoading } = useAuth();
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+  return (
+    <Router>
+      <Routes>
+        {publicRoutes.map((route, index) => {
+          let Layout: React.FC<{ children: React.ReactNode }> = ({
+            children,
+          }) => <>{children}</>;
+          if (route.layout === "auth") {
+            Layout = AuthLayout;
+          }
+          const Element = route.element;
+          return (
+            <Route
+              key={index}
+              path={route.path}
+              element={
+                <UnProtectedRoute>
+                  <Layout>
+                    <Element />
+                  </Layout>
+                </UnProtectedRoute>
+              }
+            />
+          );
+        })}
+
+        {privateRoutes.map((route, index) => {
+          let Layout: React.FC<{ children: React.ReactNode }> = ({
+            children,
+          }) => <>{children}</>;
+          if (route.layout === "auth") {
+            Layout = AuthLayout;
+          } else if (route.layout === "main") {
+            Layout = MainLayout;
+          }
+          const Element = route.element;
+          return (
+            <Route
+              key={index}
+              path={route.path}
+              element={
+                <ProtectedRoute>
+                  <Layout>
+                    <Element />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
+          );
+        })}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Router>
+  );
+}
