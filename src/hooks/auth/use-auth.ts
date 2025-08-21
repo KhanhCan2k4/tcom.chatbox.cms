@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getToken, removeToken, saveToken } from "../../utils/storage";
-import { loginApi, meApi } from "../../api/authApi";
+import { loginApi, meApi } from "../../api/auth-api";
 export function useAuth() {
   const queryClient = useQueryClient();
 
@@ -8,17 +8,17 @@ export function useAuth() {
     queryKey: ["authMe"],
     queryFn: async () => {
       const token = getToken();
-      // if (!token) return null;
+      if (!token) return null;
 
-      // const res = await meApi();
+      const res = await meApi();
 
-      // if (res.status !== 200) {
-      //   removeToken();
-      //   return null;
-      // }
-      // return res.data;
-      return null;
+      if (res.status !== 200) {
+        removeToken();
+        return null;
+      }
+      return res.data;
     },
+    retry: false,
   });
 
   const loginMutation = useMutation({

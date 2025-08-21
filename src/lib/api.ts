@@ -2,8 +2,8 @@ import axios from "axios";
 
 const api = axios.create({
   withCredentials: true,
-  baseURL: "http://localhost:5000/api",
-  timeout: 60000,
+  baseURL: `${import.meta.env.VITE_API_URL}/api`,
+  timeout: 5000,
   headers: {
     "Content-Type": "application/json",
   },
@@ -25,6 +25,9 @@ api.interceptors.response.use(
     return response;
   },
   async (error) => {
+    if (error.code === "ERR_NETWORK") {
+      alert("Please try again!");
+    }
     return Promise.reject(error);
   },
 );

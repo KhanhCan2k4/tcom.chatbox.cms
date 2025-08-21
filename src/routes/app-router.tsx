@@ -3,10 +3,10 @@ import React from "react";
 import { privateRoutes, publicRoutes } from "../configs/routes";
 import AuthLayout from "../components/layout/auth-layout";
 import NotFound from "../pages/not-found";
-import ProtectedRoute from "./ProtectedRoute";
-import { useAuth } from "../hooks/auth/useAuth";
+import ProtectedRoute from "./protected-route";
+import { useAuth } from "../hooks/auth/use-auth";
 import MainLayout from "../components/layout/main-layout";
-import UnProtectedRoute from "./UnProtectedRoute";
+import UnProtectedRoute from "./un-protected-route";
 export default function AppRouter() {
   const { isLoading } = useAuth();
 
