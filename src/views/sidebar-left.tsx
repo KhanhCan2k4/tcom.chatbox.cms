@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Icons from "../constants/icons";
-import LinkCustom from "../components/common/custom-link";
+import LinkCustom from "../components/common/link-custom";
 import URLS from "../constants/urls";
 
 export default function SidebarLeft() {

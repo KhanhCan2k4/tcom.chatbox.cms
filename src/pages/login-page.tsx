@@ -1,4 +1,4 @@
-import ButtonCustom from "../components/common/custom-button";
+import ButtonCustom from "../components/common/button-custom";
 import Input from "../components/common/input-custom";
 
 function LoginPage() {
