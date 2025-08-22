@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router";
 
-interface LinkCustomProps {
+interface ILinkCustomProps {
   href: string;
   icon?: React.ReactNode;
   label: string;
@@ -12,7 +12,7 @@ export default function LinkCustom({
   icon,
   label,
   variant,
-}: LinkCustomProps) {
+}: ILinkCustomProps) {
   const location = useLocation();
   const isActive = location.pathname === href;
 

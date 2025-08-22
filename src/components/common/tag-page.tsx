@@ -1,3 +1,5 @@
+import ButtonCustom from "./button-custom";
+
 interface IAction {
   label: string;
   onClick?: () => void;
@@ -24,18 +26,13 @@ export default function TagPageCustom({
         {actions && actions.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {actions.map((action, idx) => (
-              <button
-                key={idx}
+              <ButtonCustom
                 onClick={action.onClick}
-                className="px-3 py-1.5 text-sm rounded-md border cursor-pointer
-                           dark:border-gray-600 border-gray-300
-                           dark:bg-gray-800 bg-white
-                           dark:text-gray-200 text-gray-800
-                           hover:bg-gray-100 dark:hover:bg-gray-700 
-                           transition-colors"
-              >
-                {action.label}
-              </button>
+                label={action.label}
+                key={idx}
+                size="sm"
+                variant="outline"
+              />
             ))}
           </div>
         )}

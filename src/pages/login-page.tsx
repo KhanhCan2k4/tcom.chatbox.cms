@@ -3,7 +3,7 @@ import Input from "../components/common/input-custom";
 
 function LoginPage() {
   return (
-    <div className="w-full max-w-sm bg-white dark:bg-neutral-900 rounded-xl p-8 space-y-6">
+    <div className="w-full max-w-sm rounded-xl p-8 space-y-6">
       <h1 className="text-3xl font-semibold text-center dark:text-white">
         Welcome TCOM
       </h1>
@@ -14,7 +14,7 @@ function LoginPage() {
           placeholder="Enter your password"
           label="Password"
         />
-        <ButtonCustom label="Continue" variant="pill" />
+        <ButtonCustom label="Continue" variant="pill" size="lg" />
       </form>
     </div>
   );
