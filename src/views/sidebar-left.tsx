@@ -34,7 +34,7 @@ export default function SidebarLeft() {
         </p>
       </div>
 
-      <nav className="flex-1 flex flex-col gap-2">
+      <nav className="flex-1 flex flex-col gap-2 overflow-y-auto">
         {dataMenu.map((item, index) => (
           <LinkCustom
             key={index}
