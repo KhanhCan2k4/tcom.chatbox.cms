@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Icons from "../constants/icons";
-import LinkCustom from "../components/common/custom-link";
+import LinkCustom from "../components/common/link-custom";
 import URLS from "../constants/urls";
 
 export default function SidebarLeft() {
@@ -34,7 +34,7 @@ export default function SidebarLeft() {
         </p>
       </div>
 
-      <nav className="flex-1 flex flex-col gap-2">
+      <nav className="flex-1 flex flex-col gap-2 overflow-y-auto">
         {dataMenu.map((item, index) => (
           <LinkCustom
             key={index}

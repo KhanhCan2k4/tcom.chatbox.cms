@@ -1,4 +1,4 @@
-import LinkCustom from "../components/common/custom-link";
+import LinkCustom from "../components/common/link-custom";
 import Icons from "../constants/icons";
 import URLS from "../constants/urls";
 

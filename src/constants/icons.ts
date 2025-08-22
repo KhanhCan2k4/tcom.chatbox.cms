@@ -12,7 +12,9 @@ import {
   IoCalendarOutline,
   IoGrid,
   IoNotificationsOutline,
+  IoArrowUpOutline,
 } from "react-icons/io5";
+
 const Icons: any = {
   FcGoogle,
   FaGithub,
@@ -30,6 +32,7 @@ const Icons: any = {
   IoCalendarOutline,
   IoGrid,
   IoNotificationsOutline,
+  IoArrowUpOutline,
 };
 
 export default Icons;

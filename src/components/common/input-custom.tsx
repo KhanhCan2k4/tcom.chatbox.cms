@@ -1,10 +1,12 @@
+"use client";
+
 import React from "react";
 interface IInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
 }
 
-const Input: React.FC<IInputProps> = ({
+const InputCustom: React.FC<IInputProps> = ({
   label,
   error,
   className,
@@ -16,7 +18,7 @@ const Input: React.FC<IInputProps> = ({
         {...props}
         className={`peer w-full px-4 pt-5 pb-2 border rounded-full border-gray-300 
           dark:bg-neutral-800 dark:text-white 
-          focus:outline-none focus:ring focus:ring-blue-500 ${className}`}
+          focus:outline-none focus:ring-2 focus:border-transparent focus:ring-blue-500 ${className}`}
         placeholder=""
       />
       {label && (
@@ -45,4 +47,4 @@ const Input: React.FC<IInputProps> = ({
   );
 };
 
-export default Input;
+export default InputCustom;
