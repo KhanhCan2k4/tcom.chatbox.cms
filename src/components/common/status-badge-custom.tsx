@@ -4,6 +4,8 @@ type TStatusBadge = {
 
 export default function StatusBadgeCustom({ status }: TStatusBadge) {
   const colors: Record<string, string> = {
+    Active: "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-200",
+    Block: "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-200",
     Indexed:
       "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-200",
     Uploading:
