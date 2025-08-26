@@ -17,7 +17,7 @@ export default function TagPageCustom({
   actions,
 }: ITagPageCustomProps) {
   return (
-    <div className="flex justify-between items-stretch pb-4 border-b dark:border-gray-700 border-gray-300">
+    <div className="flex justify-between items-stretch pb-6 border-b dark:border-gray-700 border-gray-300">
       <div className="flex flex-col justify-between gap-3">
         <h2 className="text-xl font-semibold dark:text-gray-200 text-gray-900">
           {title}
@@ -43,7 +43,7 @@ export default function TagPageCustom({
           {subtitle.map((item, idx) => (
             <span
               key={idx}
-              className="px-3 py-1.5 text-sm rounded-md border 
+              className="px-3 py-1.5 text-sm rounded-md border min-w-20 text-center
                          dark:border-gray-600 border-gray-300
                          dark:bg-gray-800 bg-gray-100
                          dark:text-gray-300 text-gray-700"

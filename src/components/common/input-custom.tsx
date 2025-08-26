@@ -4,7 +4,7 @@ interface IInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
   sizes?: "sm" | "md" | "lg" | "xs";
-  bgColor?: "white" | "gray" | "blue" | "transparent"; // thêm lựa chọn
+  bgColor?: "white" | "gray" | "blue" | "transparent";
 }
 
 const sizeClasses: Record<string, string> = {
