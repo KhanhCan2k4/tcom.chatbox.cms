@@ -1,11 +1,5 @@
 import { Link, useLocation } from "react-router";
-
-interface ILinkCustomProps {
-  href: string;
-  icon?: React.ReactNode;
-  label?: string;
-  variant?: "sidebar" | "default";
-}
+import type { ILinkCustomProps } from "../../constants/interfaces";
 
 export default function LinkCustom({
   href,

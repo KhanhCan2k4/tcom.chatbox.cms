@@ -22,7 +22,7 @@ export default function ModalCustom({
 
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
-      <div className="bg-white rounded-xl shadow-lg w-[400px] p-6 space-y-4">
+      <div className="bg-white dark:bg-neutral-800 dark:text-white  rounded-xl shadow-lg w-[400px] p-6 space-y-4">
         <h2 className="text-lg font-semibold">{title}</h2>
         {description && <p className="text-sm text-gray-500">{description}</p>}
 

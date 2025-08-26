@@ -1,20 +1,11 @@
-import React from "react";
 import clsx from "clsx";
-
-type CheckboxVariant = "default" | "success" | "danger";
-
-interface CheckboxProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> {
-  variant?: CheckboxVariant;
-  checked?: boolean;
-  onChange?: React.ChangeEventHandler<HTMLInputElement>;
-}
+import type { ICheckboxProps } from "../../constants/interfaces";
 
 export default function CheckboxCustom({
   variant = "default",
   onChange,
   checked,
-}: CheckboxProps) {
+}: ICheckboxProps) {
   return (
     <>
       <label className="inline-flex items-center justify-center cursor-pointer">

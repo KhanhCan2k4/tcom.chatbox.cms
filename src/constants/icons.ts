@@ -20,6 +20,7 @@ import {
   MdKeyboardDoubleArrowRight,
 } from "react-icons/md";
 import { RiUserSettingsLine } from "react-icons/ri";
+import { DeleteIcon, DownloadIcon, ViewIcon } from "./svgs";
 
 const Icons: any = {
   FcGoogle,
@@ -43,6 +44,9 @@ const Icons: any = {
   MdKeyboardDoubleArrowLeft,
   MdKeyboardDoubleArrowRight,
   RiUserSettingsLine,
+  DownloadIcon,
+  DeleteIcon,
+  ViewIcon,
 };
 
 export default Icons;

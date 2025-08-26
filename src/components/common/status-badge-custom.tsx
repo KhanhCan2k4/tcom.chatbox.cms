@@ -1,6 +1,4 @@
-type TStatusBadge = {
-  status: "Indexed" | "Uploading" | "Error" | string;
-};
+import type { TStatusBadge } from "../../constants/types";
 
 export default function StatusBadgeCustom({ status }: TStatusBadge) {
   const colors: Record<string, string> = {

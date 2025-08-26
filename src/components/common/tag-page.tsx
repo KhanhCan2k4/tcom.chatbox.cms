@@ -1,8 +1,6 @@
-interface ITagPageCustomProps {
-  title: string;
-}
+import type { TTagPage } from "../../constants/types";
 
-export default function TagPageCustom({ title }: ITagPageCustomProps) {
+export default function TagPageCustom({ title }: TTagPage) {
   return (
     <div className="flex justify-between items-stretch pb-6 border-b dark:border-gray-700 border-gray-300">
       <div className="flex flex-col justify-between gap-3">

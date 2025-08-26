@@ -2,12 +2,7 @@ import { Link } from "react-router-dom";
 import Icons from "../constants/icons";
 import LinkCustom from "../components/common/link-custom";
 import URLS from "../constants/urls";
-
-interface ISidebarItem {
-  name: string;
-  icon?: React.ReactNode;
-  href: string;
-}
+import type { ISidebarItem } from "../constants/interfaces";
 
 export default function SidebarLeft({ items }: { items: ISidebarItem[] }) {
   return (

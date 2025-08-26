@@ -1,11 +1,6 @@
 import { FiLogOut } from "react-icons/fi";
 import LinkCustom from "../components/common/link-custom";
-
-interface ISidebarItem {
-  name: string;
-  icon?: React.ReactNode;
-  href: string;
-}
+import type { ISidebarItem } from "../constants/interfaces";
 
 export default function SidebarCollapsed({ items }: { items: ISidebarItem[] }) {
   return (

@@ -21,3 +21,25 @@ export type TDocumentTableState = {
   files: TFileItem[];
   setFiles: React.Dispatch<React.SetStateAction<TFileItem[]>>;
 };
+
+export type TCheckboxVariant = "default" | "success" | "danger";
+
+export type TAction = {
+  label: string;
+  onClick?: () => void;
+};
+
+export type TCard = {
+  title?: string;
+  actions?: TAction[];
+  children: React.ReactNode;
+  className?: string;
+};
+
+export type TStatusBadge = {
+  status: "Indexed" | "Uploading" | "Error" | string;
+};
+
+export type TTagPage = {
+  title: string;
+};
