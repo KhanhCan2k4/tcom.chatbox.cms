@@ -1,4 +1,4 @@
-import type { TCheckboxVariant } from "./types";
+import type { TButton, TCheckboxVariant } from "./types";
 
 export interface ICheckboxProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> {
@@ -26,4 +26,13 @@ export interface ISidebarItem {
   name: string;
   icon?: React.ReactNode;
   href: string;
+}
+
+export interface IModalProps {
+  title: string;
+  description?: string;
+  open: boolean;
+  onClose: () => void;
+  children?: React.ReactNode;
+  buttons?: TButton[];
 }

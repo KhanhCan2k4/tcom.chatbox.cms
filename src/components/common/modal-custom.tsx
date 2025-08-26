@@ -1,14 +1,5 @@
-import type { TButton } from "../../constants/types";
+import type { IModalProps } from "../../constants/interfaces";
 import ButtonCustom from "./button-custom";
-
-interface ModalProps {
-  title: string;
-  description?: string;
-  open: boolean;
-  onClose: () => void;
-  children?: React.ReactNode;
-  buttons?: TButton[];
-}
 
 export default function ModalCustom({
   title,
@@ -17,7 +8,7 @@ export default function ModalCustom({
   onClose,
   children,
   buttons = [],
-}: ModalProps) {
+}: IModalProps) {
   if (!open) return null;
 
   return (
