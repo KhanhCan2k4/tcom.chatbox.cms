@@ -1,4 +1,4 @@
-export const DownloadIcon = () => (
+export const DownloadIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
@@ -6,6 +6,7 @@ export const DownloadIcon = () => (
     strokeWidth={1.5}
     stroke="currentColor"
     className="size-5"
+    {...props}
   >
     <path
       strokeLinecap="round"
@@ -15,7 +16,7 @@ export const DownloadIcon = () => (
   </svg>
 );
 
-export const DeleteIcon = () => (
+export const DeleteIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
@@ -23,6 +24,7 @@ export const DeleteIcon = () => (
     strokeWidth={1.5}
     stroke="currentColor"
     className="size-5"
+    {...props}
   >
     <path
       strokeLinecap="round"
@@ -32,7 +34,7 @@ export const DeleteIcon = () => (
   </svg>
 );
 
-export const ViewIcon = () => (
+export const ViewIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
@@ -40,6 +42,7 @@ export const ViewIcon = () => (
     strokeWidth={1.5}
     stroke="currentColor"
     className="size-5"
+    {...props}
   >
     <path
       strokeLinecap="round"
@@ -54,13 +57,14 @@ export const ViewIcon = () => (
   </svg>
 );
 
-export const SearchIcon = () => (
+export const SearchIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
     fill="none"
     viewBox="0 0 24 24"
     stroke="currentColor"
+    {...props}
   >
     <path
       strokeLinecap="round"
