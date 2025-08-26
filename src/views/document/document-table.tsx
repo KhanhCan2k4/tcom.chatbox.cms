@@ -12,9 +12,11 @@ export default function DocumentTable({
 }: TDocumentTableState) {
   const [showModal, setShowModal] = useState(false);
   const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [deleteName, setDeleteName] = useState<string | null>("");
 
-  const openDeleteModal = (id: number) => {
+  const openDeleteModal = (id: number, name: string) => {
     setDeleteId(id);
+    setDeleteName(name);
     setShowModal(true);
   };
 
@@ -146,7 +148,7 @@ export default function DocumentTable({
                         />
                       </svg>
                     }
-                    onClick={() => openDeleteModal(f.id)}
+                    onClick={() => openDeleteModal(f.id, f.name)}
                   />
                 </td>
               </tr>
@@ -166,7 +168,7 @@ export default function DocumentTable({
       {showModal && (
         <ModalCustom
           title="Delete this document?"
-          description="Do you want to delete this document?"
+          description={`Do you want to delete this document ${deleteName}?`}
           open={showModal}
           onClose={() => setShowModal(false)}
           buttons={[
@@ -174,6 +176,7 @@ export default function DocumentTable({
               label: "Cancel",
               variant: "outline",
               onClick: () => setShowModal(false),
+              size: "sm",
             },
             {
               label: "OK",
@@ -182,6 +185,7 @@ export default function DocumentTable({
                 confirmDelete();
               },
               color: "red",
+              size: "sm",
             },
           ]}
         />

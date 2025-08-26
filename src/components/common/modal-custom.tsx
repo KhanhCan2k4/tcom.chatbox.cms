@@ -36,6 +36,8 @@ export default function ModalCustom({
               onClick={btn.onClick}
               label={btn.label}
               color={btn.color}
+              size={btn.size}
+              disabled={btn.disabled}
             />
           ))}
         </div>
