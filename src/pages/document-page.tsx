@@ -2,7 +2,6 @@ import { useState } from "react";
 import {
   ButtonCustom,
   CardCustom,
-  CheckboxCustom,
   StatCustom,
   StatusBadgeCustom,
   TagPageCustom,
@@ -37,26 +36,9 @@ export default function DocumentPage() {
     },
   ]);
 
-  const [selectedFiles, setSelectedFiles] = useState<number[]>([]);
-
-  const toggleSelect = (id: number) => {
-    setSelectedFiles((prev) =>
-      prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id],
-    );
-  };
-
-  const handleDelete = () => {
-    setFiles((prev) => prev.filter((f) => !selectedFiles.includes(f.id)));
-    setSelectedFiles([]);
-  };
-
   return (
     <div className="flex flex-col">
-      <TagPageCustom
-        title="Document Admin"
-        subtitle={["Upload", "Manage"]}
-        actions={[{ label: "Help" }]}
-      />
+      <TagPageCustom title="Document Admin" />
 
       <div className="flex-1 overflow-y-auto pt-6">
         <div className="grid grid-cols-12 gap-6">
@@ -105,17 +87,8 @@ export default function DocumentPage() {
           <CardCustom
             title="Document Management"
             className="col-span-8 flex flex-col h-full"
-            actions={[
-              { label: "Export CSV" },
-              { label: "Delete", onClick: handleDelete },
-            ]}
           >
-            <DocumentTable
-              files={files}
-              selectedFiles={selectedFiles}
-              setSelectedFiles={setSelectedFiles}
-              toggleSelect={toggleSelect}
-            />
+            <DocumentTable files={files} setFiles={setFiles} />
           </CardCustom>
         </div>
       </div>

@@ -6,3 +6,4 @@ export { default as StatusBadgeCustom } from "./status-badge-custom";
 export { default as InputCustom } from "./input-custom";
 export { default as TagPageCustom } from "./tag-page";
 export { default as CheckboxCustom } from "./checkbox-custom";
+export { default as ModalCustom } from "./modal-custom";
