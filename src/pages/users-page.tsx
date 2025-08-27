@@ -4,114 +4,93 @@ import CardCustom from "../components/common/card-custom";
 import ButtonCustom from "../components/common/button-custom";
 import FilterTabs from "../components/common/filter-tabs";
 import StatusBadgeCustom from "../components/common/status-badge-custom";
+import type { User } from "../models/user";
+import getUsers from "../api/user-api";
+import LIMIT from "../constants/limit";
+import USER_STATUS from "../constants/user-status";
+import { useSearchParams } from "react-router-dom";
 
-type User = {
-  id: number;
-  name: string;
-  email: string;
-  role: "Admin" | "Editor" | "Viewer";
-  status: "Active" | "Block";
-  lastActive?: string;
-  created: string;
-};
-
-const roles = ["All", "Admin", "Editor", "Viewer"];
-const status = ["All", "Active", "Invated"];
-
-const users: User[] = [
-  {
-    id: 1,
-    name: "Huy Nguyen",
-    email: "huy@example.com",
-    role: "Admin",
-    status: "Active",
-    lastActive: "2025-08-21 11:40",
-    created: "2024-11-02",
-  },
-  {
-    id: 2,
-    name: "Lan Pham",
-    email: "lan@example.com",
-    role: "Editor",
-    status: "Active",
-    lastActive: "2025-08-21 09:05",
-    created: "2025-01-15",
-  },
-  {
-    id: 3,
-    name: "Minh Tran",
-    email: "minh@example.com",
-    role: "Viewer",
-    status: "Active",
-    created: "2025-08-18",
-  },
-  {
-    id: 4,
-    name: "Quang Le",
-    email: "quang@example.com",
-    role: "Editor",
-    status: "Active",
-    lastActive: "2025-08-20 17:18",
-    created: "2024-04-12",
-  },
-  {
-    id: 5,
-    name: "Tuan Anh",
-    email: "tuan@example.com",
-    role: "Viewer",
-    status: "Block",
-    lastActive: "2025-07-03 08:51",
-    created: "2023-12-01",
-  },
-];
+const roles = ["Super admin", "Admin", "User"];
+const status = ["Active", "Block"];
 
 export default function UserPage() {
-  const [selectedRoles, setSelectedRoles] = useState<string[]>([]);
-  const [selectedStatus, setSelectedStatus] = useState<string[]>([]);
-  const [page, setPage] = useState(1);
+  const [users, setUsers] = useState<User[]>([]);
+  const [total, setTotal] = useState(0);
 
-  const getRoleStyle = (role: string) => {
-    switch (role) {
-      case "Admin":
-        return "bg-red-800 text-white px-2 py-0.5 rounded";
-      case "Editor":
-        return "bg-blue-800 text-white px-2 py-0.5 rounded";
-      case "Viewer":
-        return "bg-gray-700 text-white px-2 py-0.5 rounded";
-      default:
-        return "";
-    }
+  // Lấy query param từ URL
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const page = Number(searchParams.get("page")) || 1;
+  const limit = Number(searchParams.get("limit")) || LIMIT.USER;
+  const search = searchParams.get("search") || "";
+  const selectedRoles = searchParams.getAll("role");
+  const selectedStatus = searchParams.getAll("status");
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const res = await getUsers({
+          page,
+          limit,
+          search,
+          roles: selectedRoles,
+          status: selectedStatus,
+        });
+        setUsers(res.data);
+        setTotal(res.total);
+      } catch (err) {
+        console.error("Lỗi khi fetch users:", err);
+      }
+    })();
+  }, [page, limit, search, selectedRoles, selectedStatus]);
+
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchParams((prev) => {
+      prev.set("search", e.target.value);
+      prev.set("page", "1");
+      return prev;
+    });
   };
 
-  const getStatusStyle = (status: string) => {
-    switch (status) {
-      case "Active":
-        return "bg-green-700 text-white px-2 py-0.5 rounded";
-      case "Invited":
-        return "bg-yellow-600 text-white px-2 py-0.5 rounded";
-      case "Suspended":
-        return "bg-red-700 text-white px-2 py-0.5 rounded";
-      default:
-        return "";
-    }
+  const handleSelectRoles = (newSelected: string[]) => {
+    setSearchParams((prev) => {
+      prev.delete("role");
+      newSelected.forEach((r) => prev.append("role", r));
+      prev.set("page", "1");
+      return prev;
+    });
+  };
+
+  const handleSelectStatus = (newSelected: string[]) => {
+    setSearchParams((prev) => {
+      prev.delete("status");
+      newSelected.forEach((s) => prev.append("status", s));
+      prev.set("page", "1");
+      return prev;
+    });
+  };
+
+  const handlePageChange = (newPage: number) => {
+    setSearchParams({ page: String(newPage), limit: String(limit) });
   };
 
   return (
     <>
       <div className="flex flex-col">
-        <TagPageCustom
-          title="Document Admin"
-          subtitle={["Upload", "Index", "Manage"]}
-          actions={[{ label: "Help" }, { label: "Settings" }]}
-        />
+        <TagPageCustom title="User Admin" subtitle={["Create user"]} />
 
         <div className="flex-1 pt-6">
           <div className="grid grid-cols-12 gap-6">
-            <CardCustom title="Bộ lọc" className="col-span-4 flex flex-col">
+            <CardCustom
+              title="Filters"
+              className="col-span-4 flex flex-col h-fit"
+            >
               <div className="">
                 <input
+                  value={search}
+                  onChange={handleSearch}
                   type="text"
-                  placeholder="Tìm theo tên hoặc email"
+                  placeholder="Search by name or email"
                   className="border border-gray-200 dark:border-gray-600  rounded-md p-2 w-full"
                 />
               </div>
@@ -120,7 +99,7 @@ export default function UserPage() {
                   label="Role"
                   tabs={roles}
                   selectedTabs={selectedRoles}
-                  onSelectTab={(newSelected) => setSelectedRoles(newSelected)}
+                  onSelectTab={handleSelectRoles}
                 />
               </div>
               <div className="mt-3">
@@ -128,11 +107,11 @@ export default function UserPage() {
                   label="Status"
                   tabs={status}
                   selectedTabs={selectedStatus}
-                  onSelectTab={(newSelected) => setSelectedStatus(newSelected)}
+                  onSelectTab={handleSelectStatus}
                 />
               </div>
-              <div className="mt-3">
-                <div className="grid grid-cols-2 gap-3 text-sm">
+              <div className="mt-6">
+                <div className="grid grid-cols-2 gap-2 text-sm">
                   <div className="text-blue-600 col-span-1 border border-gray-200 dark:border-gray-600  rounded flex justify-between my-auto py-3 px-2">
                     <span className="font-bold">Active</span>
                     <div className="text-center font-semibold">96</div>
@@ -147,20 +126,19 @@ export default function UserPage() {
             </CardCustom>
 
             <CardCustom
-              title="Quản lý người dùng"
+              title="User Manager"
               className="col-span-8 flex flex-col h-full"
-              actions={[{ label: "Export CSV" }, { label: "Delete" }]}
+              actions={[{ label: "Export CSV" }]}
             >
               <div className="flex-1 overflow-y-auto">
                 <table className="w-full text-sm border-collapse">
                   <thead className="bg-gray-100 dark:bg-gray-800 sticky top-0">
                     <tr>
-                      <th className="text-left p-2">Tên</th>
+                      <th className="text-left p-2">Fullname</th>
                       <th className="text-left p-2">Email</th>
-                      <th className="text-left p-2">Vai trò</th>
-                      <th className="text-left p-2">Trạng thái</th>
-                      <th className="text-left p-2">Cập nhật</th>
-                      <th className="text-right p-2">Thao tác</th>
+                      <th className="text-left p-2">Role</th>
+                      <th className="text-left p-2">Status</th>
+                      <th className="text-center p-2">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -169,20 +147,19 @@ export default function UserPage() {
                         key={i}
                         className="border-b border-gray-200 dark:border-gray-700"
                       >
-                        <td className="p-2">{user.name}</td>
+                        <td className="p-2">{user.fullname}</td>
                         <td className="p-2">{user.email}</td>
-                        <td className="p-2">{user.role}</td>
+                        <td className="p-2">{user.role.name}</td>
                         <td className="p-2">
-                          <StatusBadgeCustom status={user.status} />
-                        </td>
-                        <td className="p-2">{user.lastActive}</td>
-                        <td className="p-2 text-right">
-                          <ButtonCustom
-                            label="View"
-                            variant="outline"
-                            size="sm"
+                          <StatusBadgeCustom
+                            status={
+                              user.status == USER_STATUS.ACTIVE
+                                ? "Active"
+                                : "Block"
+                            }
                           />
                         </td>
+                        <td className="p-2 text-center"></td>
                       </tr>
                     ))}
                   </tbody>
@@ -190,10 +167,25 @@ export default function UserPage() {
               </div>
 
               <div className="flex justify-between items-center mt-3 text-sm text-gray-500 dark:text-gray-400">
-                <span>Hiển thị 1–5 / 42</span>
+                <span>
+                  Show {(page - 1) * limit + 1} –{" "}
+                  {Math.min(page * limit, total)} / {total}
+                </span>
                 <div className="space-x-2">
-                  <ButtonCustom label="Prev" variant="outline" size="sm" />
-                  <ButtonCustom label="Next" variant="outline" size="sm" />
+                  <ButtonCustom
+                    disabled={page <= 1}
+                    onClick={() => handlePageChange(page - 1)}
+                    label="Prev"
+                    variant="outline"
+                    size="sm"
+                  />
+                  <ButtonCustom
+                    disabled={page * limit >= total}
+                    onClick={() => handlePageChange(page + 1)}
+                    label="Next"
+                    variant="outline"
+                    size="sm"
+                  />
                 </div>
               </div>
             </CardCustom>
