@@ -145,7 +145,7 @@ export default function UserPage() {
             <CardCustom
               title="User Manager"
               className="col-span-8 flex flex-col h-full"
-              actions={[{ label: "Export CSV" }]}
+              actions={[{ label: "Create User" }, { label: "Export CSV" }]}
             >
               <div className="flex-1 overflow-y-auto">
                 <table className="w-full text-sm border-collapse">
