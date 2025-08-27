@@ -9,6 +9,8 @@ import getUsers from "../api/user-api";
 import LIMIT from "../constants/limit";
 import USER_STATUS from "../constants/user-status";
 import { useSearchParams } from "react-router-dom";
+import Icons from "../constants/icons";
+import { ModalCustom } from "../components/common";
 
 const roles = ["Super admin", "Admin", "User"];
 const status = ["Active", "Block"];
@@ -16,6 +18,9 @@ const status = ["Active", "Block"];
 export default function UserPage() {
   const [users, setUsers] = useState<User[]>([]);
   const [total, setTotal] = useState(0);
+  const [showModal, setShowModal] = useState(false);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [userName, setUserName] = useState<string | null>("");
 
   // Lấy query param từ URL
   const [searchParams, setSearchParams] = useSearchParams();
@@ -74,10 +79,22 @@ export default function UserPage() {
     setSearchParams({ page: String(newPage), limit: String(limit) });
   };
 
+  const openDeleteModal = (id: string) => {
+    setDeleteId(id);
+    setShowModal(true);
+  };
+
+  const confirmDelete = () => {
+    if (deleteId !== null) {
+    }
+    setShowModal(false);
+    setDeleteId(null);
+  };
+
   return (
     <>
       <div className="flex flex-col">
-        <TagPageCustom title="User Admin" subtitle={["Create user"]} />
+        <TagPageCustom title="User Admin" />
 
         <div className="flex-1 pt-6">
           <div className="grid grid-cols-12 gap-6">
@@ -159,7 +176,21 @@ export default function UserPage() {
                             }
                           />
                         </td>
-                        <td className="p-2 text-center"></td>
+                        <td className="p-2 text-center space-x-2">
+                          <ButtonCustom
+                            variant="icon"
+                            color="blue"
+                            size="sm"
+                            icon={<Icons.ViewIcon />}
+                          />
+                          <ButtonCustom
+                            variant="icon"
+                            color="red"
+                            size="sm"
+                            icon={<Icons.BlockIcon />}
+                            onClick={() => openDeleteModal(user.id)}
+                          />
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -192,6 +223,31 @@ export default function UserPage() {
           </div>
         </div>
       </div>
+      {showModal && (
+        <ModalCustom
+          title={`Block ${userName}?`}
+          description={`Do you want to block this user ${userName}?`}
+          open={showModal}
+          onClose={() => setShowModal(false)}
+          buttons={[
+            {
+              label: "Cancel",
+              variant: "outline",
+              onClick: () => setShowModal(false),
+              size: "sm",
+            },
+            {
+              label: "OK",
+              variant: "outline",
+              onClick: () => {
+                confirmDelete();
+              },
+              color: "red",
+              size: "sm",
+            },
+          ]}
+        />
+      )}
     </>
   );
 }

@@ -27,6 +27,7 @@ import {
   RolesIcon,
   SearchIcon,
   ViewIcon,
+  BlockIcon,
 } from "./svgs";
 
 const Icons: any = {
@@ -57,6 +58,7 @@ const Icons: any = {
   SearchIcon,
   RolesIcon,
   CheckboxIcon,
+  BlockIcon,
 };
 
 export default Icons;
