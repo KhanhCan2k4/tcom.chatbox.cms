@@ -2,23 +2,9 @@ import { Link } from "react-router-dom";
 import Icons from "../constants/icons";
 import LinkCustom from "../components/common/link-custom";
 import URLS from "../constants/urls";
+import type { ISidebarItem } from "../constants/interfaces";
 
-export default function SidebarLeft() {
-  const dataMenu = [
-    { name: "Home", icon: <Icons.IoGrid size={20} />, href: URLS.HOME },
-    {
-      name: "Chats",
-      icon: <Icons.IoChatbubbleEllipsesOutline size={20} />,
-      href: URLS.CHATS,
-    },
-    {
-      name: "Documents",
-      icon: <Icons.IoDocumentsOutline size={20} />,
-      href: URLS.DOCUMENTS,
-    },
-    { name: "Users", icon: <Icons.TbUsers size={20} />, href: URLS.USERS },
-  ];
-
+export default function SidebarLeft({ items }: { items: ISidebarItem[] }) {
   return (
     <aside className="w-full h-screen flex flex-col">
       <div className="flex flex-col items-center py-6">
@@ -33,9 +19,8 @@ export default function SidebarLeft() {
           Henry Jabbawockiez
         </p>
       </div>
-
-      <nav className="flex-1 flex flex-col gap-2 overflow-y-auto">
-        {dataMenu.map((item, index) => (
+      <nav className="flex-1 flex flex-col gap-2 overflow-hidden">
+        {items.map((item, index) => (
           <LinkCustom
             key={index}
             href={item.href}
@@ -45,10 +30,11 @@ export default function SidebarLeft() {
           />
         ))}
       </nav>
-
       <Link
         to={URLS.LOGOUT}
-        className="border-t border-gray-300 dark:border-gray-700 flex cursor-pointerflex items-center gap-3 px-3 py-6 text-sm font-bold text-gray-600 dark:text-gray-300 hover:text-red-500 transition"
+        className="border-t border-gray-300 dark:border-gray-700 
+                   flex items-center gap-3 px-3 py-6 text-sm font-bold 
+                   text-gray-600 dark:text-gray-300 hover:text-red-500 transition"
       >
         <Icons.IoLogOutOutline size={24} />
         Log Out
