@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import type { ICheckboxProps } from "../../constants/interfaces";
+import Icons from "../../constants/icons";
 
 export default function CheckboxCustom({
   variant = "default",
@@ -15,12 +16,7 @@ export default function CheckboxCustom({
           onChange={onChange}
           checked={checked}
         />
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          strokeWidth="2"
-          stroke="currentColor"
+        <Icons.CheckboxIcon
           className={clsx(
             "w-5 h-5 flex-shrink-0 block text-transparent bg-transparent border-2 rounded-sm border-gray-400 transition-colors",
             {
@@ -32,13 +28,7 @@ export default function CheckboxCustom({
                 variant === "danger",
             },
           )}
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="m4.5 12.75 6 6 9-13.5"
-          />
-        </svg>
+        />
       </label>
     </>
   );
