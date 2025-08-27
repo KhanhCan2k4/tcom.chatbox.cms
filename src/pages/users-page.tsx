@@ -11,9 +11,7 @@ import USER_STATUS from "../constants/user-status";
 import { useSearchParams } from "react-router-dom";
 import Icons from "../constants/icons";
 import { ModalCustom } from "../components/common";
-
-const roles = ["Super admin", "Admin", "User"];
-const status = ["Active", "Block"];
+import { ROLES, STATUS } from "../constants/user-constants";
 
 export default function UserPage() {
   const [users, setUsers] = useState<User[]>([]);
@@ -114,7 +112,7 @@ export default function UserPage() {
               <div className="mt-3">
                 <FilterTabs
                   label="Role"
-                  tabs={roles}
+                  tabs={ROLES}
                   selectedTabs={selectedRoles}
                   onSelectTab={handleSelectRoles}
                 />
@@ -122,7 +120,7 @@ export default function UserPage() {
               <div className="mt-3">
                 <FilterTabs
                   label="Status"
-                  tabs={status}
+                  tabs={STATUS}
                   selectedTabs={selectedStatus}
                   onSelectTab={handleSelectStatus}
                 />
@@ -152,9 +150,9 @@ export default function UserPage() {
                   <thead className="bg-gray-100 dark:bg-gray-800 sticky top-0">
                     <tr>
                       <th className="text-left p-2">Fullname</th>
-                      <th className="text-left p-2">Email</th>
-                      <th className="text-left p-2">Role</th>
-                      <th className="text-left p-2">Status</th>
+                      <th className="text-centerp-2">Email</th>
+                      <th className="text-center p-2">Role</th>
+                      <th className="text-center p-2">Status</th>
                       <th className="text-center p-2">Actions</th>
                     </tr>
                   </thead>
@@ -166,8 +164,8 @@ export default function UserPage() {
                       >
                         <td className="p-2">{user.fullname}</td>
                         <td className="p-2">{user.email}</td>
-                        <td className="p-2">{user.role.name}</td>
-                        <td className="p-2">
+                        <td className="p-2 text-center">{user.role.name}</td>
+                        <td className="p-2 text-center">
                           <StatusBadgeCustom
                             status={
                               user.status == USER_STATUS.ACTIVE
