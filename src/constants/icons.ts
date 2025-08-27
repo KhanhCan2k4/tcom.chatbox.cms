@@ -13,7 +13,21 @@ import {
   IoGrid,
   IoNotificationsOutline,
   IoArrowUpOutline,
+  IoMenu,
 } from "react-icons/io5";
+import {
+  MdKeyboardDoubleArrowLeft,
+  MdKeyboardDoubleArrowRight,
+} from "react-icons/md";
+import { RiUserSettingsLine } from "react-icons/ri";
+import {
+  CheckboxIcon,
+  DeleteIcon,
+  DownloadIcon,
+  RolesIcon,
+  SearchIcon,
+  ViewIcon,
+} from "./svgs";
 
 const Icons: any = {
   FcGoogle,
@@ -33,6 +47,16 @@ const Icons: any = {
   IoGrid,
   IoNotificationsOutline,
   IoArrowUpOutline,
+  IoMenu,
+  MdKeyboardDoubleArrowLeft,
+  MdKeyboardDoubleArrowRight,
+  RiUserSettingsLine,
+  DownloadIcon,
+  DeleteIcon,
+  ViewIcon,
+  SearchIcon,
+  RolesIcon,
+  CheckboxIcon,
 };
 
 export default Icons;

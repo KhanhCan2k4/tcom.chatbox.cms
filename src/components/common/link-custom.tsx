@@ -1,25 +1,20 @@
 import { Link, useLocation } from "react-router";
-
-interface LinkCustomProps {
-  href: string;
-  icon?: React.ReactNode;
-  label: string;
-  variant?: "sidebar" | "default";
-}
+import type { ILinkCustomProps } from "../../constants/interfaces";
 
 export default function LinkCustom({
   href,
   icon,
   label,
   variant,
-}: LinkCustomProps) {
+}: ILinkCustomProps) {
   const location = useLocation();
   const isActive = location.pathname === href;
+  const onlyIcon = icon && !label;
 
   let baseStyle = "flex items-center gap-3 px-3 py-3 text-sm transition";
 
   let variantStyle = "";
-  if (variant === "sidebar") {
+  if (variant === "sidebar" || onlyIcon) {
     variantStyle = `border-l-4 uppercase font-bold 
     ${
       isActive
@@ -31,9 +26,15 @@ export default function LinkCustom({
   }
 
   return (
-    <Link to={href} className={`${baseStyle} ${variantStyle}`}>
-      {icon && <span>{icon}</span>}
-      <span>{label}</span>
+    <Link
+      to={href}
+      title={label}
+      className={`${baseStyle} ${variantStyle} ${
+        onlyIcon ? "justify-center text-xl" : ""
+      }`}
+    >
+      {icon && <span className={onlyIcon ? "" : "text-base"}>{icon}</span>}
+      {label && <span>{label}</span>}
     </Link>
   );
 }
