@@ -23,11 +23,6 @@ export default function UserPage() {
   const [showModalDelete, setShowModalDelete] = useState(false);
   const [editModal, setEditModal] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>("");
-  const [userName, setUserName] = useState<string | null>("");
-  const [statuses, setStatuses] = useState<{ [userId: string]: boolean }>({
-    "1": true,
-    "0": false,
-  });
 
   // Lấy query param từ URL
   const [searchParams, setSearchParams] = useSearchParams();
@@ -97,14 +92,14 @@ export default function UserPage() {
 
     if (user.status == USER_STATUS.ACTIVE) {
       setShowModalBlock({
-        title: `Block ${userName}?`,
-        description: `Do you want to block this user ${userName}?`,
+        title: `Block ${user.fullname}?`,
+        description: `Do you want to block this user ${user.fullname}?`,
         status: true,
       });
     } else {
       setShowModalBlock({
-        title: `Active ${userName}?`,
-        description: `Do you want to active this user ${userName}?`,
+        title: `Active ${user.fullname}?`,
+        description: `Do you want to active this user ${user.fullname}?`,
         status: true,
       });
     }
@@ -214,7 +209,9 @@ export default function UserPage() {
                         <td className="p-2 text-center">{user.role.name}</td>
                         <td className="p-2 text-center">
                           <ToggleCustom
-                            enabled={!!statuses[user.status]}
+                            enabled={
+                              user.status == USER_STATUS.ACTIVE ? true : false
+                            }
                             onToggle={() => openBlockModal(user)}
                           />
                         </td>
