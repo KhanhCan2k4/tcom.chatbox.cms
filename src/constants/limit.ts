@@ -1,5 +1,5 @@
 const LIMIT = {
-  USER: 2,
+  USER: 4,
   ROLE: 10,
   PERMISSION: 10,
   LOG: 10,

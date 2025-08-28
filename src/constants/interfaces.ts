@@ -36,3 +36,9 @@ export interface IModalProps {
   children?: React.ReactNode;
   buttons?: TButton[];
 }
+
+export interface IModalContent {
+  title: string;
+  description?: string;
+  status: boolean;
+}

@@ -1,9 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import TagPageCustom from "../components/common/tag-page";
 import CardCustom from "../components/common/card-custom";
 import ButtonCustom from "../components/common/button-custom";
 import FilterTabs from "../components/common/filter-tabs";
-import StatusBadgeCustom from "../components/common/status-badge-custom";
 import type { User } from "../models/user";
 import getUsers from "../api/user-api";
 import LIMIT from "../constants/limit";
@@ -12,29 +11,45 @@ import { useSearchParams } from "react-router-dom";
 import Icons from "../constants/icons";
 import { ModalCustom } from "../components/common";
 import { ROLES, STATUS } from "../constants/user-constants";
+import ToggleCustom from "../components/common/toggle-custom";
+import EditModal from "../views/user-manager/edit-modal";
+import type { IModalContent } from "../constants/interfaces";
 
 export default function UserPage() {
   const [users, setUsers] = useState<User[]>([]);
+  const [user, setUser] = useState<User>();
   const [total, setTotal] = useState(0);
-  const [showModal, setShowModal] = useState(false);
-  const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [showModalBlock, setShowModalBlock] = useState<IModalContent>();
+  const [showModalDelete, setShowModalDelete] = useState(false);
+  const [editModal, setEditModal] = useState(false);
+  const [deleteId, setDeleteId] = useState<string | null>("");
   const [userName, setUserName] = useState<string | null>("");
+  const [statuses, setStatuses] = useState<{ [userId: string]: boolean }>({
+    "1": true,
+    "0": false,
+  });
 
   // Lấy query param từ URL
   const [searchParams, setSearchParams] = useSearchParams();
 
   const page = Number(searchParams.get("page")) || 1;
-  const limit = Number(searchParams.get("limit")) || LIMIT.USER;
+  const size = Number(searchParams.get("size")) || LIMIT.USER;
   const search = searchParams.get("search") || "";
-  const selectedRoles = searchParams.getAll("role");
-  const selectedStatus = searchParams.getAll("status");
+  const selectedRoles = useMemo(
+    () => searchParams.getAll("role"),
+    [searchParams],
+  );
+  const selectedStatus = useMemo(
+    () => searchParams.getAll("status"),
+    [searchParams],
+  );
 
   useEffect(() => {
     (async () => {
       try {
         const res = await getUsers({
           page,
-          limit,
+          size,
           search,
           roles: selectedRoles,
           status: selectedStatus,
@@ -45,7 +60,7 @@ export default function UserPage() {
         console.error("Lỗi khi fetch users:", err);
       }
     })();
-  }, [page, limit, search, selectedRoles, selectedStatus]);
+  }, [page, size, search, selectedRoles, selectedStatus]);
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchParams((prev) => {
@@ -74,18 +89,48 @@ export default function UserPage() {
   };
 
   const handlePageChange = (newPage: number) => {
-    setSearchParams({ page: String(newPage), limit: String(limit) });
+    setSearchParams({ page: String(newPage), limit: String(size) });
   };
 
-  const openDeleteModal = (id: string) => {
-    setDeleteId(id);
-    setShowModal(true);
+  const openBlockModal = (user: User) => {
+    setUser(user);
+
+    if (user.status == USER_STATUS.ACTIVE) {
+      setShowModalBlock({
+        title: `Block ${userName}?`,
+        description: `Do you want to block this user ${userName}?`,
+        status: true,
+      });
+    } else {
+      setShowModalBlock({
+        title: `Active ${userName}?`,
+        description: `Do you want to active this user ${userName}?`,
+        status: true,
+      });
+    }
+  };
+
+  const openEditModal = (user: User) => {
+    setUser(user);
+    setEditModal(true);
+  };
+
+  const openModalDelete = (user: User) => {
+    setUser(user);
+    setShowModalDelete(true);
+  };
+
+  const confirmBlock = () => {
+    if (deleteId !== null) {
+    }
+    alert("Update status field");
+    setShowModalBlock(undefined);
   };
 
   const confirmDelete = () => {
     if (deleteId !== null) {
     }
-    setShowModal(false);
+    setShowModalDelete(false);
     setDeleteId(null);
   };
 
@@ -115,6 +160,7 @@ export default function UserPage() {
                   tabs={ROLES}
                   selectedTabs={selectedRoles}
                   onSelectTab={handleSelectRoles}
+                  multi={true}
                 />
               </div>
               <div className="mt-3">
@@ -123,6 +169,7 @@ export default function UserPage() {
                   tabs={STATUS}
                   selectedTabs={selectedStatus}
                   onSelectTab={handleSelectStatus}
+                  multi={true}
                 />
               </div>
               <div className="mt-6">
@@ -160,18 +207,15 @@ export default function UserPage() {
                     {users.map((user, i) => (
                       <tr
                         key={i}
-                        className="border-b border-gray-200 dark:border-gray-700"
+                        className={`border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 ${user.status != USER_STATUS.ACTIVE ? "text-gray-400" : ""}`}
                       >
                         <td className="p-2">{user.fullname}</td>
                         <td className="p-2">{user.email}</td>
                         <td className="p-2 text-center">{user.role.name}</td>
                         <td className="p-2 text-center">
-                          <StatusBadgeCustom
-                            status={
-                              user.status == USER_STATUS.ACTIVE
-                                ? "Active"
-                                : "Block"
-                            }
+                          <ToggleCustom
+                            enabled={!!statuses[user.status]}
+                            onToggle={() => openBlockModal(user)}
                           />
                         </td>
                         <td className="p-2 text-center space-x-2">
@@ -183,10 +227,17 @@ export default function UserPage() {
                           />
                           <ButtonCustom
                             variant="icon"
+                            color="gray"
+                            size="sm"
+                            icon={<Icons.EditIcon />}
+                            onClick={() => openEditModal(user)}
+                          />
+                          <ButtonCustom
+                            variant="icon"
                             color="red"
                             size="sm"
-                            icon={<Icons.BlockIcon />}
-                            onClick={() => openDeleteModal(user.id)}
+                            icon={<Icons.DeleteIcon />}
+                            onClick={() => openModalDelete(user)}
                           />
                         </td>
                       </tr>
@@ -197,8 +248,8 @@ export default function UserPage() {
 
               <div className="flex justify-between items-center mt-3 text-sm text-gray-500 dark:text-gray-400">
                 <span>
-                  Show {(page - 1) * limit + 1} –{" "}
-                  {Math.min(page * limit, total)} / {total}
+                  Show {(page - 1) * size + 1} – {Math.min(page * size, total)}{" "}
+                  / {total}
                 </span>
                 <div className="space-x-2">
                   <ButtonCustom
@@ -209,7 +260,7 @@ export default function UserPage() {
                     size="sm"
                   />
                   <ButtonCustom
-                    disabled={page * limit >= total}
+                    disabled={page * size >= total}
                     onClick={() => handlePageChange(page + 1)}
                     label="Next"
                     variant="outline"
@@ -221,17 +272,70 @@ export default function UserPage() {
           </div>
         </div>
       </div>
-      {showModal && (
-        <ModalCustom
-          title={`Block ${userName}?`}
-          description={`Do you want to block this user ${userName}?`}
-          open={showModal}
-          onClose={() => setShowModal(false)}
+      {user && (
+        <EditModal
+          title="Edit User"
+          open={editModal}
+          onClose={() => setEditModal(false)}
+          user={user}
+          onSave={(updatedUser) => {
+            console.log("Updated user:", updatedUser);
+          }}
           buttons={[
             {
               label: "Cancel",
               variant: "outline",
-              onClick: () => setShowModal(false),
+              color: "red",
+              onClick: () => setEditModal(false),
+              size: "sm",
+            },
+            {
+              label: "Save",
+              variant: "outline",
+              color: "blue",
+              size: "sm",
+              disabled: true,
+            },
+          ]}
+        />
+      )}
+      {showModalBlock && (
+        <ModalCustom
+          title={showModalBlock.title}
+          description={showModalBlock.description}
+          open={showModalBlock.status}
+          onClose={() => setShowModalBlock(undefined)}
+          buttons={[
+            {
+              label: "Cancel",
+              variant: "outline",
+              onClick: () => setShowModalBlock(undefined),
+              size: "sm",
+            },
+            {
+              label: "OK",
+              variant: "outline",
+              onClick: () => {
+                confirmBlock();
+              },
+              color: "red",
+              size: "sm",
+            },
+          ]}
+        />
+      )}
+
+      {showModalDelete && (
+        <ModalCustom
+          title={`Delete ${user?.fullname}?`}
+          description={`Do you want to Delete this user ${user?.fullname}?`}
+          open={showModalDelete}
+          onClose={() => setShowModalDelete(false)}
+          buttons={[
+            {
+              label: "Cancel",
+              variant: "outline",
+              onClick: () => setShowModalDelete(false),
               size: "sm",
             },
             {

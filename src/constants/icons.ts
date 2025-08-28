@@ -1,6 +1,7 @@
 import { FcGoogle } from "react-icons/fc";
 import { FaGithub, FaFacebook } from "react-icons/fa";
 import { TbError404, TbMessageChatbot, TbUsers } from "react-icons/tb";
+import { IoIosClose, IoIosCheckmark } from "react-icons/io";
 import {
   IoSettingsSharp,
   IoHomeSharp,
@@ -14,6 +15,7 @@ import {
   IoNotificationsOutline,
   IoArrowUpOutline,
   IoMenu,
+  IoClose,
 } from "react-icons/io5";
 import {
   MdKeyboardDoubleArrowLeft,
@@ -28,6 +30,7 @@ import {
   SearchIcon,
   ViewIcon,
   BlockIcon,
+  EditIcon,
 } from "./svgs";
 
 const Icons: any = {
@@ -49,6 +52,7 @@ const Icons: any = {
   IoNotificationsOutline,
   IoArrowUpOutline,
   IoMenu,
+  IoClose,
   MdKeyboardDoubleArrowLeft,
   MdKeyboardDoubleArrowRight,
   RiUserSettingsLine,
@@ -59,6 +63,9 @@ const Icons: any = {
   RolesIcon,
   CheckboxIcon,
   BlockIcon,
+  EditIcon,
+  IoIosClose,
+  IoIosCheckmark,
 };
 
 export default Icons;

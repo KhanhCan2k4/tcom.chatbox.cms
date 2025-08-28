@@ -1,34 +1,23 @@
-import axios from "axios";
-
-const baseURL = import.meta.env.VITE_API_URL || "http://localhost:4000";
-
-export type UserFilter = {
-  page?: number;
-  limit?: number;
-  search?: string;
-  roles?: string[];
-  status?: string[];
-};
+import api from "../lib/api";
+import { buildUserQuery, type UserFilter } from "../utils/user";
 
 export default async function getUsers(filters: UserFilter) {
+  const query = buildUserQuery(filters);
   try {
-    const res = await axios.get(`${baseURL}/user-manager`, {
-      params: {
-        _page: filters.page,
-        _limit: filters.limit,
-        search: filters.search,
-        roles: filters.roles,
-        status: filters.status,
-      },
-    });
+    const res = await api.get(`/user-manager?${query}`);
 
-    const total = 4;
+    const responseData = res.data;
 
+    /*
+     * DEMO: Using mock data with Totle,
+     * and using page & size from filters for demon purposes
+     * will be get from backend api later
+     */
     return {
-      data: res.data,
-      total,
+      data: responseData,
+      total: 10,
       page: filters.page,
-      limit: filters.limit,
+      size: filters.size,
     };
   } catch (error) {
     console.error("Error fetching users:", error);

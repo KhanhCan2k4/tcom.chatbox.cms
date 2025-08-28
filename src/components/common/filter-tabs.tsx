@@ -3,6 +3,7 @@ type TFilterTabsProps = {
   tabs: string[];
   selectedTabs: string[];
   onSelectTab: (tabs: string[]) => void;
+  multi?: boolean;
 };
 
 export default function FilterTabs({
@@ -10,12 +11,21 @@ export default function FilterTabs({
   tabs,
   selectedTabs,
   onSelectTab,
+  multi = false,
 }: TFilterTabsProps) {
   const handleClick = (tab: string) => {
-    if (selectedTabs.includes(tab)) {
-      onSelectTab(selectedTabs.filter((t) => t !== tab));
+    if (multi) {
+      if (selectedTabs.includes(tab)) {
+        onSelectTab(selectedTabs.filter((t) => t !== tab));
+      } else {
+        onSelectTab([...selectedTabs, tab]);
+      }
     } else {
-      onSelectTab([...selectedTabs, tab]);
+      if (selectedTabs.includes(tab)) {
+        onSelectTab([]);
+      } else {
+        onSelectTab([tab]);
+      }
     }
   };
 
