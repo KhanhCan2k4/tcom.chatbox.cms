@@ -1,17 +1,5 @@
-import React from "react";
+import type { TCard } from "../../constants/types";
 import ButtonCustom from "./button-custom";
-
-interface IAction {
-  label: string;
-  onClick?: () => void;
-}
-
-type TCard = {
-  title?: string;
-  actions?: IAction[];
-  children: React.ReactNode;
-  className?: string;
-};
 
 export default function CardCustom({
   title,

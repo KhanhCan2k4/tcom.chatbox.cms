@@ -19,7 +19,7 @@ import {
 const LOADING_DATA = 3;
 const LOADING_RECENT_CONVERSATION = 12;
 
-const file = [
+const recentConversations = [
   {
     type: "User - User",
     user1: "Alice",
@@ -234,7 +234,7 @@ const compactCards: StatCardProps[] = [
     variant: "compact",
   },
 ];
-const uploads = [
+const recentUploads = [
   { name: "proposal.pdf", time: "11:20", size: "2.3 MB", status: "Indexed" },
   {
     name: "meeting-notes.docx1",
@@ -293,41 +293,30 @@ const uploads = [
 ];
 
 export default function HomePage() {
-  // ---- Conversations state/refs
   const [activeFilter, setActiveFilter] = useState("All");
-  const [filteredFile, setFilteredFile] = useState(file);
+  const [filteredFile, setFilteredFile] = useState(recentConversations);
   const [visibleCountConvo, setVisibleCountConvo] = useState(
     LOADING_RECENT_CONVERSATION,
   );
   const loaderFileRef = useRef<HTMLDivElement | null>(null);
-
-  // ---- Uploads state/refs
   const [sortType, setSortType] = useState<string>("all");
   const [visibleCount, setVisibleCount] = useState(LOADING_DATA);
   const loaderRef = useRef<HTMLDivElement | null>(null);
-
-  // ---- Uploads đã lọc theo sortType
   const sortedUploads = useMemo(() => {
-    return uploads.filter((u) => {
+    return recentUploads.filter((u) => {
       if (sortType === "indexed") return u.status === "Indexed";
       if (sortType === "uploading") return u.status === "Uploading";
       return true;
     });
-  }, [sortType]); // uploads là hằng; nếu là state thì thêm vào deps
-
-  // Reset số lượng Uploads khi đổi sort
+  }, [sortType]); 
   useEffect(() => {
     setVisibleCount(LOADING_DATA);
   }, [sortType]);
-
-  // Infinite scroll cho Uploads (root = container scroll của sentinel)
   useEffect(() => {
     const target = loaderRef.current;
     if (!target) return;
-
-    const container = target.parentElement; // chính là div h-80 overflow-y-auto
+    const container = target.parentElement; 
     if (!container) return;
-
     const io = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
@@ -342,12 +331,9 @@ export default function HomePage() {
         threshold: 0.1,
       },
     );
-
     io.observe(target);
     return () => io.disconnect();
-  }, [sortedUploads]); // không cần đưa loaderRef vào deps
-
-  // Infinite scroll cho Conversations (root = .convo-scroll)
+  }, [sortedUploads]); 
   useEffect(() => {
     const target = loaderFileRef.current;
     if (!target) return;
@@ -370,14 +356,11 @@ export default function HomePage() {
         threshold: 0.1,
       },
     );
-
     io.observe(target);
     return () => io.disconnect();
   }, [filteredFile]);
-
-  // Filter Conversations
   const handleFileFilter = (filter: string) => {
-    let data = [...file];
+    let data = [...recentConversations];
     switch (filter) {
       case "Largest":
         data.sort((a, b) => parseFloat(b.storage) - parseFloat(a.storage));
@@ -399,14 +382,12 @@ export default function HomePage() {
         break;
       case "All":
       default:
-        data = [...file];
+        data = [...recentConversations];
     }
-
     setFilteredFile(data);
     setActiveFilter(filter);
     setVisibleCountConvo(Math.min(LOADING_RECENT_CONVERSATION, data.length));
   };
-
   return (
     <div className="flex flex-col h-screen gap-4">
       <div className="  gap-4">
@@ -440,7 +421,7 @@ export default function HomePage() {
         ))}
       </div>
       <div className="  flex flex-1 gap-4">
-        <div className="  w-2/3  h-full shadow-sm  rounded-xl border-gray-200 border-1 ">
+        <div className="  w-2/3  h-full shadow-sm  rounded-xl border-gray-200 border-1 bg-white dark:bg-gray-900">
           <div className="w-full">
             <div
               className={` w-full bg-white text-gray-900  dark:bg-gray-900 dark:text-gray-100 dark:border-gray-700 rounded-xl p-4`}
@@ -549,7 +530,7 @@ export default function HomePage() {
               </ResponsiveContainer>
             </div>
           </div>
-          <div className=" border-gray-200 border-1  rounded-xl h-[50%] p-4 flex flex-col gap-3 shadow-sm">
+          <div className="bg-white dark:bg-gray-900 border-gray-200 border-1  rounded-xl h-[50%] p-4 flex flex-col gap-3 shadow-sm">
             <div className="flex justify-between items-center">
               <h2 className="font-semibold leading-none">Recent Uploads</h2>
               <div className="flex gap-1">

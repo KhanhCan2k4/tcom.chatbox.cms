@@ -16,13 +16,17 @@ export default function AnalistCard({
 }: StatCardProps) {
   if (variant === "simple") {
     return (
-      <div className="flex flex-col h-full rounded-xl border border-gray-200 p-4 bg-white dark:bg-gray-900 shadow-sm w-64">
+      <div  className={`
+    flex flex-col rounded-xl border border-gray-200 p-4 bg-white dark:bg-gray-900 shadow-sm
+    ${variant === "simple" ? "h-full" : ""}
+    flex-1 min-w-[200px]
+  `}>
         <p className="text-lg font-semibold ">{title}</p>
         <h3 className="text-sm text-gray-600">{value}</h3>
         {badge && (
-          <div className="inline-block px-3 py-1 mt-2 text-sm font-medium text-indigo-600 border border-indigo-400 rounded-lg bg-indigo-50 dark:bg-gray-900">
-            {badge}
-          </div>
+          <div className="inline-block px-3 py-1 mt-2 text-sm font-medium text-indigo-600 border border-indigo-400 rounded-lg bg-indigo-50 dark:bg-gray-900 text-center">
+  {badge}
+</div>
         )}
       </div>
     );

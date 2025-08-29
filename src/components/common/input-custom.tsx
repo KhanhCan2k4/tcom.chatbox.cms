@@ -1,11 +1,5 @@
 import React from "react";
-
-interface IInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  label?: string;
-  error?: string;
-  sizes?: "sm" | "md" | "lg" | "xs";
-  bgColor?: "white" | "gray" | "blue" | "transparent"; // thêm lựa chọn
-}
+import type { IInputProps } from "../../constants/interfaces";
 
 const sizeClasses: Record<string, string> = {
   xs: "px-2 pt-3 pb-1 text-xs",
