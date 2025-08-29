@@ -1,3 +1,4 @@
+import Icons from "../../constants/icons";
 import type { IModalProps } from "../../constants/interfaces";
 import ButtonCustom from "./button-custom";
 
@@ -24,7 +25,17 @@ export default function ModalCustom({
       <div
         className={`bg-white dark:bg-neutral-800 dark:text-white rounded-xl shadow-lg p-6 space-y-4 ${sizeVariant[size]}`}
       >
-        <h2 className="text-lg font-semibold">{title}</h2>
+        <div className="flex justify-between">
+          <h2 className="text-xl font-boldtext-xl font-semibold dark:text-gray-200 text-gray-900">
+            {title}
+          </h2>
+          <button
+            onClick={onClose}
+            className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+          >
+            <Icons.IoClose size={20} />
+          </button>
+        </div>
         {description && <p className="text-sm text-gray-500">{description}</p>}
         <>{children}</>
         <div className="flex justify-end gap-2">

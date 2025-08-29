@@ -1,4 +1,4 @@
-export type UserFilter = {
+export type TUserFilter = {
   page?: number;
   size?: number;
   search?: string;
@@ -7,7 +7,7 @@ export type UserFilter = {
 };
 
 // Convert filter to query string for API
-export function buildUserQuery(filter: UserFilter): string {
+export function buildUserQuery(filter: TUserFilter): string {
   const params = new URLSearchParams();
 
   if (filter.page) params.append("page", filter.page.toString());
