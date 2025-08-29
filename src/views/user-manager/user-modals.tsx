@@ -3,7 +3,7 @@ import type { User } from "../../models/user";
 import type { IModalContent } from "../../constants/interfaces";
 import EditContainer from "../../views/user-manager/edit-container";
 
-type UserModalsProps = {
+type TUserModalsProps = {
   user?: User;
   editModal: boolean;
   setEditModal: (open: boolean) => void;
@@ -29,7 +29,7 @@ export default function UserModals({
   showModalDelete,
   setShowModalDelete,
   confirmDelete,
-}: UserModalsProps) {
+}: TUserModalsProps) {
   return (
     <>
       {/* Edit Modal */}

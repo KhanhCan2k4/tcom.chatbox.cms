@@ -1,7 +1,7 @@
 import FilterTabs from "../../components/common/filter-tabs";
 import { ROLES, STATUS } from "../../constants/user-constants";
 
-type UserFilterProps = {
+type TUserFilterProps = {
   searchValue: string;
   onSearchChange: (value: string) => void;
   selectedRoles: string[];
@@ -21,7 +21,7 @@ export default function UserFilter({
   onSelectStatus,
   activeCount,
   blockCount,
-}: UserFilterProps) {
+}: TUserFilterProps) {
   return (
     <div className="col-span-4 flex flex-col h-fit">
       <input
