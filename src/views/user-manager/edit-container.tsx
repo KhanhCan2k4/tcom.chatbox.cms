@@ -47,10 +47,11 @@ export default function EditContainer({
     <>
       <div className="my-4">
         <div className="flex flex-col">
-          <label className="mb-2 font-medium" htmlFor="">
+          <label className="mb-2 font-medium" htmlFor="fullname">
             Fullname
           </label>
           <input
+            id="fullname"
             type="text"
             value={user.fullname}
             onChange={(e) => handleChangeFullname(e.target.value)}
@@ -62,10 +63,11 @@ export default function EditContainer({
 
       <div className="my-4">
         <div className="flex flex-col">
-          <label className="mb-2 font-medium" htmlFor="">
+          <label className="mb-2 font-medium" htmlFor="email">
             Email
           </label>
           <input
+            id="email"
             type="text"
             placeholder="Enter email"
             value={user.email}

@@ -41,5 +41,12 @@ export interface IModalProps {
 export interface IModalContent {
   title: string;
   description?: string;
-  status: boolean;
+}
+
+export interface IModal<T = any> {
+  type: string;
+  content?: IModalContent;
+  data?: T;
+  onConfirm?: (data?: T) => void;
+  onCancel?: () => void;
 }

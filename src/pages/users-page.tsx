@@ -6,18 +6,17 @@ import getUsers from "../api/user-api";
 import LIMIT from "../constants/limit";
 import USER_STATUS from "../constants/user-status";
 import { useSearchParams } from "react-router-dom";
-import type { IModalContent } from "../constants/interfaces";
+import type { IModal } from "../constants/interfaces";
 import UserTable from "../views/user-manager/user-tablde";
 import UserFilter from "../views/user-manager/user-filter";
 import UserModals from "../views/user-manager/user-modals";
+import MODAL_TYPES from "../constants/modal-type";
 
 export default function UserPage() {
   const [users, setUsers] = useState<User[]>([]);
   const [user, setUser] = useState<User>();
   const [total, setTotal] = useState(0);
-  const [showModalBlock, setShowModalBlock] = useState<IModalContent>();
-  const [showModalDelete, setShowModalDelete] = useState(false);
-  const [editModal, setEditModal] = useState(false);
+  const [modal, setModal] = useState<IModal<User> | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>("");
   const [searchValue, setSearchValue] = useState("");
 
@@ -76,53 +75,59 @@ export default function UserPage() {
     setSearchParams({ page: String(newPage), limit: String(size) });
   };
 
+  const openCreateModal = () =>
+    setModal({
+      type: MODAL_TYPES.CREATE,
+      onConfirm: (newUser) => handleCreatUser(newUser),
+    });
+  const openEditModal = (user: User) =>
+    setModal({
+      type: MODAL_TYPES.EDIT,
+      data: user,
+      onConfirm: (updatedUser) => handleUpdateUser(updatedUser),
+    });
+  const openDeleteModal = (user: User) =>
+    setModal({
+      type: MODAL_TYPES.DELETE,
+      data: user,
+      onConfirm: confirmDelete,
+    });
   const openBlockModal = (user: User) => {
-    setUser(user);
-
-    if (user.status == USER_STATUS.ACTIVE) {
-      setShowModalBlock({
-        title: `Block ${user.fullname}?`,
-        description: `Do you want to block this user ${user.fullname}?`,
-        status: true,
-      });
-    } else {
-      setShowModalBlock({
-        title: `Active ${user.fullname}?`,
-        description: `Do you want to active this user ${user.fullname}?`,
-        status: true,
-      });
-    }
-  };
-
-  const openEditModal = (user: User) => {
-    setUser(user);
-    setEditModal(true);
-  };
-
-  const openModalDelete = (user: User) => {
-    setUser(user);
-    setShowModalDelete(true);
+    setModal({
+      type: MODAL_TYPES.BLOCK,
+      content: {
+        title:
+          user.status === USER_STATUS.ACTIVE
+            ? `Block ${user.fullname}?`
+            : `Active ${user.fullname}?`,
+        description:
+          user.status === USER_STATUS.ACTIVE
+            ? `Do you want to block this user ${user.fullname}?`
+            : `Do you want to active this user ${user.fullname}?`,
+      },
+      data: user,
+      onConfirm: confirmBlock,
+    });
   };
 
   const confirmBlock = () => {
-    if (deleteId !== null) {
-    }
     alert("Update status field");
-    setShowModalBlock(undefined);
   };
 
   const confirmDelete = () => {
     if (deleteId !== null) {
     }
-    setShowModalDelete(false);
     setDeleteId(null);
   };
 
   // Handle edit user
-  const handleUpdateUser = () => {
-    console.log("Update user", user);
+  const handleUpdateUser = (updatedUser?: User) => {
+    setUser(updatedUser);
+    console.log("Update user", updatedUser);
+  };
 
-    setEditModal(false);
+  const handleCreatUser = (newUser?: User) => {
+    console.log("Create user", newUser);
   };
 
   useEffect(() => {
@@ -163,7 +168,10 @@ export default function UserPage() {
             <CardCustom
               title="User Manager"
               className="col-span-8 flex flex-col h-full"
-              actions={[{ label: "Create User" }, { label: "Export CSV" }]}
+              actions={[
+                { label: "Create User", onClick: () => openCreateModal() },
+                { label: "Export CSV" },
+              ]}
             >
               <UserTable
                 users={users}
@@ -173,24 +181,13 @@ export default function UserPage() {
                 onPageChange={handlePageChange}
                 onBlock={openBlockModal}
                 onEdit={openEditModal}
-                onDelete={openModalDelete}
+                onDelete={openDeleteModal}
               />
             </CardCustom>
           </div>
         </div>
       </div>
-      <UserModals
-        user={user}
-        editModal={editModal}
-        setEditModal={setEditModal}
-        handleUpdateUser={handleUpdateUser}
-        showModalBlock={showModalBlock}
-        setShowModalBlock={setShowModalBlock}
-        confirmBlock={confirmBlock}
-        showModalDelete={showModalDelete}
-        setShowModalDelete={setShowModalDelete}
-        confirmDelete={confirmDelete}
-      />
+      <UserModals modal={modal} setModal={setModal} />
     </>
   );
 }

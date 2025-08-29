@@ -1,50 +1,33 @@
 import { ModalCustom } from "../../components/common";
 import type { User } from "../../models/user";
-import type { IModalContent } from "../../constants/interfaces";
+import type { IModal } from "../../constants/interfaces";
 import EditContainer from "../../views/user-manager/edit-container";
+import CreateContainer from "./create-container";
+import MODAL_TYPES from "../../constants/modal-type";
+import { useState } from "react";
 
 type TUserModalsProps = {
-  user?: User;
-  editModal: boolean;
-  setEditModal: (open: boolean) => void;
-  handleUpdateUser: () => void;
-
-  showModalBlock?: IModalContent;
-  setShowModalBlock: (modal?: IModalContent) => void;
-  confirmBlock: () => void;
-
-  showModalDelete: boolean;
-  setShowModalDelete: (open: boolean) => void;
-  confirmDelete: () => void;
+  modal: IModal<User> | null;
+  setModal: React.Dispatch<React.SetStateAction<IModal<User> | null>>;
 };
 
-export default function UserModals({
-  user,
-  editModal,
-  setEditModal,
-  handleUpdateUser,
-  showModalBlock,
-  setShowModalBlock,
-  confirmBlock,
-  showModalDelete,
-  setShowModalDelete,
-  confirmDelete,
-}: TUserModalsProps) {
+export default function UserModals({ modal, setModal }: TUserModalsProps) {
+  const [userTemp, setUserTemp] = useState<User>();
   return (
     <>
-      {/* Edit Modal */}
-      {user && (
+      {/* Create Modal */}
+      {modal?.type === MODAL_TYPES.CREATE && (
         <ModalCustom
-          title="Edit User"
+          title="Create User"
           size="lg"
-          open={editModal}
-          onClose={() => setEditModal(false)}
+          open
+          onClose={() => setModal(null)}
           buttons={[
             {
               label: "Cancel",
               variant: "outline",
               color: "red",
-              onClick: () => setEditModal(false),
+              onClick: () => setModal(null),
               size: "sm",
             },
             {
@@ -52,59 +35,106 @@ export default function UserModals({
               variant: "outline",
               color: "blue",
               size: "sm",
-              onClick: handleUpdateUser,
+              onClick: () => {
+                modal.onConfirm?.(userTemp);
+                setModal(null);
+              },
               disabled: false,
             },
           ]}
         >
-          <EditContainer userData={user} handleUpdate={() => {}} />
+          <CreateContainer handleCreate={setUserTemp} />
+        </ModalCustom>
+      )}
+
+      {/* Edit Modal */}
+      {modal?.type === MODAL_TYPES.EDIT && modal.data && (
+        <ModalCustom
+          title="Edit User"
+          size="lg"
+          open
+          onClose={() => setModal(null)}
+          buttons={[
+            {
+              label: "Cancel",
+              variant: "outline",
+              color: "red",
+              onClick: () => setModal(null),
+              size: "sm",
+            },
+            {
+              label: "Save",
+              variant: "outline",
+              color: "blue",
+              size: "sm",
+              onClick: () => {
+                modal.onConfirm?.(userTemp);
+                setModal(null);
+              },
+            },
+          ]}
+        >
+          <EditContainer
+            userData={modal.data as User}
+            handleUpdate={setUserTemp}
+          />
         </ModalCustom>
       )}
 
       {/* Block / Active Modal */}
-      {showModalBlock && (
-        <ModalCustom
-          title={showModalBlock.title}
-          description={showModalBlock.description}
-          open={showModalBlock.status}
-          onClose={() => setShowModalBlock(undefined)}
-          buttons={[
-            {
-              label: "Cancel",
-              variant: "outline",
-              onClick: () => setShowModalBlock(undefined),
-              size: "sm",
-            },
-            {
-              label: "OK",
-              variant: "outline",
-              onClick: confirmBlock,
-              color: "red",
-              size: "sm",
-            },
-          ]}
-        />
-      )}
+      {modal &&
+        modal.type === MODAL_TYPES.BLOCK &&
+        modal.data &&
+        modal.content && (
+          <ModalCustom
+            title={modal.content.title}
+            description={modal.content.description}
+            open
+            onClose={() => setModal(null)}
+            buttons={[
+              {
+                label: "Cancel",
+                variant: "outline",
+                onClick: () => setModal(null),
+                size: "sm",
+              },
+              {
+                label: "OK",
+                variant: "outline",
+                color: "red",
+                onClick: () => {
+                  modal.onConfirm?.();
+                  setModal(null);
+                },
+                size: "sm",
+              },
+            ]}
+          />
+        )}
 
       {/* Delete Modal */}
-      {showModalDelete && (
+      {modal && modal.type === MODAL_TYPES.DELETE && modal.data && (
         <ModalCustom
-          title={`Delete ${user?.fullname}?`}
-          description={`Do you want to delete this user ${user?.fullname}?`}
-          open={showModalDelete}
-          onClose={() => setShowModalDelete(false)}
+          title={`Delete ${(modal.data as User).fullname}?`}
+          description={`Do you want to delete this user ${(modal.data as User).fullname}?`}
+          open
+          onClose={() => setModal(null)}
           buttons={[
             {
               label: "Cancel",
               variant: "outline",
-              onClick: () => setShowModalDelete(false),
+              onClick: () => setModal(null),
               size: "sm",
             },
             {
               label: "OK",
               variant: "outline",
-              onClick: confirmDelete,
               color: "red",
+              onClick: () => {
+                // confirmDelete logic
+                console.log("Delete user");
+                setModal(null);
+              },
               size: "sm",
             },
           ]}
