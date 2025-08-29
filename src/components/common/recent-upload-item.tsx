@@ -1,10 +1,11 @@
-type UploadItemProps = {
+type TUploadItemProps = {
   name: string;
   time: string;
   size: string;
   status: "Indexed" | "Uploading";
 };
-function StatusBadge({ status }: { status: UploadItemProps["status"] }) {
+import type { TStatCardProps } from "../../constants/types";
+function StatusBadge({ status }: { status: TUploadItemProps["status"] }) {
   const baseClass =
     "px-3 py-1 rounded-xl border text-sm font-medium flex items-center justify-center";
   if (status === "Indexed") {
@@ -30,7 +31,7 @@ export default function UploadItem({
   time,
   size,
   status,
-}: UploadItemProps) {
+}: TUploadItemProps) {
   return (
     <div className="flex items-center justify-between border border-gray-200 rounded-xl px-4 py-2 bg-white dark:bg-gray-900">
       <div className="flex-1">
