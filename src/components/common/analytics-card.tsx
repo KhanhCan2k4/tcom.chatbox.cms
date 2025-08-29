@@ -41,8 +41,8 @@ export default function AnalistCard({
                   badgeType === "positive"
                     ? "text-green-600 border-green-500 bg-green-50 dark:bg-gray-900"
                     : badgeType === "negative"
-                    ? "text-red-600 border-red-500 bg-red-50 dark:bg-gray-900"
-                    : "text-gray-600 border-gray-400 bg-gray-50"
+                      ? "text-red-600 border-red-500 bg-red-50 dark:bg-gray-900"
+                      : "text-gray-600 border-gray-400 bg-gray-50"
                 }`}
             >
               {badge}

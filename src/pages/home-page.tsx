@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from "react";
-import AnalistCard, { type StatCardProps } from "../components/common/analytics-card";
+import AnalistCard, {
+  type StatCardProps,
+} from "../components/common/analytics-card";
 import ButtonCustom from "../components/common/button-custom";
 import UploadItem from "../components/common/recent-upload-item";
 import TagPageCustom from "../components/common/tag-page";
@@ -294,7 +296,9 @@ export default function HomePage() {
   // ---- Conversations state/refs
   const [activeFilter, setActiveFilter] = useState("All");
   const [filteredFile, setFilteredFile] = useState(file);
-  const [visibleCountConvo, setVisibleCountConvo] = useState(LOADING_RECENT_CONVERSATION);
+  const [visibleCountConvo, setVisibleCountConvo] = useState(
+    LOADING_RECENT_CONVERSATION,
+  );
   const loaderFileRef = useRef<HTMLDivElement | null>(null);
 
   // ---- Uploads state/refs
@@ -348,7 +352,9 @@ export default function HomePage() {
     const target = loaderFileRef.current;
     if (!target) return;
 
-    const rootEl = document.querySelector(".convo-scroll") as HTMLElement | null;
+    const rootEl = document.querySelector(
+      ".convo-scroll",
+    ) as HTMLElement | null;
 
     const io = new IntersectionObserver(
       (entries) => {
