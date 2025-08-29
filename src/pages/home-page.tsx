@@ -14,13 +14,14 @@ import {
   Cell,
 } from "recharts";
 import {
-  colors,
+  buttons,
   compactCards,
   recentConversations,
   recentUploads,
   simpleCards,
   trafficData,
 } from "../constants/example_data";
+import { CHARCOLOR } from "../constants/color";
 
 const LOADING_DATA = 3;
 const LOADING_RECENT_CONVERSATION = 12;
@@ -42,6 +43,35 @@ export default function HomePage() {
       return true;
     });
   }, [sortType]);
+  const handleFileFilter = (filter: string) => {
+    let data = [...recentConversations];
+    switch (filter) {
+      case "Largest":
+        data.sort((a, b) => parseFloat(b.storage) - parseFloat(a.storage));
+        break;
+      case "Smallest":
+        data.sort((a, b) => parseFloat(a.storage) - parseFloat(b.storage));
+        break;
+      case "Most":
+        data.sort((a, b) => b.messages - a.messages);
+        break;
+      case "Least":
+        data.sort((a, b) => a.messages - b.messages);
+        break;
+      case "User-User":
+        data = data.filter((d) => d.type === "User - User");
+        break;
+      case "User-Bot":
+        data = data.filter((d) => d.type === "User - Bot");
+        break;
+      case "All":
+      default:
+        data = [...recentConversations];
+    }
+    setFilteredFile(data);
+    setActiveFilter(filter);
+    setVisibleCountConvo(Math.min(LOADING_RECENT_CONVERSATION, data.length));
+  };
   useEffect(() => {
     setVisibleCount(LOADING_DATA);
   }, [sortType]);
@@ -92,35 +122,6 @@ export default function HomePage() {
     io.observe(target);
     return () => io.disconnect();
   }, [filteredFile]);
-  const handleFileFilter = (filter: string) => {
-    let data = [...recentConversations];
-    switch (filter) {
-      case "Largest":
-        data.sort((a, b) => parseFloat(b.storage) - parseFloat(a.storage));
-        break;
-      case "Smallest":
-        data.sort((a, b) => parseFloat(a.storage) - parseFloat(b.storage));
-        break;
-      case "Most":
-        data.sort((a, b) => b.messages - a.messages);
-        break;
-      case "Least":
-        data.sort((a, b) => a.messages - b.messages);
-        break;
-      case "User-User":
-        data = data.filter((d) => d.type === "User - User");
-        break;
-      case "User-Bot":
-        data = data.filter((d) => d.type === "User - Bot");
-        break;
-      case "All":
-      default:
-        data = [...recentConversations];
-    }
-    setFilteredFile(data);
-    setActiveFilter(filter);
-    setVisibleCountConvo(Math.min(LOADING_RECENT_CONVERSATION, data.length));
-  };
   return (
     <div className="flex flex-col h-screen gap-4">
       <div className="  gap-4">
@@ -253,8 +254,8 @@ export default function HomePage() {
                     {trafficData.map((entry, index) => (
                       <Cell
                         key={`cell-${index}`}
-                        fill={colors[index]}
-                        stroke={colors[index]}
+                        fill={CHARCOLOR[index]}
+                        stroke={CHARCOLOR[index]}
                         strokeDasharray="4 2"
                       />
                     ))}
@@ -267,27 +268,16 @@ export default function HomePage() {
             <div className="flex justify-between items-center">
               <h2 className="font-semibold leading-none">Recent Uploads</h2>
               <div className="flex gap-1">
-                <ButtonCustom
-                  variant={sortType === "all" ? "outline" : "filter"}
-                  label="All"
-                  color="blue"
-                  size="sm"
-                  onClick={() => setSortType("all")}
-                />
-                <ButtonCustom
-                  variant={sortType === "uploading" ? "outline" : "filter"}
-                  label="Uploading"
-                  color="red"
-                  size="sm"
-                  onClick={() => setSortType("uploading")}
-                />
-                <ButtonCustom
-                  variant={sortType === "indexed" ? "outline" : "filter"}
-                  label="Indexed"
-                  color="green"
-                  size="sm"
-                  onClick={() => setSortType("indexed")}
-                />
+                {buttons.map((btn) => (
+                  <ButtonCustom
+                    key={btn.value}
+                    variant={sortType === btn.value ? "outline" : "filter"}
+                    label={btn.label}
+                    color={btn.color}
+                    size="sm"
+                    onClick={() => setSortType(btn.value)}
+                  />
+                ))}
               </div>
             </div>
             <div className="h-80 overflow-y-auto pr-1 space-y-1">

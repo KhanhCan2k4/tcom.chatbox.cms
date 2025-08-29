@@ -170,7 +170,6 @@ export const trafficData = [
   { channel: "Mobile", value: 80 },
   { channel: "API", value: 50 },
 ];
-export const colors = ["#00bcd4", "#3f51b5", "#f44336"];
 export const compactCards: TStatCardProps[] = [
   {
     title: "Active User",
@@ -272,3 +271,8 @@ export const recentUploads = [
   { name: "dataset.csv13", time: "09:12", size: "12 MB", status: "Indexed" },
   { name: "dataset.csv14", time: "09:12", size: "12 MB", status: "Indexed" },
 ];
+export const buttons = [
+  { label: "All", value: "all", color: "blue" },
+  { label: "Uploading", value: "uploading", color: "red" },
+  { label: "Indexed", value: "indexed", color: "green" },
+] as const; 
