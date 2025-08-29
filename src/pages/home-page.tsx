@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from "react";
-import AnalistCard, {
-} from "../components/common/analytics-card";
+import AnalistCard from "../components/common/analytics-card";
 import ButtonCustom from "../components/common/button-custom";
 import UploadItem from "../components/common/recent-upload-item";
 import TagPageCustom from "../components/common/tag-page";
@@ -14,7 +13,14 @@ import {
   ResponsiveContainer,
   Cell,
 } from "recharts";
-import { colors, compactCards, recentConversations, recentUploads, simpleCards, trafficData } from "../constants/example_data";
+import {
+  colors,
+  compactCards,
+  recentConversations,
+  recentUploads,
+  simpleCards,
+  trafficData,
+} from "../constants/example_data";
 
 const LOADING_DATA = 3;
 const LOADING_RECENT_CONVERSATION = 12;
