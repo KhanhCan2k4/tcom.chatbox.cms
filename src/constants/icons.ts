@@ -2,6 +2,7 @@ import { FcGoogle } from "react-icons/fc";
 import { FaGithub, FaFacebook } from "react-icons/fa";
 import { TbError404, TbMessageChatbot, TbUsers } from "react-icons/tb";
 import { IoIosClose, IoIosCheckmark } from "react-icons/io";
+import { FiEye, FiEyeOff } from "react-icons/fi";
 import {
   IoSettingsSharp,
   IoHomeSharp,
@@ -66,6 +67,8 @@ const Icons: any = {
   EditIcon,
   IoIosClose,
   IoIosCheckmark,
+  FiEye,
+  FiEyeOff,
 };
 
 export default Icons;

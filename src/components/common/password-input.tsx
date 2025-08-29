@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FiEye, FiEyeOff } from "react-icons/fi";
+import Icons from "../../constants/icons";
 
 type TPasswordInputProps = {
   label?: string;
@@ -37,9 +37,9 @@ export default function PasswordInput({
             onClick={() => setShowPassword(!showPassword)}
           >
             {showPassword ? (
-              <FiEye className="w-5 h-5" />
+              <Icons.FiEye className="w-5 h-5" />
             ) : (
-              <FiEyeOff className="w-5 h-5" />
+              <Icons.FiEyeOff className="w-5 h-5" />
             )}
           </button>
         </div>
