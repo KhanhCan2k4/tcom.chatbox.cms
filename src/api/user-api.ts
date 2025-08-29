@@ -1,7 +1,7 @@
 import api from "../lib/api";
-import { buildUserQuery, type UserFilter } from "../utils/user";
+import { buildUserQuery, type TUserFilter } from "../utils/user";
 
-export default async function getUsers(filters: UserFilter) {
+export default async function getUsers(filters: TUserFilter) {
   const query = buildUserQuery(filters);
   try {
     const res = await api.get(`/user-manager?${query}`);
