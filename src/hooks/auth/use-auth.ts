@@ -8,7 +8,6 @@ export function useAuth() {
     queryKey: ["authMe"],
     queryFn: async () => {
       const res = await meApi();
-      console.log(res);
       if (res.statusCode !== 200) {
         return null;
       }
@@ -32,7 +31,6 @@ export function useAuth() {
       const {
         data: { tokens },
       } = data;
-      console.log("save token here::", tokens);
       saveToken(tokens.accessToken);
       queryClient.invalidateQueries({ queryKey: ["authUser"] });
     },
