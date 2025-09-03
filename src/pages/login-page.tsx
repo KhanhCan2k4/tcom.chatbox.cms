@@ -1,21 +1,11 @@
-import ButtonCustom from "../components/common/button-custom";
-import Input from "../components/common/input-custom";
-
+import LoginForm from "../components/auth/login-form";
 function LoginPage() {
   return (
     <div className="w-full max-w-sm rounded-xl p-8 space-y-6">
       <h1 className="text-3xl font-semibold text-center dark:text-white">
         Welcome TCOM
       </h1>
-      <form className="space-y-4">
-        <Input type="email" placeholder="Email address" label="Email" />
-        <Input
-          type="password"
-          placeholder="Enter your password"
-          label="Password"
-        />
-        <ButtonCustom label="Continue" variant="pill" size="lg" />
-      </form>
+      <LoginForm />
     </div>
   );
 }

@@ -1,8 +1,8 @@
 import api from "../lib/api";
 
-export async function loginApi(username: string, password: string) {
+export async function loginApi(email: string, password: string) {
   const response = await api.post("/auth/login", {
-    username,
+    email,
     password,
   });
   return response.data;
