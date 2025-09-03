@@ -1,6 +1,5 @@
-// src/components/auth/LoginForm.tsx
-import { useState } from "react";
-import { useAuth } from "../../hooks/auth/use-auth";
+import ButtonCustom from "../../components/common/button-custom";
+import Input from "../../components/common/input-custom";
 
 export default function LoginForm() {
   /**
@@ -22,5 +21,15 @@ export default function LoginForm() {
   }
    */
 
-  return <></>;
+  return (
+    <form className="space-y-4">
+      <Input type="email" placeholder="Email address" label="Email" />
+      <Input
+        type="password"
+        placeholder="Enter your password"
+        label="Password"
+      />
+      <ButtonCustom label="Continue" variant="pill" size="lg" />
+    </form>
+  );
 }
