@@ -1,4 +1,5 @@
 import { ButtonCustom } from "../../components/common";
+import Pagination from "../../components/common/pagination";
 import ToggleCustom from "../../components/common/toggle-custom";
 import Icons from "../../constants/icons";
 import USER_STATUS from "../../constants/user-status";
@@ -81,28 +82,12 @@ export default function UserTable({
         </table>
       </div>
 
-      <div className="flex justify-between items-center mt-3 text-sm text-gray-500 dark:text-gray-400">
-        <span>
-          Show {(page - 1) * size + 1} – {Math.min(page * size, total)} /{" "}
-          {total}
-        </span>
-        <div className="space-x-2">
-          <ButtonCustom
-            disabled={page <= 1}
-            onClick={() => onPageChange(page - 1)}
-            label="Prev"
-            variant="outline"
-            size="sm"
-          />
-          <ButtonCustom
-            disabled={page * size >= total}
-            onClick={() => onPageChange(page + 1)}
-            label="Next"
-            variant="outline"
-            size="sm"
-          />
-        </div>
-      </div>
+      <Pagination
+        page={page}
+        total={total}
+        size={size}
+        onPageChange={onPageChange}
+      />
     </>
   );
 }

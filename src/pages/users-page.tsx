@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import TagPageCustom from "../components/common/tag-page";
 import CardCustom from "../components/common/card-custom";
 import type { User } from "../models/user";
-import getUsers from "../api/user-api";
 import LIMIT from "../constants/limit";
 import USER_STATUS from "../constants/user-status";
 import { useSearchParams } from "react-router-dom";
@@ -11,10 +10,11 @@ import UserTable from "../views/user-manager/user-tablde";
 import UserFilter from "../views/user-manager/user-filter";
 import UserModals from "../views/user-manager/user-modals";
 import MODAL_TYPES from "../constants/modal-type";
+import { usePagination } from "../hooks/pagination/use-pagination";
+import UserApi from "../api/user-api";
 
 export default function UserPage() {
   const [users, setUsers] = useState<User[]>([]);
-  const [user, setUser] = useState<User>();
   const [total, setTotal] = useState(0);
   const [modal, setModal] = useState<IModal<User> | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>("");
@@ -22,10 +22,9 @@ export default function UserPage() {
 
   // Lấy query param từ URL
   const [searchParams, setSearchParams] = useSearchParams();
+  const { page, size, handlePageChange } = usePagination(LIMIT.USER);
 
-  const page = Number(searchParams.get("page")) || 1;
-  const size = Number(searchParams.get("size")) || LIMIT.USER;
-  const search = searchParams.get("search") || "";
+  const search = searchParams.get("search") || undefined;
   const selectedRoles = useMemo(
     () => searchParams.getAll("role"),
     [searchParams],
@@ -38,7 +37,7 @@ export default function UserPage() {
   useEffect(() => {
     (async () => {
       try {
-        const res = await getUsers({
+        const res = await UserApi.getUsers({
           page,
           size,
           search,
@@ -69,10 +68,6 @@ export default function UserPage() {
       prev.set("page", "1");
       return prev;
     });
-  };
-
-  const handlePageChange = (newPage: number) => {
-    setSearchParams({ page: String(newPage), limit: String(size) });
   };
 
   const openCreateModal = () =>
@@ -122,25 +117,29 @@ export default function UserPage() {
 
   // Handle edit user
   const handleUpdateUser = (updatedUser?: User) => {
-    setUser(updatedUser);
     console.log("Update user", updatedUser);
   };
 
-  const handleCreatUser = (newUser?: User) => {
-    console.log("Create user", newUser);
+  const handleCreatUser = async (newUser?: User) => {
+    if (newUser) {
+      const res = await UserApi.createUser(newUser);
+      console.log("Create user", newUser);
+      console.log("Tạo user: ", res);
+    }
   };
 
   useEffect(() => {
-    const delayDebounce = setTimeout(() => {
-      setSearchParams((prev) => {
-        prev.set("search", searchValue);
-        prev.set("page", "1");
-        return prev;
-      });
-    }, 500);
-
-    return () => clearTimeout(delayDebounce);
-  }, [searchValue, setSearchParams]);
+    if (searchValue.trim() != "") {
+      const delayDebounce = setTimeout(() => {
+        setSearchParams((prev) => {
+          prev.set("search", searchValue);
+          prev.set("page", "1");
+          return prev;
+        });
+      }, 500);
+      return () => clearTimeout(delayDebounce);
+    }
+  }, [searchValue]);
 
   return (
     <>
