@@ -43,3 +43,10 @@ export type TStatusBadge = {
 export type TTagPage = {
   title: string;
 };
+
+export type TPaginationProps = {
+  page: number;
+  size: number;
+  total: number;
+  onPageChange: (page: number) => void;
+};

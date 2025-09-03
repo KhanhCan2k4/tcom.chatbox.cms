@@ -23,6 +23,7 @@ import {
   MdKeyboardDoubleArrowRight,
 } from "react-icons/md";
 import { RiUserSettingsLine } from "react-icons/ri";
+import { BsFiletypePdf, BsFiletypeDocx } from "react-icons/bs";
 import {
   CheckboxIcon,
   DeleteIcon,
@@ -63,6 +64,8 @@ const Icons: any = {
   SearchIcon,
   RolesIcon,
   CheckboxIcon,
+  BsFiletypePdf,
+  BsFiletypeDocx,
   BlockIcon,
   EditIcon,
   IoIosClose,
