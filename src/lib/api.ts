@@ -1,9 +1,10 @@
 import axios from "axios";
+import { API_URL } from "../constants/end-points";
 import { getToken } from "../utils/storage";
 
 const api = axios.create({
   // withCredentials: true,
-  baseURL: `${import.meta.env.VITE_API_URL}`,
+  baseURL: API_URL,
   timeout: 5000,
   headers: {
     "Content-Type": "application/json",

@@ -1,6 +1,6 @@
-import Icons from "../../constants/icons";
-import type { IModalProps } from "../../constants/interfaces";
+import { motion, AnimatePresence } from "framer-motion";
 import ButtonCustom from "./button-custom";
+import type { IModalProps } from "../../constants/interfaces";
 
 export default function ModalCustom({
   title,
@@ -11,47 +11,57 @@ export default function ModalCustom({
   children,
   buttons = [],
 }: IModalProps) {
-  if (!open) return null;
-
-  const sizeVariant: Record<string, string> = {
-    sm: "w-[300px] max-w-[90%]",
-    md: "w-[400px] max-w-[95%]",
-    lg: "w-[600px] max-w-[95%]",
-    xl: "w-[800px] max-w-[95%]",
+  const sizeMap = {
+    sm: "max-w-sm",
+    md: "max-w-md",
+    lg: "max-w-lg",
+    xl: "max-w-xl",
   };
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
-      <div
-        className={`bg-white dark:bg-neutral-800 dark:text-white rounded-xl shadow-lg p-6 space-y-4 ${sizeVariant[size]}`}
-      >
-        <div className="flex justify-between">
-          <h2 className="text-xl font-boldtext-xl font-semibold dark:text-gray-200 text-gray-900">
-            {title}
-          </h2>
-          <button
-            onClick={onClose}
-            className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
+          <div className="absolute inset-0" onClick={onClose} />
+          <motion.div
+            initial={{ y: -40, opacity: 0, scale: 0.95 }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
+            exit={{ y: 40, opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className={`relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg w-full ${sizeMap[size]}`}
           >
-            <Icons.IoClose size={20} />
-          </button>
-        </div>
-        {description && <p className="text-sm text-gray-500">{description}</p>}
-        <>{children}</>
-        <div className="flex justify-end gap-2">
-          {buttons.map((btn, index) => (
-            <ButtonCustom
-              key={index}
-              variant="outline"
-              onClick={btn.onClick}
-              label={btn.label}
-              color={btn.color}
-              size={btn.size}
-              disabled={btn.disabled}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
+            <div className="p-6">
+              <h2 className="text-lg font-semibold">{title}</h2>
+              {description && <p className="text-sm mt-2">{description}</p>}
+              {children && <div className="mt-4">{children}</div>}
+              <div className="flex justify-end gap-2 mt-6">
+                {buttons.map((btn, i) => (
+                  <motion.div
+                    key={i}
+                    whileTap={{ scale: 0.95 }}
+                    whileHover={{ scale: 1.05 }}
+                  >
+                    <ButtonCustom
+                      label={btn.label}
+                      onClick={btn.onClick}
+                      size={btn.size}
+                      color={btn.color}
+                      variant={btn.variant}
+                      icon={btn.icon}
+                      disabled={btn.disabled}
+                    />
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
