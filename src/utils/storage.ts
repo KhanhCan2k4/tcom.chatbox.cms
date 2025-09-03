@@ -1,13 +1,13 @@
-const TOKEN_KEY = "access_token";
+import Cookies from "js-cookie";
 
 export function saveToken(token: string) {
-  localStorage.setItem(TOKEN_KEY, token);
+  Cookies.set("access_token", token);
 }
 
 export function getToken() {
-  return localStorage.getItem(TOKEN_KEY);
+  return Cookies.get("access_token");
 }
 
 export function removeToken() {
-  localStorage.removeItem(TOKEN_KEY);
+  Cookies.remove("access_token");
 }

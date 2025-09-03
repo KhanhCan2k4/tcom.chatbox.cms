@@ -7,39 +7,38 @@ export function useAuth() {
   const { data: user, isLoading } = useQuery({
     queryKey: ["authMe"],
     queryFn: async () => {
-      const token = getToken();
-      if (!token) return null;
-
       const res = await meApi();
-
-      if (res.status !== 200) {
-        removeToken();
+      if (res.statusCode !== 200) {
         return null;
       }
       return res.data;
     },
+    enabled: !!getToken(),
     retry: false,
   });
 
   const loginMutation = useMutation({
     mutationFn: async ({
-      username,
+      email,
       password,
     }: {
-      username: string;
+      email: string;
       password: string;
     }) => {
-      return loginApi(username, password);
+      return await loginApi(email, password);
     },
     onSuccess: (data) => {
-      saveToken(data.token);
+      const {
+        data: { tokens },
+      } = data;
+      saveToken(tokens.accessToken);
       queryClient.invalidateQueries({ queryKey: ["authUser"] });
     },
   });
 
   function logout() {
     removeToken();
-    queryClient.setQueryData(["authUser"], null);
+    queryClient.resetQueries();
   }
 
   return {
