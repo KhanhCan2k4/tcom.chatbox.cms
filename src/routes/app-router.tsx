@@ -54,9 +54,11 @@ export default function AppRouter() {
               key={index}
               path={route.path}
               element={
-                <Layout>
-                  <Element />
-                </Layout>
+                <ProtectedRoute>
+                  <Layout>
+                    <Element />
+                  </Layout>
+                </ProtectedRoute>
               }
             />
           );

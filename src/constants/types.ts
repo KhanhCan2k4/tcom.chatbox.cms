@@ -1,6 +1,6 @@
 export type TButton = {
   label?: string;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   variant?: "circle" | "pill" | "default" | "outline" | "icon";
   icon?: React.ReactNode;
   disabled?: boolean;
