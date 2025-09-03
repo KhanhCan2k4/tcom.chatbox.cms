@@ -25,11 +25,11 @@ export async function getAllRole(page = 1, size = 10) {
   });
 
   return {
-    roles: response.data.data.data,
-    page: response.data.data.page,
+    roles: response?.data?.data?.data,
+    page: response?.data?.data?.page,
     size: response?.data?.data?.size,
-    total: response.data.data.total,
-    totalPage: response.data.data.totalPage,
+    total: response?.data?.data?.total,
+    totalPage: response?.data?.data?.totalPage,
   };
 }
 
