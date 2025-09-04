@@ -15,11 +15,6 @@ export default function AdminLayout({
   const dataMenu = [
     { name: "Home", icon: <Icons.IoGrid size={20} />, href: URLS.HOME },
     {
-      name: "Chats",
-      icon: <Icons.IoChatbubbleEllipsesOutline size={20} />,
-      href: URLS.CHATS,
-    },
-    {
       name: "Documents",
       icon: <Icons.IoDocumentsOutline size={20} />,
       href: URLS.DOCUMENTS,
@@ -27,7 +22,7 @@ export default function AdminLayout({
     { name: "Users", icon: <Icons.TbUsers size={20} />, href: URLS.USERS },
     {
       name: "Roles",
-      icon: <Icons.RiUserSettingsLine size={20} />,
+      icon: <Icons.RolesIcon size={20} />,
       href: URLS.ROLES,
     },
   ];

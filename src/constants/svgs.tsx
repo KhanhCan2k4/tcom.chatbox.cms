@@ -100,10 +100,17 @@ export const CheckboxIcon = (props: React.SVGProps<SVGSVGElement>) => (
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
     viewBox="0 0 24 24"
-    strokeWidth="2"
+    strokeWidth={1.5}
     stroke="currentColor"
+    className="size-6"
     {...props}
-  ></svg>
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="m4.5 12.75 6 6 9-13.5"
+    />
+  </svg>
 );
 
 export const BlockIcon = (props: React.SVGProps<SVGSVGElement>) => (

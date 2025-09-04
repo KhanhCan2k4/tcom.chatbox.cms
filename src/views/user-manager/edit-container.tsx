@@ -20,7 +20,7 @@ export default function EditContainer({
     email: userData?.email || "",
     password: "",
     fullname: userData?.fullname || "",
-    roleId: "3384b45f-72c9-4f05-b290-836a3e474ae4",
+    roleId: "8e412602-777b-40c3-9dc9-658278b919b1",
     ...(userData?.id ? { userId: "2e8be716-5e4d-4b89-9640-14948f3fc0b1" } : {}),
     ...(userData?.status ? { status: userData?.status } : {}),
   });
@@ -61,7 +61,7 @@ export default function EditContainer({
             value={user.fullname}
             onChange={(e) => handleChangeUser("fullname", e.target.value)}
             placeholder="Enter fullname"
-            disabled={isView}
+            readOnly={isView}
             className="border border-gray-200 rounded-md py-2 px-3"
           />
         </div>
@@ -78,7 +78,7 @@ export default function EditContainer({
             placeholder="Enter email"
             value={user.email}
             onChange={(e) => handleChangeUser("email", e.target.value)}
-            disabled={isView}
+            readOnly={isView}
             className="border border-gray-200 rounded-md py-2 px-3"
           />
         </div>
@@ -113,6 +113,7 @@ export default function EditContainer({
             <input
               type="text"
               value={createdAt}
+              readOnly
               className="border border-gray-200 rounded-md py-2 px-3"
             />
           </div>
@@ -121,6 +122,7 @@ export default function EditContainer({
             <input
               type="text"
               value={updatedAt}
+              readOnly
               className="border border-gray-200 rounded-md py-2 px-3"
             />
           </div>

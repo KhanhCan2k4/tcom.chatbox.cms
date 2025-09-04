@@ -1,6 +1,6 @@
 export type TButton = {
   label?: string;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   variant?: "circle" | "pill" | "default" | "outline" | "icon";
   icon?: React.ReactNode;
   disabled?: boolean;
@@ -42,4 +42,11 @@ export type TStatusBadge = {
 
 export type TTagPage = {
   title: string;
+};
+
+export type TPaginationProps = {
+  page: number;
+  size: number;
+  total: number;
+  onPageChange: (page: number) => void;
 };

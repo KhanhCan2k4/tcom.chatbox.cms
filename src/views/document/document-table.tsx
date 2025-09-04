@@ -62,8 +62,8 @@ export default function DocumentTable({
                 key={f.id}
                 className="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/20"
               >
-                <td className="p-2">{f.name}</td>
-                <td className="p-2 text-center">{f.size}</td>
+                <td className="p-2 max-w-56 truncate">{f.name}</td>
+                <td className="p-2 text-center font-bold">{f.size}</td>
                 <td className="p-2 text-center">{f.chunks}</td>
                 <td className="p-2 text-center">
                   <StatusBadgeCustom status={f.status} />
@@ -103,31 +103,29 @@ export default function DocumentTable({
         </div>
       </div>
 
-      {showModal && (
-        <ModalCustom
-          title={`Delete ${deleteName}?`}
-          description={`Do you want to delete this document ${deleteName}?`}
-          open={showModal}
-          onClose={() => setShowModal(false)}
-          buttons={[
-            {
-              label: "Cancel",
-              variant: "outline",
-              onClick: () => setShowModal(false),
-              size: "sm",
+      <ModalCustom
+        title={`Delete ${deleteName}?`}
+        description={`Do you want to delete this document ${deleteName}?`}
+        open={showModal}
+        onClose={() => setShowModal(false)}
+        buttons={[
+          {
+            label: "Cancel",
+            variant: "outline",
+            onClick: () => setShowModal(false),
+            size: "sm",
+          },
+          {
+            label: "OK",
+            variant: "outline",
+            onClick: () => {
+              confirmDelete();
             },
-            {
-              label: "OK",
-              variant: "outline",
-              onClick: () => {
-                confirmDelete();
-              },
-              color: "red",
-              size: "sm",
-            },
-          ]}
-        />
-      )}
+            color: "red",
+            size: "sm",
+          },
+        ]}
+      />
     </div>
   );
 }

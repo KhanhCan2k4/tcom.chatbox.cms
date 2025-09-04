@@ -3,8 +3,10 @@ import Icons from "../constants/icons";
 import LinkCustom from "../components/common/link-custom";
 import URLS from "../constants/urls";
 import type { ISidebarItem } from "../constants/interfaces";
+import { useAuth } from "../hooks/auth/use-auth";
 
 export default function SidebarLeft({ items }: { items: ISidebarItem[] }) {
+  const { logout } = useAuth();
   return (
     <aside className="w-full h-screen flex flex-col">
       <div className="flex flex-col items-center py-6">
@@ -30,15 +32,15 @@ export default function SidebarLeft({ items }: { items: ISidebarItem[] }) {
           />
         ))}
       </nav>
-      <Link
-        to={URLS.LOGOUT}
-        className="border-t border-gray-300 dark:border-gray-700 
+      <button
+        onClick={logout}
+        className="cursor-pointer border-t border-gray-300 dark:border-gray-700 
                    flex items-center gap-3 px-3 py-6 text-sm font-bold 
                    text-gray-600 dark:text-gray-300 hover:text-red-500 transition"
       >
         <Icons.IoLogOutOutline size={24} />
         Log Out
-      </Link>
+      </button>
     </aside>
   );
 }
