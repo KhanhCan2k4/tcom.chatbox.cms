@@ -199,7 +199,6 @@ export const compactCards: TStatCardProps[] = [
     badgeType: "negative",
     variant: "compact",
   },
-
 ];
 export const recentUploads = [
   { name: "proposal.pdf", time: "11:20", size: "2.3 MB", status: "Indexed" },
@@ -262,4 +261,4 @@ export const buttons = [
   { label: "All", value: "all", color: "blue" },
   { label: "Uploading", value: "uploading", color: "red" },
   { label: "Indexed", value: "indexed", color: "green" },
-] as const; 
+] as const;
