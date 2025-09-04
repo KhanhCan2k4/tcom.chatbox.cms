@@ -14,6 +14,7 @@ type TUserTableProps = {
   onBlock: (user: User) => void;
   onEdit: (user: User) => void;
   onDelete: (user: User) => void;
+  onView: (user: User) => void;
 };
 
 export default function UserTable({
@@ -25,6 +26,7 @@ export default function UserTable({
   onBlock,
   onEdit,
   onDelete,
+  onView,
 }: TUserTableProps) {
   return (
     <>
@@ -60,6 +62,7 @@ export default function UserTable({
                     color="blue"
                     size="sm"
                     icon={<Icons.ViewIcon />}
+                    onClick={() => onView(user)}
                   />
                   <ButtonCustom
                     variant="icon"

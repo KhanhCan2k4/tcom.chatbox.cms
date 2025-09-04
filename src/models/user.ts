@@ -13,3 +13,12 @@ export interface User {
   updatedByUserId: string;
   deletedAt: string;
 }
+
+export type CreateUserDto = {
+  email: string;
+  password: string;
+  fullname: string;
+  roleId: string;
+  userId?: string;
+  status?: number;
+};

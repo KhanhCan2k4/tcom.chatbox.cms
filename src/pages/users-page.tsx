@@ -70,10 +70,15 @@ export default function UserPage() {
     });
   };
 
+  const openViewModal = (user: User) =>
+    setModal({
+      type: MODAL_TYPES.VIEW,
+      data: user,
+    });
+
   const openCreateModal = () =>
     setModal({
       type: MODAL_TYPES.CREATE,
-      onConfirm: (newUser) => handleCreatUser(newUser),
     });
   const openEditModal = (user: User) =>
     setModal({
@@ -118,14 +123,6 @@ export default function UserPage() {
   // Handle edit user
   const handleUpdateUser = (updatedUser?: User) => {
     console.log("Update user", updatedUser);
-  };
-
-  const handleCreatUser = async (newUser?: User) => {
-    if (newUser) {
-      const res = await UserApi.createUser(newUser);
-      console.log("Create user", newUser);
-      console.log("Tạo user: ", res);
-    }
   };
 
   useEffect(() => {
@@ -178,6 +175,7 @@ export default function UserPage() {
                 size={size}
                 total={total}
                 onPageChange={handlePageChange}
+                onView={openViewModal}
                 onBlock={openBlockModal}
                 onEdit={openEditModal}
                 onDelete={openDeleteModal}

@@ -36,6 +36,7 @@ export interface IModalProps {
   onClose: () => void;
   children?: React.ReactNode;
   buttons?: TButton[];
+  isLoading?: boolean;
 }
 
 export interface IModalContent {

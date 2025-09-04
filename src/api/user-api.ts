@@ -1,7 +1,7 @@
 import api from "../lib/api";
 import type { ApiResponse } from "../models/api-response";
 import type { PaginatedResponse } from "../models/pagination";
-import type { User } from "../models/user";
+import type { CreateUserDto, User } from "../models/user";
 import { buildUserQuery, type TUserFilter } from "../utils/user";
 
 const UserApi = {
@@ -36,18 +36,19 @@ const UserApi = {
   async getUserById(id: string) {
     try {
       const res = await api.get<ApiResponse<User>>(`/users/${id}`);
-      return res.data.data;
+      return res.data;
     } catch (error) {
       console.error("Error fetching user:", error);
+
       throw error;
     }
   },
 
   // POST: create user
-  async createUser(payload: Omit<User, "id" | "createdAt" | "updatedAt">) {
+  async createUser(payload: CreateUserDto) {
     try {
       const res = await api.post<ApiResponse<User>>(`/users/create`, payload);
-      return res.data.data;
+      return res.data;
     } catch (error) {
       console.error("Error creating user:", error);
       throw error;
@@ -55,10 +56,12 @@ const UserApi = {
   },
 
   // PUT: update user
-  async updateUser(id: string, payload: Partial<User>) {
+  async updateUser(payload: CreateUserDto) {
+    console.log("update payload", payload);
+
     try {
-      const res = await api.put<ApiResponse<User>>(`/users/${id}`, payload);
-      return res.data.data;
+      const res = await api.put<ApiResponse<User>>(`users/update`, payload);
+      return res.data;
     } catch (error) {
       console.error("Error updating user:", error);
       throw error;

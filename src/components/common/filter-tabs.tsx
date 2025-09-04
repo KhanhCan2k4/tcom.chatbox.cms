@@ -2,8 +2,9 @@ type TFilterTabsProps = {
   label: string;
   tabs: string[];
   selectedTabs: string[];
-  onSelectTab: (tabs: string[]) => void;
+  onSelectTab?: (tabs: string[]) => void;
   multi?: boolean;
+  isDisabled?: boolean;
 };
 
 export default function FilterTabs({
@@ -12,8 +13,11 @@ export default function FilterTabs({
   selectedTabs,
   onSelectTab,
   multi = false,
+  isDisabled = false,
 }: TFilterTabsProps) {
   const handleClick = (tab: string) => {
+    if (isDisabled) return;
+    if (!onSelectTab) return;
     if (multi) {
       if (selectedTabs.includes(tab)) {
         onSelectTab(selectedTabs.filter((t) => t !== tab));
@@ -37,6 +41,7 @@ export default function FilterTabs({
           <button
             key={tab}
             onClick={() => handleClick(tab)}
+            disabled={isDisabled}
             className={`text-sm transition-colors border border-gray-200 dark:border-gray-600  rounded px-3 py-2 min-w-16 ${
               selectedTabs.includes(tab)
                 ? "text-black dark:text-white font-semibold underline"
