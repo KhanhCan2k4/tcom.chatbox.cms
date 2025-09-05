@@ -16,12 +16,13 @@ export default function EditContainer({
   isView = false,
 }: TEditModalProps) {
   if (!open) return null;
+
   const [user, setUser] = useState<CreateUserDto>({
     email: userData?.email || "",
     password: "",
     fullname: userData?.fullname || "",
     roleId: "8e412602-777b-40c3-9dc9-658278b919b1",
-    ...(userData?.id ? { userId: "2e8be716-5e4d-4b89-9640-14948f3fc0b1" } : {}),
+    ...(userData?.id ? { userId: userData.id } : {}),
     ...(userData?.status ? { status: userData?.status } : {}),
   });
 

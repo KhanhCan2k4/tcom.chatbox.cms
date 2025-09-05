@@ -5,6 +5,7 @@ import EditContainer from "../../views/user-manager/edit-container";
 import MODAL_TYPES from "../../constants/modal-type";
 import { useEffect, useState } from "react";
 import UserApi from "../../api/user-api";
+import USER_STATUS from "../../constants/user-status";
 
 type TUserModalsProps = {
   modal: IModal<User> | null;
@@ -21,6 +22,7 @@ export default function UserModals({ modal, setModal }: TUserModalsProps) {
       setLoading(true);
       const res = await UserApi.createUser(newUser);
       if (res.statusCode === 200) {
+        modal?.onConfirm?.();
         setLoading(false);
         setModal(null);
       }
@@ -32,6 +34,7 @@ export default function UserModals({ modal, setModal }: TUserModalsProps) {
       setLoading(true);
       const res = await UserApi.updateUser(editUser);
       if (res.statusCode === 200) {
+        modal?.onConfirm?.();
         setLoading(false);
         setModal(null);
       }
@@ -42,9 +45,28 @@ export default function UserModals({ modal, setModal }: TUserModalsProps) {
     setLoading(true);
     const res = await UserApi.deleteUser(userId);
     if (res.statusCode === 200) {
+      modal?.onConfirm?.();
       setLoading(false);
       setModal(null);
     }
+  };
+
+  const handleUpdateStatus = (editUser: User) => {
+    const newStatus =
+      editUser.status === USER_STATUS.ACTIVE
+        ? USER_STATUS.BLOCK
+        : USER_STATUS.ACTIVE;
+
+    const dto: CreateUserDto = {
+      email: editUser.email,
+      fullname: editUser.fullname,
+      password: "",
+      roleId: editUser.role.id,
+      status: newStatus,
+      userId: editUser.id,
+    };
+
+    handleEditUser(dto);
   };
 
   const handleGetUser = async (userId: string) => {
@@ -60,7 +82,6 @@ export default function UserModals({ modal, setModal }: TUserModalsProps) {
     if (modal?.type === MODAL_TYPES.VIEW && modal?.data?.id) {
       handleGetUser(modal.data.id);
     }
-    console.log("modal", modal?.data);
   }, [modal]);
 
   return (
@@ -175,8 +196,7 @@ export default function UserModals({ modal, setModal }: TUserModalsProps) {
                 variant: "outline",
                 color: "red",
                 onClick: () => {
-                  modal.onConfirm?.();
-                  setModal(null);
+                  handleUpdateStatus(modal.data as User);
                 },
                 size: "sm",
               },

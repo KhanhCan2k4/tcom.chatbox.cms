@@ -17,8 +17,8 @@ export default function UserPage() {
   const [users, setUsers] = useState<User[]>([]);
   const [total, setTotal] = useState(0);
   const [modal, setModal] = useState<IModal<User> | null>(null);
-  const [deleteId, setDeleteId] = useState<string | null>("");
   const [searchValue, setSearchValue] = useState("");
+  const [reloadFlag, setReloadFlag] = useState(0);
 
   // Lấy query param từ URL
   const [searchParams, setSearchParams] = useSearchParams();
@@ -50,7 +50,7 @@ export default function UserPage() {
         console.error("Lỗi khi fetch users:", err);
       }
     })();
-  }, [page, size, search, selectedRoles, selectedStatus]);
+  }, [page, size, search, selectedRoles, selectedStatus, reloadFlag]);
 
   const handleSelectRoles = (newSelected: string[]) => {
     setSearchParams((prev) => {
@@ -64,37 +64,30 @@ export default function UserPage() {
   const handleSelectStatus = (newSelected: string[]) => {
     setSearchParams((prev) => {
       prev.delete("status");
-      newSelected.forEach((s) => prev.append("status", s));
+      const latest = newSelected[newSelected.length - 1];
+      if (latest) {
+        prev.set("status", latest);
+      }
       prev.set("page", "1");
       return prev;
     });
   };
 
-  const openViewModal = (user: User) =>
+  const openModal = (type: string, user?: User, extra?: Partial<IModal>) => {
     setModal({
-      type: MODAL_TYPES.VIEW,
+      type,
       data: user,
+      onConfirm: () => setReloadFlag((prev) => prev + 1),
+      ...extra,
     });
+  };
 
-  const openCreateModal = () =>
-    setModal({
-      type: MODAL_TYPES.CREATE,
-    });
-  const openEditModal = (user: User) =>
-    setModal({
-      type: MODAL_TYPES.EDIT,
-      data: user,
-      onConfirm: (updatedUser) => handleUpdateUser(updatedUser),
-    });
-  const openDeleteModal = (user: User) =>
-    setModal({
-      type: MODAL_TYPES.DELETE,
-      data: user,
-      onConfirm: confirmDelete,
-    });
+  const openViewModal = () => openModal(MODAL_TYPES.VIEW);
+  const openCreateModal = () => openModal(MODAL_TYPES.CREATE);
+  const openEditModal = (user: User) => openModal(MODAL_TYPES.EDIT, user);
+  const openDeleteModal = (user: User) => openModal(MODAL_TYPES.DELETE, user);
   const openBlockModal = (user: User) => {
-    setModal({
-      type: MODAL_TYPES.BLOCK,
+    openModal(MODAL_TYPES.BLOCK, user, {
       content: {
         title:
           user.status === USER_STATUS.ACTIVE
@@ -105,24 +98,7 @@ export default function UserPage() {
             ? `Do you want to block this user ${user.fullname}?`
             : `Do you want to active this user ${user.fullname}?`,
       },
-      data: user,
-      onConfirm: confirmBlock,
     });
-  };
-
-  const confirmBlock = () => {
-    alert("Update status field");
-  };
-
-  const confirmDelete = () => {
-    if (deleteId !== null) {
-    }
-    setDeleteId(null);
-  };
-
-  // Handle edit user
-  const handleUpdateUser = (updatedUser?: User) => {
-    console.log("Update user", updatedUser);
   };
 
   useEffect(() => {

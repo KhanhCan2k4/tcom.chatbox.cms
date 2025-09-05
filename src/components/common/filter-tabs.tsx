@@ -42,7 +42,7 @@ export default function FilterTabs({
             key={tab}
             onClick={() => handleClick(tab)}
             disabled={isDisabled}
-            className={`text-sm transition-colors border border-gray-200 dark:border-gray-600  rounded px-3 py-2 min-w-16 ${
+            className={`capitalize text-sm transition-colors border border-gray-200 dark:border-gray-600  rounded px-3 py-2 min-w-16 ${
               selectedTabs.includes(tab)
                 ? "text-black dark:text-white font-semibold underline"
                 : "text-gray-400 hover:text-black dark:hover:text-white "

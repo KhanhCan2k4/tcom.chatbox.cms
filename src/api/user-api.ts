@@ -57,8 +57,6 @@ const UserApi = {
 
   // PUT: update user
   async updateUser(payload: CreateUserDto) {
-    console.log("update payload", payload);
-
     try {
       const res = await api.put<ApiResponse<User>>(`users/update`, payload);
       return res.data;

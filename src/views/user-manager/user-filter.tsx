@@ -1,5 +1,5 @@
 import FilterTabs from "../../components/common/filter-tabs";
-import { ROLES, STATUS } from "../../constants/user-constants";
+import { ROLES } from "../../constants/user-constants";
 
 type TUserFilterProps = {
   searchValue: string;
@@ -43,7 +43,7 @@ export default function UserFilter({
       <div className="mt-3">
         <FilterTabs
           label="Status"
-          tabs={STATUS}
+          tabs={["active", "block"]}
           selectedTabs={selectedStatus}
           onSelectTab={onSelectStatus}
           multi={true}
