@@ -82,7 +82,7 @@ export default function UserPage() {
     });
   };
 
-  const openViewModal = () => openModal(MODAL_TYPES.VIEW);
+  const openViewModal = (user: User) => openModal(MODAL_TYPES.VIEW, user);
   const openCreateModal = () => openModal(MODAL_TYPES.CREATE);
   const openEditModal = (user: User) => openModal(MODAL_TYPES.EDIT, user);
   const openDeleteModal = (user: User) => openModal(MODAL_TYPES.DELETE, user);
