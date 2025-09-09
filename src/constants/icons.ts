@@ -21,6 +21,7 @@ import {
 import {
   MdKeyboardDoubleArrowLeft,
   MdKeyboardDoubleArrowRight,
+  MdOutlineBlock,
 } from "react-icons/md";
 import { RiUserSettingsLine } from "react-icons/ri";
 import { BsFiletypePdf, BsFiletypeDocx } from "react-icons/bs";
@@ -33,6 +34,7 @@ import {
   ViewIcon,
   BlockIcon,
   EditIcon,
+  CalendarIcon,
 } from "./svgs";
 
 const Icons: any = {
@@ -72,6 +74,8 @@ const Icons: any = {
   IoIosCheckmark,
   FiEye,
   FiEyeOff,
+  CalendarIcon,
+  MdOutlineBlock,
 };
 
 export default Icons;
