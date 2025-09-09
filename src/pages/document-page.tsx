@@ -16,7 +16,7 @@ import {
   useUpdateDocument,
 } from "../hooks/document/use-document";
 import type { TCreateDocument } from "../api/document-api";
-import useDebounce from "../hooks/use-debouce";
+import useDebounce from "../hooks/use-debounce";
 import { useCan } from "../hooks/auth/use-can";
 import { Permission } from "../constants/enum";
 
@@ -47,7 +47,7 @@ export default function DocumentPage() {
     "application/pdf",
   ];
 
-  const validateFileName = (name: string) => {
+  const isInvalidFileName = (name: string) => {
     return /[\/\\:*?<>]/.test(name);
   };
 
@@ -61,7 +61,7 @@ export default function DocumentPage() {
       .replace(/[\/\\:*?<>]/g, "")
       .replaceAll(" ", "_");
 
-    if (validateFileName(finalName)) {
+    if (isInvalidFileName(finalName)) {
       toast.error(
         "Invalid file name! (No spaces, no colons and outside sub folders)",
       );

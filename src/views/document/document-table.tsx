@@ -22,6 +22,7 @@ import { useNavigate } from "react-router-dom";
 import URLS from "../../constants/urls";
 import { toast } from "react-toastify";
 import { useCan } from "../../hooks/auth/use-can";
+import DOMPurify from "dompurify";
 
 export default function DocumentTable({
   docs,
@@ -171,7 +172,9 @@ export default function DocumentTable({
         ) : (
           <div
             className="max-h-[600px] overflow-y-auto p-4"
-            dangerouslySetInnerHTML={{ __html: docHtml || "" }}
+            dangerouslySetInnerHTML={{
+              __html: DOMPurify.sanitize(docHtml || ""),
+            }}
           />
         )}
       </ModalCustom>
