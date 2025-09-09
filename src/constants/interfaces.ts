@@ -32,7 +32,7 @@ export interface IModalProps {
   title: string;
   description?: string;
   open: boolean;
-  size?: "sm" | "md" | "lg" | "xl";
+  size?: "sm" | "md" | "lg" | "xl" | "5xl";
   onClose: () => void;
   children?: React.ReactNode;
   buttons?: TButton[];

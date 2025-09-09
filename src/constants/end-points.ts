@@ -8,7 +8,8 @@ const API_END_POINTS = {
     ME: `/auth/me`,
   },
   DOCUMENT: {
-    PAGINATED: `/documents/paginated`,
+    GET_ALL: `/documents`,
+    CREATE: `/documents`,
     DETAIL: (id: string) => `/documents/${id}`,
     UPDATED: (id: string) => `/documents/${id}`,
     DELETED: (id: string) => `/documents/${id}`,
@@ -37,7 +38,12 @@ const API_END_POINTS = {
   },
   PERMISSION: {
     GET: "/permissions",
-    BY_ROLE: (roleId: string) => `/permissions/by-role/${roleId}`,
+    BY_ROLE_CODE: (role_code: string) =>
+      `/permissions/by-role-code?roleCode=${role_code}`,
+  },
+  FILE: {
+    UPLOAD: `files`,
+    GET_BUFFER: (filePath: string) => `/files/${filePath}`,
   },
 };
 

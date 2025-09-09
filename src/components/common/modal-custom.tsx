@@ -16,6 +16,7 @@ export default function ModalCustom({
     md: "max-w-md",
     lg: "max-w-lg",
     xl: "max-w-xl",
+    "5xl": "max-w-5xl",
   };
 
   return (

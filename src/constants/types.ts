@@ -8,18 +8,13 @@ export type TButton = {
   size?: "sm" | "md" | "lg";
 };
 
-export type TFileItem = {
+export type TDocItem = {
   id: number;
-  name: string;
-  size: string;
+  title: string;
+  size: number;
   chunks: number;
   status: string;
   updated: string;
-};
-
-export type TDocumentTableState = {
-  files: TFileItem[];
-  setFiles: React.Dispatch<React.SetStateAction<TFileItem[]>>;
 };
 
 export type TCheckboxVariant = "default" | "success" | "danger";
