@@ -10,6 +10,7 @@ export default function ModalCustom({
   onClose,
   children,
   buttons = [],
+  isLoading = false,
 }: IModalProps) {
   const sizeMap = {
     sm: "max-w-sm",
@@ -34,12 +35,23 @@ export default function ModalCustom({
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 40, opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className={`relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg w-full ${sizeMap[size]}`}
+            className={`relative overflow-hidden bg-white dark:bg-gray-800 rounded-2xl shadow-lg w-full ${sizeMap[size]}`}
           >
             <div className="p-6">
+              {isLoading && (
+                <div className="bg-black/7 absolute inset-0 m-0 z-20 flex items-center justify-center">
+                  <div className="bg-white p-6 rounded-lg shadow-md">
+                    <div className="w-8 h-8 border-3 border-t-blue-500 border-gray-300 rounded-full animate-spin"></div>
+                  </div>
+                </div>
+              )}
               <h2 className="text-lg font-semibold">{title}</h2>
               {description && <p className="text-sm mt-2">{description}</p>}
-              {children && <div className="mt-4">{children}</div>}
+              {children && (
+                <div className="mt-4" onClick={(e) => e.stopPropagation()}>
+                  {children}
+                </div>
+              )}
               <div className="flex justify-end gap-2 mt-6">
                 {buttons.map((btn, i) => (
                   <motion.div

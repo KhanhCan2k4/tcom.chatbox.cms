@@ -1,10 +1,11 @@
 import { ModalCustom } from "../../components/common";
-import type { User } from "../../models/user";
+import type { CreateUserDto, User } from "../../models/user";
 import type { IModal } from "../../constants/interfaces";
 import EditContainer from "../../views/user-manager/edit-container";
-import CreateContainer from "./create-container";
 import MODAL_TYPES from "../../constants/modal-type";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import UserApi from "../../api/user-api";
+import USER_STATUS from "../../constants/user-status";
 
 type TUserModalsProps = {
   modal: IModal<User> | null;
@@ -12,9 +13,92 @@ type TUserModalsProps = {
 };
 
 export default function UserModals({ modal, setModal }: TUserModalsProps) {
-  const [userTemp, setUserTemp] = useState<User>();
+  const [user, setUser] = useState<User | null>(null);
+  const [userTemp, setUserTemp] = useState<CreateUserDto>();
+  const [loading, setLoading] = useState(false);
+
+  const handleCreatUser = async (newUser?: CreateUserDto) => {
+    if (newUser) {
+      setLoading(true);
+      const res = await UserApi.createUser(newUser);
+      if (res.statusCode === 200) {
+        modal?.onConfirm?.();
+        setLoading(false);
+        setModal(null);
+      }
+    }
+  };
+
+  const handleEditUser = async (editUser?: CreateUserDto) => {
+    if (editUser) {
+      setLoading(true);
+      const res = await UserApi.updateUser(editUser);
+      if (res.statusCode === 200) {
+        modal?.onConfirm?.();
+        setLoading(false);
+        setModal(null);
+      }
+    }
+  };
+
+  const handleDeleteUser = async (userId: string) => {
+    setLoading(true);
+    const res = await UserApi.deleteUser(userId);
+    if (res.statusCode === 200) {
+      modal?.onConfirm?.();
+      setLoading(false);
+      setModal(null);
+    }
+  };
+
+  const handleUpdateStatus = (editUser: User) => {
+    const newStatus =
+      editUser.status === USER_STATUS.ACTIVE
+        ? USER_STATUS.BLOCK
+        : USER_STATUS.ACTIVE;
+
+    const dto: CreateUserDto = {
+      email: editUser.email,
+      fullname: editUser.fullname,
+      password: "",
+      roleId: editUser.role.id,
+      status: newStatus,
+      userId: editUser.id,
+    };
+
+    handleEditUser(dto);
+  };
+
+  const handleGetUser = async (userId: string) => {
+    setLoading(true);
+    const res = await UserApi.getUserById(userId);
+    if (res.statusCode === 200) {
+      setUser(res.data);
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (modal?.type === MODAL_TYPES.VIEW && modal?.data?.id) {
+      handleGetUser(modal.data.id);
+    }
+  }, [modal]);
+
   return (
     <>
+      {/* View Modal */}
+      {modal?.type === MODAL_TYPES.VIEW && modal.data && (
+        <ModalCustom
+          title="User"
+          size="lg"
+          open
+          onClose={() => setModal(null)}
+          isLoading={loading}
+        >
+          <EditContainer userData={modal.data} isView={true} />
+        </ModalCustom>
+      )}
+
       {/* Create Modal */}
       {modal?.type === MODAL_TYPES.CREATE && (
         <ModalCustom
@@ -22,6 +106,7 @@ export default function UserModals({ modal, setModal }: TUserModalsProps) {
           size="lg"
           open
           onClose={() => setModal(null)}
+          isLoading={loading}
           buttons={[
             {
               label: "Cancel",
@@ -35,15 +120,19 @@ export default function UserModals({ modal, setModal }: TUserModalsProps) {
               variant: "outline",
               color: "blue",
               size: "sm",
-              onClick: () => {
-                modal.onConfirm?.(userTemp);
-                setModal(null);
-              },
+              onClick: () => handleCreatUser(userTemp),
               disabled: false,
             },
           ]}
         >
-          <CreateContainer handleCreate={setUserTemp} />
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleCreatUser(userTemp);
+            }}
+          >
+            <EditContainer handleUpdate={setUserTemp} />
+          </form>
         </ModalCustom>
       )}
 
@@ -67,17 +156,21 @@ export default function UserModals({ modal, setModal }: TUserModalsProps) {
               variant: "outline",
               color: "blue",
               size: "sm",
-              onClick: () => {
-                modal.onConfirm?.(userTemp);
-                setModal(null);
-              },
+              onClick: () => handleEditUser(userTemp),
             },
           ]}
         >
-          <EditContainer
-            userData={modal.data as User}
-            handleUpdate={setUserTemp}
-          />
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleEditUser(userTemp);
+            }}
+          >
+            <EditContainer
+              userData={modal.data as User}
+              handleUpdate={setUserTemp}
+            />
+          </form>
         </ModalCustom>
       )}
 
@@ -103,8 +196,7 @@ export default function UserModals({ modal, setModal }: TUserModalsProps) {
                 variant: "outline",
                 color: "red",
                 onClick: () => {
-                  modal.onConfirm?.();
-                  setModal(null);
+                  handleUpdateStatus(modal.data as User);
                 },
                 size: "sm",
               },
@@ -119,6 +211,7 @@ export default function UserModals({ modal, setModal }: TUserModalsProps) {
           description={`Do you want to delete this user ${(modal.data as User).fullname}?`}
           open
           onClose={() => setModal(null)}
+          isLoading={loading}
           buttons={[
             {
               label: "Cancel",
@@ -131,9 +224,7 @@ export default function UserModals({ modal, setModal }: TUserModalsProps) {
               variant: "outline",
               color: "red",
               onClick: () => {
-                // confirmDelete logic
-                console.log("Delete user");
-                setModal(null);
+                handleDeleteUser((modal.data as User).id);
               },
               size: "sm",
             },
