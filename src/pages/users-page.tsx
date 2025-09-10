@@ -25,10 +25,6 @@ export default function UserPage() {
   const { page, size, handlePageChange } = usePagination(LIMIT.USER);
 
   const search = searchParams.get("search") || undefined;
-  const selectedRoles = useMemo(
-    () => searchParams.getAll("role"),
-    [searchParams],
-  );
   const selectedStatus = useMemo(
     () => searchParams.getAll("status"),
     [searchParams],
@@ -41,7 +37,6 @@ export default function UserPage() {
           page,
           size,
           search,
-          roles: selectedRoles,
           status: selectedStatus,
         });
         setUsers(res.data);
@@ -50,16 +45,7 @@ export default function UserPage() {
         console.error("Lỗi khi fetch users:", err);
       }
     })();
-  }, [page, size, search, selectedRoles, selectedStatus, reloadFlag]);
-
-  const handleSelectRoles = (newSelected: string[]) => {
-    setSearchParams((prev) => {
-      prev.delete("role");
-      newSelected.forEach((r) => prev.append("role", r));
-      prev.set("page", "1");
-      return prev;
-    });
-  };
+  }, [page, size, search, selectedStatus, reloadFlag]);
 
   const handleSelectStatus = (newSelected: string[]) => {
     setSearchParams((prev) => {
@@ -74,12 +60,15 @@ export default function UserPage() {
   };
 
   const openModal = (type: string, user?: User, extra?: Partial<IModal>) => {
-    setModal({
-      type,
-      data: user,
-      onConfirm: () => setReloadFlag((prev) => prev + 1),
-      ...extra,
-    });
+    setModal(null);
+    setTimeout(() => {
+      setModal({
+        type,
+        data: user,
+        onConfirm: () => setReloadFlag((prev) => prev + 1),
+        ...extra,
+      });
+    }, 0);
   };
 
   const openViewModal = (user: User) => openModal(MODAL_TYPES.VIEW, user);
@@ -102,17 +91,21 @@ export default function UserPage() {
   };
 
   useEffect(() => {
-    if (searchValue.trim() != "") {
-      const delayDebounce = setTimeout(() => {
-        setSearchParams((prev) => {
+    const delayDebounce = setTimeout(() => {
+      setSearchParams((prev) => {
+        if (searchValue.trim() !== "") {
           prev.set("search", searchValue);
           prev.set("page", "1");
-          return prev;
-        });
-      }, 500);
-      return () => clearTimeout(delayDebounce);
-    }
-  }, [searchValue]);
+        } else {
+          prev.delete("search");
+          prev.set("page", "1");
+        }
+        return prev;
+      });
+    }, 500);
+
+    return () => clearTimeout(delayDebounce);
+  }, [searchValue, setSearchParams]);
 
   return (
     <>
@@ -120,44 +113,34 @@ export default function UserPage() {
         <TagPageCustom title="User Admin" />
 
         <div className="flex-1 pt-6">
-          <div className="grid grid-cols-12 gap-6">
-            <CardCustom
-              title="Filters"
-              className="col-span-4 flex flex-col h-fit"
-            >
-              <UserFilter
-                searchValue={searchValue}
-                onSearchChange={setSearchValue}
-                selectedRoles={selectedRoles}
-                onSelectRoles={handleSelectRoles}
-                selectedStatus={selectedStatus}
-                onSelectStatus={handleSelectStatus}
-                activeCount={96}
-                blockCount={2}
-              />
-            </CardCustom>
-
-            <CardCustom
-              title="User Manager"
-              className="col-span-8 flex flex-col h-full"
-              actions={[
-                { label: "Create User", onClick: () => openCreateModal() },
-                { label: "Export CSV" },
-              ]}
-            >
-              <UserTable
-                users={users}
-                page={page}
-                size={size}
-                total={total}
-                onPageChange={handlePageChange}
-                onView={openViewModal}
-                onBlock={openBlockModal}
-                onEdit={openEditModal}
-                onDelete={openDeleteModal}
-              />
-            </CardCustom>
-          </div>
+          <CardCustom
+            title="User Manager"
+            className="col-span-8 flex flex-col h-full"
+            actions={[
+              { label: "Create User", onClick: () => openCreateModal() },
+              { label: "Export CSV" },
+            ]}
+          >
+            <UserFilter
+              searchValue={searchValue}
+              onSearchChange={setSearchValue}
+              selectedStatus={selectedStatus}
+              onSelectStatus={handleSelectStatus}
+              activeCount={96}
+              blockCount={2}
+            />
+            <UserTable
+              users={users}
+              page={page}
+              size={size}
+              total={total}
+              onPageChange={handlePageChange}
+              onView={openViewModal}
+              onBlock={openBlockModal}
+              onEdit={openEditModal}
+              onDelete={openDeleteModal}
+            />
+          </CardCustom>
         </div>
       </div>
       <UserModals modal={modal} setModal={setModal} />

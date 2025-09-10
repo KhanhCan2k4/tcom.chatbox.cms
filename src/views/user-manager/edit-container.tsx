@@ -1,9 +1,11 @@
 import moment from "moment";
 import { useEffect, useState } from "react";
 import FilterTabs from "../../components/common/filter-tabs";
-import { ROLES } from "../../constants/user-constants";
 import type { CreateUserDto, User } from "../../models/user";
 import PasswordInput from "../../components/common/password-input";
+
+import { getAllRole } from "../../api/role-api";
+import type { Role } from "../../models/role";
 
 type TEditModalProps = {
   userData?: User;
@@ -15,16 +17,15 @@ export default function EditContainer({
   handleUpdate,
   isView = false,
 }: TEditModalProps) {
-  if (!open) return null;
-
   const [user, setUser] = useState<CreateUserDto>({
     email: userData?.email || "",
     password: "",
     fullname: userData?.fullname || "",
-    roleId: "8e412602-777b-40c3-9dc9-658278b919b1",
+    roleId: userData?.role.id || "",
     ...(userData?.id ? { userId: userData.id } : {}),
     ...(userData?.status ? { status: userData?.status } : {}),
   });
+  const [roles, setRoles] = useState<Role[]>([]);
 
   const createdAt = moment(userData?.createdAt).format("DD/MM/YYYY");
   const updatedAt = moment(userData?.updatedAt).format("DD/MM/YYYY");
@@ -37,13 +38,28 @@ export default function EditContainer({
   };
 
   const handleSelectRole = (newSelected: string[]) => {
-    setUser((prev) => ({
-      ...prev,
-      roleId: newSelected[0] || prev.roleId,
-    }));
+    console.log("Click");
+
+    const latest = newSelected[newSelected.length - 1];
+    setUser((prev) => ({ ...prev, roleId: latest || "" }));
+  };
+
+  const fetchRoles = async () => {
+    try {
+      const res = await getAllRole();
+      setRoles(res.roles);
+    } catch (err) {
+      console.error("Lỗi khi fetch roles:", err);
+    }
   };
 
   useEffect(() => {
+    fetchRoles();
+  }, []);
+
+  useEffect(() => {
+    console.log("User", user);
+
     if (!isView && handleUpdate) {
       handleUpdate(user);
     }
@@ -100,7 +116,7 @@ export default function EditContainer({
       <div className="my-4">
         <FilterTabs
           label="Role"
-          tabs={ROLES}
+          tabs={roles.map((r) => ({ label: r.name, value: r.id }))}
           selectedTabs={[user.roleId]}
           onSelectTab={handleSelectRole}
           isDisabled={isView}

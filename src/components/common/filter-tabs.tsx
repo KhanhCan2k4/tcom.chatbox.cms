@@ -1,6 +1,7 @@
+type TTabOption = string | { label: string; value: string };
 type TFilterTabsProps = {
-  label: string;
-  tabs: string[];
+  label?: string;
+  tabs: TTabOption[];
   selectedTabs: string[];
   onSelectTab?: (tabs: string[]) => void;
   multi?: boolean;
@@ -15,42 +16,56 @@ export default function FilterTabs({
   multi = false,
   isDisabled = false,
 }: TFilterTabsProps) {
-  const handleClick = (tab: string) => {
+  const getValue = (tab: TTabOption) =>
+    typeof tab === "string" ? tab : tab.value;
+
+  const getLabel = (tab: TTabOption) =>
+    typeof tab === "string" ? tab : tab.label;
+
+  const handleClick = (tab: TTabOption) => {
     if (isDisabled) return;
     if (!onSelectTab) return;
+    const value = getValue(tab);
+
     if (multi) {
-      if (selectedTabs.includes(tab)) {
-        onSelectTab(selectedTabs.filter((t) => t !== tab));
+      if (selectedTabs.includes(value)) {
+        onSelectTab(selectedTabs.filter((t) => t !== value));
       } else {
-        onSelectTab([...selectedTabs, tab]);
+        onSelectTab([...selectedTabs, value]);
       }
     } else {
-      if (selectedTabs.includes(tab)) {
+      if (selectedTabs.includes(value)) {
         onSelectTab([]);
       } else {
-        onSelectTab([tab]);
+        onSelectTab([value]);
       }
     }
   };
 
   return (
     <div className="flex flex-col gap-1">
-      <label className="font-medium">{label}</label>
-      <div className="mt-2 flex items-center flex-wrap gap-2 ">
-        {tabs.map((tab) => (
-          <button
-            key={tab}
-            onClick={() => handleClick(tab)}
-            disabled={isDisabled}
-            className={`capitalize text-sm transition-colors border border-gray-200 dark:border-gray-600  rounded px-3 py-2 min-w-16 ${
-              selectedTabs.includes(tab)
-                ? "text-black dark:text-white font-semibold underline"
-                : "text-gray-400 hover:text-black dark:hover:text-white "
-            }`}
-          >
-            {tab}
-          </button>
-        ))}
+      {label && <label className="font-medium">{label}</label>}
+      <div className={`${label && "mt-2"} flex items-center flex-wrap gap-3 `}>
+        {tabs.map((tab) => {
+          const value = getValue(tab);
+          const label = getLabel(tab);
+
+          return (
+            <button
+              key={value}
+              type="button"
+              onClick={() => handleClick(tab)}
+              disabled={isDisabled}
+              className={`capitalize text-sm transition-colors border border-gray-200 dark:border-gray-600  rounded px-3 py-2 min-w-16 ${
+                selectedTabs.includes(value)
+                  ? "text-black dark:text-white font-semibold underline"
+                  : "text-gray-400 hover:text-black dark:hover:text-white "
+              }`}
+            >
+              {label}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import axios from "axios";
+import Cookies from "js-cookie";
 import { getToken } from "../utils/storage";
 
 const api = axios.create({
@@ -13,7 +14,7 @@ const api = axios.create({
 
 // interceptor
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("accessToken");
+  const token = Cookies.get("access_token");
   const clientId = localStorage.getItem("clientId");
 
   if (token) {
@@ -22,7 +23,6 @@ api.interceptors.request.use((config) => {
   if (clientId) {
     config.headers["x-client-id"] = clientId;
   }
-
   return config;
 });
 

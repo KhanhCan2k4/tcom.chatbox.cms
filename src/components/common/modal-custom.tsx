@@ -47,7 +47,11 @@ export default function ModalCustom({
               )}
               <h2 className="text-lg font-semibold">{title}</h2>
               {description && <p className="text-sm mt-2">{description}</p>}
-              {children && <div className="mt-4">{children}</div>}
+              {children && (
+                <div className="mt-4" onClick={(e) => e.stopPropagation()}>
+                  {children}
+                </div>
+              )}
               <div className="flex justify-end gap-2 mt-6">
                 {buttons.map((btn, i) => (
                   <motion.div

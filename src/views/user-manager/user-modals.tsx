@@ -87,7 +87,7 @@ export default function UserModals({ modal, setModal }: TUserModalsProps) {
   return (
     <>
       {/* View Modal */}
-      {modal?.type === MODAL_TYPES.VIEW && user && (
+      {modal?.type === MODAL_TYPES.VIEW && modal.data && (
         <ModalCustom
           title="User"
           size="lg"
@@ -95,7 +95,7 @@ export default function UserModals({ modal, setModal }: TUserModalsProps) {
           onClose={() => setModal(null)}
           isLoading={loading}
         >
-          <EditContainer userData={user} isView={true} />
+          <EditContainer userData={modal.data} isView={true} />
         </ModalCustom>
       )}
 
