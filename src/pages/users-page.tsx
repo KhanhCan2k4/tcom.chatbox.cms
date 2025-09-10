@@ -105,7 +105,7 @@ export default function UserPage() {
     }, 500);
 
     return () => clearTimeout(delayDebounce);
-  }, [searchValue, setSearchParams]);
+  }, [searchValue]);
 
   return (
     <>
