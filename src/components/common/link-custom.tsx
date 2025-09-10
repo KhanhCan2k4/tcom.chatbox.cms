@@ -8,7 +8,7 @@ export default function LinkCustom({
   variant,
 }: ILinkCustomProps) {
   const location = useLocation();
-  const isActive = location.pathname === href;
+  const isActive = location.pathname.includes(href);
   const onlyIcon = icon && !label;
 
   let baseStyle = "flex items-center gap-3 px-3 py-3 text-sm transition";
