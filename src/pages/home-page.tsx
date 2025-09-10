@@ -116,8 +116,6 @@ export default function HomePage() {
       <div className="  gap-4">
         <TagPageCustom
           title="Admin Home"
-          subtitle={["Overview"]}
-          actions={[{ label: "Last 7 days" }, { label: "Last 30 days" }]}
         />
       </div>
       <div className="flex  gap-4 items-center">
@@ -163,10 +161,10 @@ export default function HomePage() {
                   ].map((label) => (
                     <ButtonCustom
                       key={label}
-                      color="blue"
                       label={label}
                       size="sm"
-                      variant={activeFilter === label ? "outline" : "filter"}
+                      variant="default"
+                      color={activeFilter === label ? "green" : "blue"}
                       onClick={() => handleFileFilter(label)}
                     />
                   ))}
@@ -215,20 +213,20 @@ export default function HomePage() {
           <div className="bg-white dark:bg-gray-900 border-gray-200 border-1  rounded-xl h-full p-4 flex flex-col gap-3 shadow-sm">
             <div className="flex justify-between items-center">
               <h2 className="font-semibold leading-none">Recent Uploads</h2>
-              <div className="flex gap-1">
+              <div className="flex gap-1 ">
                 {buttons.map((btn) => (
                   <ButtonCustom
                     key={btn.value}
-                    variant={sortType === btn.value ? "outline" : "filter"}
+                    variant={"default"}
+                    color={sortType === btn.value ? "green" : "blue"}
                     label={btn.label}
-                    color={btn.color}
                     size="sm"
                     onClick={() => setSortType(btn.value)}
                   />
                 ))}
               </div>
             </div>
-            <div className="h-[580px] overflow-y-auto pr-1 space-y-1">
+            <div className="h-[580px] overflow-y-auto  space-y-1">
               {sortedUploads.slice(0, visibleCount).map((file, idx) => (
                 <UploadItem
                   key={idx}
