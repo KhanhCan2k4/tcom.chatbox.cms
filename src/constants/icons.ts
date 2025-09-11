@@ -2,6 +2,8 @@ import { FcGoogle } from "react-icons/fc";
 import { FaGithub, FaFacebook } from "react-icons/fa";
 import { TbError404, TbMessageChatbot, TbUsers } from "react-icons/tb";
 import { IoIosClose, IoIosCheckmark } from "react-icons/io";
+import { BiDotsHorizontalRounded } from "react-icons/bi";
+import { CiFileOn } from "react-icons/ci";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import {
   IoSettingsSharp,
@@ -76,6 +78,8 @@ const Icons: any = {
   FiEyeOff,
   CalendarIcon,
   MdOutlineBlock,
+  CiFileOn,
+  BiDotsHorizontalRounded,
 };
 
 export default Icons;

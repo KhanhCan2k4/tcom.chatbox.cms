@@ -6,11 +6,14 @@ import {
   updateRole,
   type TRolePayload,
 } from "../../api/role-api";
+import type { AxiosError } from "axios";
+import type { ApiResponse } from "../../models/api-response";
+import { toast } from "react-toastify";
 
-export const useRoles = (page: number, size: number) => {
+export const useRoles = (page: number, size: number, search: string) => {
   return useQuery({
-    queryKey: ["roles", page, size],
-    queryFn: () => getAllRole(page, size),
+    queryKey: ["roles", page, size, search],
+    queryFn: () => getAllRole(page, size, search),
   });
 };
 
@@ -20,6 +23,14 @@ export const useCreateRole = () => {
     mutationFn: (payload: TRolePayload) => createRole(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["roles"] });
+      toast.success("Create new role successfully!");
+    },
+    onError: (error: AxiosError<ApiResponse>) => {
+      error.response?.data?.message.forEach((msg, idx) =>
+        toast.error(msg, {
+          toastId: idx,
+        }),
+      );
     },
   });
 };
@@ -27,10 +38,26 @@ export const useCreateRole = () => {
 export const useUpdateRole = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, payload }: { id: string; payload: TRolePayload }) =>
-      updateRole(id, payload),
-    onSuccess: () => {
+    mutationFn: ({
+      roleId,
+      payload,
+    }: {
+      roleId: string;
+      payload: TRolePayload;
+    }) => updateRole(roleId, payload),
+    onSuccess: (_, variable) => {
       queryClient.invalidateQueries({ queryKey: ["roles"] });
+      queryClient.invalidateQueries({
+        queryKey: ["permissions", variable.roleId],
+      });
+      toast.success("Update role successfully!");
+    },
+    onError: (error: AxiosError<ApiResponse>) => {
+      error.response?.data?.message.forEach((msg, idx) =>
+        toast.error(msg, {
+          toastId: idx,
+        }),
+      );
     },
   });
 };
@@ -41,6 +68,14 @@ export const useDeleteRole = () => {
     mutationFn: (id: string) => deleteRole(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["roles"] });
+      toast.success("Delete role successfully!");
+    },
+    onError: (error: AxiosError<ApiResponse>) => {
+      error.response?.data?.message.forEach((msg, idx) =>
+        toast.error(msg, {
+          toastId: idx,
+        }),
+      );
     },
   });
 };

@@ -1,0 +1,106 @@
+import { useState } from "react";
+import Icons from "../../constants/icons";
+import { Permission } from "../../constants/enum";
+import { createDocumentTitle } from "../../utils/document";
+
+export default function FileList({
+  filesData,
+  can,
+  deleteFileMutation,
+  setSelectedServerFile,
+  setFormDocument,
+}: {
+  filesData: { data: string[] };
+  can: (permission: Permission) => boolean;
+  deleteFileMutation: { mutate: (fileName: string) => void };
+  setSelectedServerFile: (fileName: string) => void;
+  setFormDocument: (form: {
+    id: string;
+    title: string;
+    description: string;
+  }) => void;
+}) {
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+
+  const toggleMenu = (file: string) => {
+    setOpenMenu(openMenu === file ? null : file);
+  };
+
+  return (
+    <div className="divide-y divide-gray-200 rounded-lg relative">
+      {filesData.data.map((f) => (
+        <div
+          key={f}
+          className={`flex items-center justify-between py-2 px-2 relative transition border-none ${
+            openMenu === f
+              ? "bg-gray-100 dark:bg-gray-700"
+              : "hover:bg-gray-50 dark:hover:bg-gray-800"
+          }`}
+        >
+          <div className="flex items-center gap-2 min-w-0">
+            <Icons.CiFileOn className="w-6 h-6 text-gray-400 flex-shrink-0" />
+            <span
+              className="truncate text-sm text-gray-700 dark:text-gray-200"
+              title={f}
+            >
+              {f}
+            </span>
+          </div>
+          <button
+            onClick={() => toggleMenu(f)}
+            className="p-1 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 cursor-pointer"
+          >
+            <Icons.BiDotsHorizontalRounded className="w-5 h-5 text-gray-500 dark:text-gray-300" />
+          </button>
+          {openMenu === f && (
+            <>
+              <div
+                className="fixed inset-0 bg-black/30 z-10"
+                onClick={() => setOpenMenu(null)}
+              />
+
+              <div
+                className="absolute right-0 bottom-1/2 mt-1 w-44 rounded-xl 
+                bg-white dark:bg-gray-800 shadow-xl border-gray-200 border dark:border-gray-700 
+                ring-1 ring-black/5 z-20 overflow-hidden animate-fadeIn"
+              >
+                <div className="flex flex-col">
+                  {can(Permission.Document_Create) && (
+                    <button
+                      onClick={() => {
+                        setSelectedServerFile(f);
+                        setFormDocument({
+                          id: "",
+                          title: createDocumentTitle(f),
+                          description: "",
+                        });
+                        setOpenMenu(null);
+                      }}
+                      className="px-4 py-2 text-sm text-blue-600 dark:text-blue-400 text-left 
+                      hover:bg-blue-50 dark:hover:bg-gray-700 transition cursor-pointer"
+                    >
+                      Create new document
+                    </button>
+                  )}
+
+                  {can(Permission.File_Delete) && (
+                    <button
+                      onClick={() => {
+                        deleteFileMutation.mutate(f);
+                        setOpenMenu(null);
+                      }}
+                      className="px-4 py-2 text-sm text-red-600 dark:text-red-400 text-left 
+                      hover:bg-red-50 dark:hover:bg-gray-700 transition cursor-pointer"
+                    >
+                      Delete file
+                    </button>
+                  )}
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}

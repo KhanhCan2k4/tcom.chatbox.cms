@@ -10,11 +10,16 @@ import {
 import { toast } from "react-toastify";
 import type { AxiosError } from "axios";
 import type { ApiResponse } from "../../models/api-response";
+import { deleteFile, getAllFiles } from "../../api/file-api";
 
-export const useDocuments = (page: number, size: number, q: string) => {
+export const useDocuments = (
+  page: number,
+  size: number,
+  searchTitleKeyword: string,
+) => {
   return useQuery({
-    queryKey: ["documents", page, size, q],
-    queryFn: () => getAllDocument(page, size, q),
+    queryKey: ["documents", page, size, searchTitleKeyword],
+    queryFn: () => getAllDocument(page, size, searchTitleKeyword),
   });
 };
 
@@ -24,6 +29,7 @@ export const useCreateDocument = () => {
     mutationFn: (payload: TCreateDocument) => createDocument(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["documents"] });
+      queryClient.invalidateQueries({ queryKey: ["files"] });
       toast.success("Create new document successfully!");
     },
     onError: (error: AxiosError<ApiResponse>) => {
@@ -78,5 +84,31 @@ export const useDetailDocument = (id: string) => {
     queryKey: ["document", id],
     queryFn: () => getDetailedDocument(id),
     enabled: !!id,
+  });
+};
+
+export const useFiles = () => {
+  return useQuery({
+    queryKey: ["files"],
+    queryFn: () => getAllFiles(),
+  });
+};
+
+export const useDeleteFile = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (filePath: string) => deleteFile(filePath),
+    onSuccess: () => {
+      toast.success("File deleted successfully!");
+      queryClient.invalidateQueries({ queryKey: ["files"] });
+    },
+    onError: (error: AxiosError<ApiResponse>) => {
+      error.response?.data?.message.forEach((msg, idx) =>
+        toast.error(msg, {
+          toastId: idx,
+        }),
+      );
+    },
   });
 };
