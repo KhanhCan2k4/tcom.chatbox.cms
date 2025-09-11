@@ -51,10 +51,7 @@ export default function RolesPage() {
   const { data: permData } = usePermissions();
   const permissions: Record<string, TPermission[]> = permData?.data ?? {};
   const debouncedSearch = useDebounce(searchValue, 500);
-
-  useEffect(() => {
-    handlePageChange(1, size, debouncedSearch.trim());
-  }, [debouncedSearch, size]);
+  const { can } = useCan();
   const openForm = (role?: TRole) => {
     if (role) {
       setEditingRole(role);
@@ -119,7 +116,7 @@ export default function RolesPage() {
       <CardCustom
         title="Roles Manager"
         actions={[
-          ...(useCan().can(Permission.Role_Create)
+          ...(can(Permission.Role_Create)
             ? [{ label: "Add New Role", onClick: () => openForm() }]
             : []),
         ]}

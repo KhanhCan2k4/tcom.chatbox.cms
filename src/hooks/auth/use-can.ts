@@ -6,7 +6,7 @@ import { Role } from "../../constants/enum";
 export function useCan() {
   const { user } = useAuth();
 
-  if (user?.role === Role.SuperAdmin) {
+  if (user?.roleName === Role.SuperAdmin) {
     return {
       can: () => true,
       userPermissions: [],

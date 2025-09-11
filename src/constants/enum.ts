@@ -23,7 +23,7 @@ export enum Permission {
 
   File_Get = "FILE_GET",
   File_Create = "FILE_CREATE",
-  File_Updare = "FILE_UPDATE",
+  File_Update = "FILE_UPDATE",
   File_Delete = "FILE_DELETE",
 
   Role_Get = "ROLE_GET",
