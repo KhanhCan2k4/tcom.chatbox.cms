@@ -16,5 +16,7 @@ export const usePermissionsByRole = (role_id: string) => {
     queryKey: ["permissions", role_id],
     queryFn: () => getPermissionByRole(role_id),
     enabled: !!role_id,
+    refetchOnMount: "always",
+    refetchOnReconnect: true,
   });
 };

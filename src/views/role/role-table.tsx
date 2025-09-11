@@ -2,7 +2,8 @@ import { useState } from "react";
 import type { TRole } from "../../api/role-api";
 import { ButtonCustom, ModalCustom } from "../../components/common";
 import Icons from "../../constants/icons";
-import { Role } from "../../constants/enum";
+import { Permission, Role } from "../../constants/enum";
+import { useCan } from "../../hooks/auth/use-can";
 
 type RoleTableProps = {
   roles: TRole[];
@@ -14,7 +15,7 @@ export default function RoleTable({ roles, onEdit, onDelete }: RoleTableProps) {
   const [showModal, setShowModal] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [deleteName, setDeleteName] = useState<string>("");
-
+  const { can } = useCan();
   const handleDeleteClick = (id: string, name: string) => {
     setDeleteId(id);
     setDeleteName(name);
@@ -42,7 +43,7 @@ export default function RoleTable({ roles, onEdit, onDelete }: RoleTableProps) {
         </thead>
         <tbody>
           {roles.map((role) => {
-            const isSuperAdmin = role.code.toUpperCase() === Role.SuperAdmin;
+            const isSuperAdmin = role.name === Role.SuperAdmin;
             return (
               <tr
                 key={role.id}
@@ -51,22 +52,26 @@ export default function RoleTable({ roles, onEdit, onDelete }: RoleTableProps) {
                 <td className="p-2 text-center">{role.name}</td>
                 <td className="p-2 text-center font-bold">{role.code}</td>
                 <td className="p-2 text-center space-x-2">
-                  <ButtonCustom
-                    variant="icon"
-                    size="sm"
-                    color="yellow"
-                    onClick={() => onEdit(role)}
-                    icon={<Icons.EditIcon />}
-                    disabled={isSuperAdmin}
-                  />
-                  <ButtonCustom
-                    size="sm"
-                    onClick={() => handleDeleteClick(role.id, role.name)}
-                    variant="icon"
-                    color="red"
-                    icon={<Icons.DeleteIcon />}
-                    disabled={isSuperAdmin}
-                  />
+                  {can(Permission.Role_Update) && (
+                    <ButtonCustom
+                      variant="icon"
+                      size="sm"
+                      color="yellow"
+                      onClick={() => onEdit(role)}
+                      icon={<Icons.EditIcon />}
+                      disabled={isSuperAdmin}
+                    />
+                  )}
+                  {can(Permission.Role_Delete) && (
+                    <ButtonCustom
+                      size="sm"
+                      onClick={() => handleDeleteClick(role.id, role.name)}
+                      variant="icon"
+                      color="red"
+                      icon={<Icons.DeleteIcon />}
+                      disabled={isSuperAdmin}
+                    />
+                  )}
                 </td>
               </tr>
             );

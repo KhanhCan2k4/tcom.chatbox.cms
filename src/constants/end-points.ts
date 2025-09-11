@@ -38,11 +38,12 @@ const API_END_POINTS = {
   },
   PERMISSION: {
     GET: "/permissions",
-    BY_ROLE_CODE: (role_code: string) =>
-      `/permissions/by-role-code?roleCode=${role_code}`,
+    BY_ROLE: (role_id: string) => `/permissions/by-role/${role_id}`,
   },
   FILE: {
-    UPLOAD: `files`,
+    GET: `/files`,
+    UPLOAD: `/files`,
+    DELETE: (filePath: string) => `/files/${filePath}`,
     GET_BUFFER: (filePath: string) => `/files/${filePath}`,
   },
 };

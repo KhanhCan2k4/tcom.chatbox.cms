@@ -1,7 +1,7 @@
 export enum Role {
-  SuperAdmin = "SUPER_ADMIN",
-  Admin = "ADMIN",
-  User = "USER",
+  SuperAdmin = "Super Admin",
+  Admin = "Admin",
+  User = "User",
 }
 
 export enum DocumentStatus {
@@ -20,6 +20,11 @@ export enum Permission {
   Document_Create = "DOCUMENT_CREATE",
   Document_Update = "DOCUMENT_UPDATE",
   Document_Delete = "DOCUMENT_DELETE",
+
+  File_Get = "FILE_GET",
+  File_Create = "FILE_CREATE",
+  File_Updare = "FILE_UPDATE",
+  File_Delete = "FILE_DELETE",
 
   Role_Get = "ROLE_GET",
   Role_Create = "ROLE_CREATE",

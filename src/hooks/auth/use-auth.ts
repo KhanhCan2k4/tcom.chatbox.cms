@@ -32,13 +32,13 @@ export function useAuth() {
         data: { tokens },
       } = data;
       saveToken(tokens.accessToken);
-      queryClient.invalidateQueries({ queryKey: ["authUser"] });
+      queryClient.invalidateQueries({ queryKey: ["authMe"] });
     },
   });
 
   function logout() {
     removeToken();
-    queryClient.resetQueries();
+    queryClient.clear();
   }
 
   return {

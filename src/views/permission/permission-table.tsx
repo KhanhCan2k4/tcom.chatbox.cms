@@ -6,7 +6,7 @@ export default function PermissionTable({
   newRole,
   setNewRole,
 }: {
-  permissions: Record<string, TPermission[]>;
+  permissions: TPermission[];
   newRole: TRolePayload;
   setNewRole: React.Dispatch<React.SetStateAction<TRolePayload>>;
 }) {
@@ -36,9 +36,7 @@ export default function PermissionTable({
         <tbody>
           {Object.entries(permissions).map(([group, perms]) => {
             const getPerm = (action: string) =>
-              (perms as TPermission[]).find((p) =>
-                p.name.toLowerCase().includes(action),
-              );
+              perms.find((p) => p.name.toLowerCase().includes(action));
 
             return (
               <tr key={group} className="hover:bg-gray-50">

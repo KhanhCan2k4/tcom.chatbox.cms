@@ -1,7 +1,15 @@
 import mammoth from "mammoth";
 import { API_END_POINTS } from "../constants/end-points";
 import api from "../lib/api";
+import type { ApiResponse } from "../models/api-response";
 import { AllowedFileTypes } from "../constants/enum";
+
+export async function getAllFiles(): Promise<ApiResponse<string[]>> {
+  const response = await api.get<ApiResponse<string[]>>(
+    API_END_POINTS.FILE.GET,
+  );
+  return response.data;
+}
 
 export async function uploadFile(file: FormData) {
   const response = await api.post(API_END_POINTS.FILE.UPLOAD, file, {
@@ -9,6 +17,15 @@ export async function uploadFile(file: FormData) {
       "Content-Type": "multipart/form-data",
     },
   });
+  return response.data;
+}
+
+export async function deleteFile(
+  filePath: string,
+): Promise<ApiResponse<boolean>> {
+  const response = await api.delete<ApiResponse<boolean>>(
+    API_END_POINTS.FILE.DELETE(filePath),
+  );
   return response.data;
 }
 
