@@ -78,7 +78,7 @@ export default function UserTable({
                       size="sm"
                       icon={<Icons.EditIcon />}
                       onClick={() => onEdit(user)}
-                      // disabled={user.role.name === Role.SuperAdmin}
+                      disabled={user.role.name === Role.SuperAdmin}
                     />
                   )}
                   {can(Permission.User_Delete) && (
@@ -88,7 +88,7 @@ export default function UserTable({
                       size="sm"
                       icon={<Icons.DeleteIcon />}
                       onClick={() => onDelete(user)}
-                      // disabled={user.role.name === Role.SuperAdmin}
+                      disabled={user.role.name === Role.SuperAdmin}
                     />
                   )}
                 </td>
