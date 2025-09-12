@@ -10,7 +10,6 @@ import {
 import { toast } from "react-toastify";
 import type { AxiosError } from "axios";
 import type { ApiResponse } from "../../models/api-response";
-import { deleteFile, getAllFiles } from "../../api/file-api";
 
 export const useDocuments = (
   page: number,
@@ -84,31 +83,5 @@ export const useDetailDocument = (id: string) => {
     queryKey: ["document", id],
     queryFn: () => getDetailedDocument(id),
     enabled: !!id,
-  });
-};
-
-export const useFiles = () => {
-  return useQuery({
-    queryKey: ["files"],
-    queryFn: () => getAllFiles(),
-  });
-};
-
-export const useDeleteFile = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (filePath: string) => deleteFile(filePath),
-    onSuccess: () => {
-      toast.success("File deleted successfully!");
-      queryClient.invalidateQueries({ queryKey: ["files"] });
-    },
-    onError: (error: AxiosError<ApiResponse>) => {
-      error.response?.data?.message.forEach((msg, idx) =>
-        toast.error(msg, {
-          toastId: idx,
-        }),
-      );
-    },
   });
 };

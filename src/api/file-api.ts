@@ -20,6 +20,17 @@ export async function uploadFile(file: FormData) {
   return response.data;
 }
 
+export async function renameFile(
+  filePath: string,
+  fileName: string,
+): Promise<ApiResponse<string>> {
+  const response = await api.put<ApiResponse<string>>(
+    API_END_POINTS.FILE.RENAME(filePath),
+    { fileName },
+  );
+  return response.data;
+}
+
 export async function deleteFile(
   filePath: string,
 ): Promise<ApiResponse<boolean>> {
