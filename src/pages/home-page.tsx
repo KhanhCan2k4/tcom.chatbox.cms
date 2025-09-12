@@ -35,12 +35,6 @@ export default function HomePage() {
   const handleFileFilter = (filter: string) => {
     let data = [...recentConversations];
     switch (filter) {
-      case "Largest":
-        data.sort((a, b) => parseFloat(b.storage) - parseFloat(a.storage));
-        break;
-      case "Smallest":
-        data.sort((a, b) => parseFloat(a.storage) - parseFloat(b.storage));
-        break;
       case "Most":
         data.sort((a, b) => b.messages - a.messages);
         break;
@@ -114,9 +108,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col h-screen gap-4">
       <div className="  gap-4">
-        <TagPageCustom
-          title="Admin Home"
-        />
+        <TagPageCustom title="Admin Home" />
       </div>
       <div className="flex  gap-4 items-center">
         {simpleCards.map((card, index) => (
@@ -148,12 +140,10 @@ export default function HomePage() {
               className={` w-full bg-white text-gray-900  dark:bg-gray-900 dark:text-gray-100 dark:border-gray-700 rounded-xl p-4`}
             >
               <div className="flex justify-between items-center mb-3">
-                <h2 className="font-semibold">Recent Conversations</h2>
+                <h2 className="font-semibold">Recent Conversations (7 days )</h2>
                 <div className="flex flex-wrap gap-2">
                   {[
                     "All",
-                    "Largest",
-                    "Smallest",
                     "Most",
                     "Least",
                     "User-User",
@@ -176,7 +166,6 @@ export default function HomePage() {
                     <tr className="text-left">
                       <th className="p-3 font-semibold">Type</th>
                       <th className="p-3 font-semibold">Participants</th>
-                      <th className="p-3 font-semibold">Storage</th>
                       <th className="p-3 font-semibold">Messages</th>
                       <th className="p-3 font-semibold">Date</th>
                     </tr>
@@ -195,7 +184,6 @@ export default function HomePage() {
                         <td className="p-3">
                           {f.user1} - {f.user2}
                         </td>
-                        <td className="p-3">{f.storage}</td>
                         <td className="p-3">{f.messages}</td>
                         <td className="p-3">
                           {new Date(f.date * 1000).toLocaleString()}
@@ -212,7 +200,7 @@ export default function HomePage() {
         <div className="  flex-1  h-full flex flex-col gap-4">
           <div className="bg-white dark:bg-gray-900 border-gray-200 border-1  rounded-xl h-full p-4 flex flex-col gap-3 shadow-sm">
             <div className="flex justify-between items-center">
-              <h2 className="font-semibold leading-none">Recent Uploads</h2>
+              <h2 className="font-semibold leading-none">Recent Uploads (7 days )</h2>
               <div className="flex gap-1 ">
                 {buttons.map((btn) => (
                   <ButtonCustom
