@@ -19,6 +19,7 @@ import {
   IoArrowUpOutline,
   IoMenu,
   IoClose,
+  IoChevronDown,
 } from "react-icons/io5";
 import {
   MdKeyboardDoubleArrowLeft,
@@ -78,6 +79,7 @@ const Icons: any = {
   FiEyeOff,
   CalendarIcon,
   MdOutlineBlock,
+  IoChevronDown,
   CiFileOn,
   BiDotsHorizontalRounded,
 };

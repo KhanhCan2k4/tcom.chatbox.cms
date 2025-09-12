@@ -27,7 +27,7 @@ createRoot(document.getElementById("root")!).render(
         pauseOnFocusLoss
         draggable
         pauseOnHover={false}
-        theme="light"
+        theme="colored"
         transition={Bounce}
       />
     </QueryClientProvider>
