@@ -162,8 +162,8 @@ export const simpleCards = [
     badge: "12345 this month",
   },
   { title: "Documents", value: "Sources for GAR", badge: "999 indexed" },
-  { title: "Analytics", value: "Usage & performances", badge: "View reports" },
-  { title: "Settings", value: "org & security", badge: "Policies" },
+  { title: "Roles", value: "Usage & performances", badge: "View reports" },
+  { title: "Permissions", value: "org & security", badge: "Policies" },
 ];
 export const trafficData = [
   { channel: "Web", value: 120 },
@@ -193,22 +193,8 @@ export const compactCards: TStatCardProps[] = [
     variant: "compact",
   },
   {
-    title: "Avg response time",
-    value: "999",
-    badge: "View reports",
-    badgeType: "positive",
-    variant: "compact",
-  },
-  {
     title: "Docs indexed",
     value: "19989",
-    badge: "Policies",
-    badgeType: "negative",
-    variant: "compact",
-  },
-  {
-    title: "Errors (24h)",
-    value: "123",
     badge: "Policies",
     badgeType: "negative",
     variant: "compact",
@@ -275,4 +261,4 @@ export const buttons = [
   { label: "All", value: "all", color: "blue" },
   { label: "Uploading", value: "uploading", color: "red" },
   { label: "Indexed", value: "indexed", color: "green" },
-] as const; 
+] as const;

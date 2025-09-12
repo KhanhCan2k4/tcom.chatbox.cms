@@ -3,28 +3,17 @@ import AnalistCard from "../components/common/analytics-card";
 import ButtonCustom from "../components/common/button-custom";
 import UploadItem from "../components/common/recent-upload-item";
 import TagPageCustom from "../components/common/tag-page";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  Cell,
-} from "recharts";
+
 import {
   buttons,
   compactCards,
   recentConversations,
   recentUploads,
   simpleCards,
-  trafficData,
 } from "../constants/example_data";
-import { CHARCOLOR } from "../constants/color";
 
-const LOADING_DATA = 3;
-const LOADING_RECENT_CONVERSATION = 12;
+const LOADING_DATA = 15;
+const LOADING_RECENT_CONVERSATION = 20;
 
 export default function HomePage() {
   const [activeFilter, setActiveFilter] = useState("All");
@@ -46,12 +35,6 @@ export default function HomePage() {
   const handleFileFilter = (filter: string) => {
     let data = [...recentConversations];
     switch (filter) {
-      case "Largest":
-        data.sort((a, b) => parseFloat(b.storage) - parseFloat(a.storage));
-        break;
-      case "Smallest":
-        data.sort((a, b) => parseFloat(a.storage) - parseFloat(b.storage));
-        break;
       case "Most":
         data.sort((a, b) => b.messages - a.messages);
         break;
@@ -125,11 +108,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col h-screen gap-4">
       <div className="  gap-4">
-        <TagPageCustom
-          title="Admin Home"
-          subtitle={["Overview"]}
-          actions={[{ label: "Last 7 days" }, { label: "Last 30 days" }]}
-        />
+        <TagPageCustom title="Admin Home" />
       </div>
       <div className="flex  gap-4 items-center">
         {simpleCards.map((card, index) => (
@@ -161,35 +140,30 @@ export default function HomePage() {
               className={` w-full bg-white text-gray-900  dark:bg-gray-900 dark:text-gray-100 dark:border-gray-700 rounded-xl p-4`}
             >
               <div className="flex justify-between items-center mb-3">
-                <h2 className="font-semibold">Recent Conversations</h2>
+                <h2 className="font-semibold">
+                  Recent Conversations (7 days )
+                </h2>
                 <div className="flex flex-wrap gap-2">
-                  {[
-                    "All",
-                    "Largest",
-                    "Smallest",
-                    "Most",
-                    "Least",
-                    "User-User",
-                    "User-Bot",
-                  ].map((label) => (
-                    <ButtonCustom
-                      key={label}
-                      color="blue"
-                      label={label}
-                      size="sm"
-                      variant={activeFilter === label ? "outline" : "filter"}
-                      onClick={() => handleFileFilter(label)}
-                    />
-                  ))}
+                  {["All", "Most", "Least", "User-User", "User-Bot"].map(
+                    (label) => (
+                      <ButtonCustom
+                        key={label}
+                        label={label}
+                        size="sm"
+                        variant="default"
+                        color={activeFilter === label ? "green" : "blue"}
+                        onClick={() => handleFileFilter(label)}
+                      />
+                    ),
+                  )}
                 </div>
               </div>
-              <div className="h-[550px] overflow-y-auto convo-scroll">
+              <div className="h-[580px] overflow-y-auto convo-scroll">
                 <table className="w-full text-sm border-collapse border-1 border-gray-200 dark:border-gray-700">
                   <thead className="bg-gray-100 dark:bg-gray-800 sticky top-0 z-10">
                     <tr className="text-left">
                       <th className="p-3 font-semibold">Type</th>
                       <th className="p-3 font-semibold">Participants</th>
-                      <th className="p-3 font-semibold">Storage</th>
                       <th className="p-3 font-semibold">Messages</th>
                       <th className="p-3 font-semibold">Date</th>
                     </tr>
@@ -208,7 +182,6 @@ export default function HomePage() {
                         <td className="p-3">
                           {f.user1} - {f.user2}
                         </td>
-                        <td className="p-3">{f.storage}</td>
                         <td className="p-3">{f.messages}</td>
                         <td className="p-3">
                           {new Date(f.date * 1000).toLocaleString()}
@@ -223,64 +196,25 @@ export default function HomePage() {
           </div>
         </div>
         <div className="  flex-1  h-full flex flex-col gap-4">
-          <div className=" border-gray-200 border-1  rounded-xl h-[50%] items-center shadow-sm">
-            <div className="w-full h-full bg-white  dark:bg-gray-900 rounded-xl p-4">
-              <h2 className="mb-2 font-semibold"> Traffic by Channel (7d)</h2>
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  layout="vertical"
-                  data={trafficData}
-                  margin={{ top: 10, right: 20, left: 20, bottom: 20 }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#ccc" />
-                  <XAxis type="number" />
-                  <YAxis dataKey="channel" type="category" />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "#333",
-                      border: "none",
-                      borderRadius: "8px",
-                    }}
-                    itemStyle={{
-                      color: "#fff",
-                      fontWeight: 600,
-                    }}
-                    labelStyle={{
-                      color: "#facc15",
-                      fontWeight: 600,
-                    }}
-                  />
-                  <Bar dataKey="value" barSize={20}>
-                    {trafficData.map((entry, index) => (
-                      <Cell
-                        key={`cell-${index}`}
-                        fill={CHARCOLOR[index]}
-                        stroke={CHARCOLOR[index]}
-                        strokeDasharray="4 2"
-                      />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-          <div className="bg-white dark:bg-gray-900 border-gray-200 border-1  rounded-xl h-[50%] p-4 flex flex-col gap-3 shadow-sm">
+          <div className="bg-white dark:bg-gray-900 border-gray-200 border-1  rounded-xl h-full p-4 flex flex-col gap-3 shadow-sm">
             <div className="flex justify-between items-center">
-              <h2 className="font-semibold leading-none">Recent Uploads</h2>
-              <div className="flex gap-1">
+              <h2 className="font-semibold leading-none">
+                Recent Uploads (7 days )
+              </h2>
+              <div className="flex gap-1 ">
                 {buttons.map((btn) => (
                   <ButtonCustom
                     key={btn.value}
-                    variant={sortType === btn.value ? "outline" : "filter"}
+                    variant={"default"}
+                    color={sortType === btn.value ? "green" : "blue"}
                     label={btn.label}
-                    color={btn.color}
                     size="sm"
                     onClick={() => setSortType(btn.value)}
                   />
                 ))}
               </div>
             </div>
-            <div className="h-80 overflow-y-auto pr-1 space-y-1">
+            <div className="h-[580px] overflow-y-auto  space-y-1">
               {sortedUploads.slice(0, visibleCount).map((file, idx) => (
                 <UploadItem
                   key={idx}
