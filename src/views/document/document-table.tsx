@@ -76,14 +76,12 @@ export default function DocumentTable({
   const handleDeleteDocument = (id: string) => {
     deleteDoc.mutate(id);
   };
-
   const handleCloseModal = () => {
     setShowModal(false);
     setFileUrl("");
     setDocHtml(null);
     setSelectedId(null);
   };
-
   return (
     <div className="flex flex-col h-full">
       <div className="flex-1 overflow-y-auto">
@@ -99,63 +97,74 @@ export default function DocumentTable({
             </tr>
           </thead>
           <tbody>
-            {docs?.map((d) => (
-              <tr
-                key={d.id}
-                className="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/20"
-              >
-                <td
-                  className="p-2 w-60 max-w-60 truncate cursor-pointer"
-                  onClick={() => handleShowDocument(d)}
+            {docs && docs.length > 0 ? (
+              docs.map((d) => (
+                <tr
+                  key={d.id}
+                  className="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/20"
                 >
-                  {d.title}
-                </td>
-                <td className="p-2 text-center font-bold">
-                  {formatSize(d.size)}
-                </td>
-                <td className="p-2 text-center">
-                  <StatusBadgeCustom status={DocumentStatus[d.status]} />
-                </td>
-                <td className="p-2 text-center">
-                  {dayjs(d.createdAt).format("DD/MM/YYYY")}
-                </td>
-                <td className="p-2 text-center">
-                  {dayjs(d.updatedAt).fromNow()}
-                </td>
-                <td className="p-2 text-center space-x-2">
-                  {can(Permission.Document_Get) && (
-                    <ButtonCustom
-                      variant="icon"
-                      color="blue"
-                      size="sm"
-                      onClick={() => navigate(URLS.DOCUMENT_DETAIL(d.id))}
-                      icon={<Icons.ViewIcon />}
-                    />
-                  )}
-                  {can(Permission.Document_Update) && (
-                    <ButtonCustom
-                      variant="icon"
-                      size="sm"
-                      onClick={() => onEdit(d)}
-                      icon={<Icons.EditIcon />}
-                    />
-                  )}
-                  {can(Permission.Document_Delete) && (
-                    <ButtonCustom
-                      variant="icon"
-                      color="red"
-                      size="sm"
-                      onClick={() => handleDeleteDocument(d.id)}
-                      icon={<Icons.DeleteIcon />}
-                    />
-                  )}
+                  <td
+                    className="p-2 w-60 max-w-60 truncate cursor-pointer"
+                    onClick={() => handleShowDocument(d)}
+                  >
+                    {d.title}
+                  </td>
+                  <td className="p-2 text-center font-bold">
+                    {formatSize(d.size)}
+                  </td>
+                  <td className="p-2 text-center">
+                    <StatusBadgeCustom status={DocumentStatus[d.status]} />
+                  </td>
+                  <td className="p-2 text-center">
+                    {dayjs(d.createdAt).format("DD/MM/YYYY")}
+                  </td>
+                  <td className="p-2 text-center">
+                    {dayjs(d.updatedAt).fromNow()}
+                  </td>
+                  <td className="p-2 text-center space-x-2">
+                    {can(Permission.Document_Get) && (
+                      <ButtonCustom
+                        variant="icon"
+                        color="blue"
+                        size="sm"
+                        onClick={() => navigate(URLS.DOCUMENT_DETAIL(d.id))}
+                        icon={<Icons.ViewIcon />}
+                      />
+                    )}
+                    {can(Permission.Document_Update) && (
+                      <ButtonCustom
+                        variant="icon"
+                        size="sm"
+                        color="yellow"
+                        onClick={() => onEdit(d)}
+                        icon={<Icons.EditIcon />}
+                      />
+                    )}
+                    {can(Permission.Document_Delete) && (
+                      <ButtonCustom
+                        variant="icon"
+                        color="red"
+                        size="sm"
+                        onClick={() => handleDeleteDocument(d.id)}
+                        icon={<Icons.DeleteIcon />}
+                      />
+                    )}
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td
+                  colSpan={6}
+                  className="p-4 text-center text-gray-500 dark:text-gray-400 italic"
+                >
+                  Not found documents!
                 </td>
               </tr>
-            ))}
+            )}
           </tbody>
         </table>
       </div>
-
       <ModalCustom
         open={showModal}
         onClose={handleCloseModal}

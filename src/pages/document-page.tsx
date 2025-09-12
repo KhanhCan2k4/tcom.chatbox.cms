@@ -23,7 +23,6 @@ import useDebounce from "../hooks/use-debounce";
 import { useCan } from "../hooks/auth/use-can";
 import { Permission } from "../constants/enum";
 import FileList from "../views/document/file-list";
-import { useFiles } from "../hooks/file/use-file";
 
 export default function DocumentPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -41,7 +40,6 @@ export default function DocumentPage() {
     "searchTitleKeyword",
   );
   const { data } = useDocuments(page, size, keyword);
-  const { data: filesData, isLoading: isLoadingFiles } = useFiles();
   const createDocument = useCreateDocument();
   const updateDoc = useUpdateDocument();
   const { can } = useCan();
@@ -217,20 +215,11 @@ export default function DocumentPage() {
             </CardCustom>
             <CardCustom title="Files on Server" className="col-span-4">
               {can(Permission.File_Get) ? (
-                isLoadingFiles ? (
-                  <div className="text-gray-500 text-sm">Loading files...</div>
-                ) : filesData?.data && filesData.data.length > 0 ? (
-                  <FileList
-                    filesData={filesData}
-                    can={can}
-                    setSelectedServerFile={setSelectedServerFile}
-                    setFormDocument={setFormDocument}
-                  />
-                ) : (
-                  <div className="text-gray-400 text-sm text-center italic">
-                    No files available
-                  </div>
-                )
+                <FileList
+                  can={can}
+                  setSelectedServerFile={setSelectedServerFile}
+                  setFormDocument={setFormDocument}
+                />
               ) : (
                 <div className="border-2 border-dashed rounded-lg h-40 flex items-center flex-col justify-center text-sm cursor-not-allowed opacity-90 border-gray-200 bg-gray-50">
                   <p className="text-gray-400">
