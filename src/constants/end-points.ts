@@ -48,6 +48,7 @@ const API_END_POINTS = {
   FILE: {
     GET: `/files`,
     UPLOAD: `/files`,
+    RENAME: (filePath: string) => `/files/${filePath}`,
     DELETE: (filePath: string) => `/files/${filePath}`,
     GET_BUFFER: (filePath: string) => `/files/${filePath}`,
   },

@@ -23,8 +23,8 @@ export async function uploadFile(file: FormData) {
 export async function renameFile(
   filePath: string,
   fileName: string,
-): Promise<ApiResponse<boolean>> {
-  const response = await api.put<ApiResponse<boolean>>(
+): Promise<ApiResponse<string>> {
+  const response = await api.put<ApiResponse<string>>(
     API_END_POINTS.FILE.RENAME(filePath),
     { fileName },
   );

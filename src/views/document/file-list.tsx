@@ -50,6 +50,8 @@ export default function FileList({
 
   const handleRename = (oldName: string) => {
     if (newName.trim() && newName !== oldName) {
+      console.log(`Renaming file from ${oldName} to ${newName}`);
+
       renameFile.mutate({ filePath: oldName, fileName: newName });
     }
     setEditingFile(null);
@@ -85,7 +87,10 @@ export default function FileList({
                     setNewName("");
                   }
                 }}
-                style={{ width: `${Math.max(f.length, 1)}ch` }}
+                style={{
+                  width: `${Math.max(f.length, 1)}ch`,
+                  minWidth: "8rem",
+                }}
                 className="text-sm px-2 py-1 rounded-md border border-gray-300 dark:border-gray-600
              focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
              bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-200 transition duration-150"
