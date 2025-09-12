@@ -14,6 +14,11 @@ const API_END_POINTS = {
     UPDATED: (id: string) => `/documents/${id}`,
     DELETED: (id: string) => `/documents/${id}`,
   },
+  DOCUMENT_CHUNK: {
+    GET_CHUNKS: (document_id: string) =>
+      `/document-chunks/${document_id}/chunks`,
+    DETAIL: (chunk_id: string) => `/document-chunks/${chunk_id}`,
+  },
   CONVERSATION_HISTORY: {
     GET: `/chat/batched`,
     CREATE: `/chat`,

@@ -15,9 +15,9 @@ export default function Forbidden() {
         </p>
         <Link
           to={URLS.HOME}
-          className="bg-blue-500 cursor-pointer text-white px-4 py-2 rounded hover:bg-blue-600 transition"
+          className="bg-blue-500 cursor-pointer text-white px-4 py-2 rounded hover:bg-blue-600 transition uppercase"
         >
-          Go Back
+          Home
         </Link>
       </div>
     </div>
