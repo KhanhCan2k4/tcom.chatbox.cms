@@ -27,9 +27,13 @@ export default function FileList({
   const [editingFile, setEditingFile] = useState<string | null>(null);
   const [newName, setNewName] = useState("");
   const [page, setPage] = useState(1);
-  const pageSize = 5;
+  const SIZE_PAGE = 5;
   const containerRef = useRef<HTMLDivElement>(null);
-  const { data: filesData, isLoading: isLoadingFiles } = useFiles();
+
+  const { data: filesData, isLoading: isLoadingFiles } = useFiles(
+    page,
+    SIZE_PAGE,
+  );
   const renameFile = useRenameFile();
   const deleteFile = useDeleteFile();
 
@@ -63,17 +67,21 @@ export default function FileList({
   if (isLoadingFiles)
     return <div className="text-gray-500 text-sm">Loading files...</div>;
 
-  if (!filesData || filesData.data.length === 0)
+  if (!filesData?.data?.data || filesData?.data?.data.length === 0)
     return (
       <div className="text-gray-400 text-sm text-center italic">
         No files available
       </div>
     );
 
-  const totalFiles = filesData.data.length;
-  const totalPages = Math.ceil(totalFiles / pageSize);
-  const startIndex = (page - 1) * pageSize;
-  const currentFiles = filesData.data.slice(startIndex, startIndex + pageSize);
+  const {
+    data: fileList,
+    page: currentPage,
+    total,
+    totalInPage,
+    totalPage,
+    size,
+  } = filesData.data;
 
   return (
     <div className="flex flex-col gap-2">
@@ -81,7 +89,7 @@ export default function FileList({
         ref={containerRef}
         className="divide-y divide-gray-200 rounded-lg relative max-h-96 overflow-y-auto min-h-60"
       >
-        {currentFiles.map((f) => (
+        {fileList?.map((f: string) => (
           <div
             key={f}
             className={`flex items-center justify-between py-2 px-2 relative transition border-none ${
@@ -144,7 +152,7 @@ export default function FileList({
                   className={`absolute right-0 w-44 rounded-xl 
                   bg-white dark:bg-gray-800 shadow-xl border-gray-200 border dark:border-gray-700 
                   ring-1 ring-black/5 z-20 overflow-hidden animate-fadeIn
-                  ${menuDirection === "down" ? "top-full mt-1" : "bottom-full mb-1"}`}
+                  ${menuDirection === "down" ? "top-1/3 mt-1" : "bottom-1/3 mb-1"}`}
                 >
                   <div className="flex flex-col">
                     {can(Permission.Document_Create) && (
@@ -198,20 +206,20 @@ export default function FileList({
       </div>
       <div className="flex justify-between items-center mt-3 text-sm text-gray-500 dark:text-gray-400">
         <span>
-          Show {(page - 1) * pageSize + 1} –{" "}
-          {Math.min(page * pageSize, totalFiles)} / {totalFiles}
+          Show {(currentPage - 1) * size + 1} –{" "}
+          {(currentPage - 1) * size + totalInPage} / {total}
         </span>
         <div className="flex items-center gap-2">
           <ButtonCustom
-            disabled={page === 1}
-            onClick={() => setPage((p) => p - 1)}
+            disabled={currentPage === 1}
+            onClick={() => setPage((p) => Math.max(1, p - 1))}
             label="Prev"
             variant="outline"
             size="sm"
           />
           <ButtonCustom
-            disabled={page === totalPages}
-            onClick={() => setPage((p) => p + 1)}
+            disabled={currentPage === totalPage}
+            onClick={() => setPage((p) => Math.min(totalPage, p + 1))}
             label="Next"
             variant="outline"
             size="sm"

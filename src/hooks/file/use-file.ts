@@ -4,10 +4,10 @@ import { toast } from "react-toastify";
 import type { AxiosError } from "axios";
 import type { ApiResponse } from "../../models/api-response";
 
-export const useFiles = () => {
+export const useFiles = (page: number, size: number) => {
   return useQuery({
-    queryKey: ["files"],
-    queryFn: () => getAllFiles(),
+    queryKey: ["files", page, size],
+    queryFn: () => getAllFiles(page, size),
   });
 };
 

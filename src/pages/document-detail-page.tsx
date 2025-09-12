@@ -35,7 +35,7 @@ export default function DocumentDetailPage() {
 
   if (!id) return <div className="p-6">Waiting for document ID...</div>;
   if (isLoading) return <div className="p-6">Loading document...</div>;
-  if (error) return <div className="p-6">Document not found</div>;
+  if (error || !doc) return <div className="p-6">Document not found</div>;
 
   return (
     <div className="p-6 flex flex-col gap-6">
