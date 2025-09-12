@@ -2,17 +2,16 @@ import { useRef, useState } from "react";
 import Icons from "../../constants/icons";
 import { Permission } from "../../constants/enum";
 import { createDocumentTitle } from "../../utils/document";
+import { useDeleteFile, useRenameFile } from "../../hooks/file/use-file";
 
 export default function FileList({
   filesData,
   can,
-  deleteFileMutation,
   setSelectedServerFile,
   setFormDocument,
 }: {
   filesData: { data: string[] };
   can: (permission: Permission) => boolean;
-  deleteFileMutation: { mutate: (fileName: string) => void };
   setSelectedServerFile: (fileName: string) => void;
   setFormDocument: (form: {
     id: string;
@@ -22,7 +21,11 @@ export default function FileList({
 }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [menuDirection, setMenuDirection] = useState<"up" | "down">("down");
+  const [editingFile, setEditingFile] = useState<string | null>(null);
+  const [newName, setNewName] = useState("");
   const containerRef = useRef<HTMLDivElement>(null);
+  const renameFile = useRenameFile();
+  const deleteFile = useDeleteFile();
 
   const toggleMenu = (file: string, e: React.MouseEvent<HTMLButtonElement>) => {
     if (openMenu === file) {
@@ -45,6 +48,14 @@ export default function FileList({
     setOpenMenu(file);
   };
 
+  const handleRename = (oldName: string) => {
+    if (newName.trim() && newName !== oldName) {
+      renameFile.mutate({ filePath: oldName, fileName: newName });
+    }
+    setEditingFile(null);
+    setNewName("");
+  };
+
   return (
     <div
       ref={containerRef}
@@ -61,19 +72,47 @@ export default function FileList({
         >
           <div className="flex items-center gap-2 min-w-0">
             <Icons.CiFileOn className="w-6 h-6 text-gray-400 flex-shrink-0" />
-            <span
-              className="truncate text-sm text-gray-700 dark:text-gray-200"
-              title={f}
-            >
-              {f}
-            </span>
+            {editingFile === f ? (
+              <input
+                value={newName}
+                autoFocus
+                onChange={(e) => setNewName(e.target.value)}
+                onBlur={() => handleRename(f)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") handleRename(f);
+                  if (e.key === "Escape") {
+                    setEditingFile(null);
+                    setNewName("");
+                  }
+                }}
+                style={{ width: `${Math.max(f.length, 1)}ch` }}
+                className="text-sm px-2 py-1 rounded-md border border-gray-300 dark:border-gray-600
+             focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+             bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-200 transition duration-150"
+              />
+            ) : (
+              <span
+                onClick={() => {
+                  if (can(Permission.File_Update)) {
+                    setEditingFile(f);
+                    setNewName(f);
+                  }
+                }}
+                className="truncate text-sm text-gray-700 dark:text-gray-200 cursor-pointer"
+                title={f}
+              >
+                {f}
+              </span>
+            )}
           </div>
+
           <button
             onClick={(e) => toggleMenu(f, e)}
             className="p-1 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 cursor-pointer"
           >
             <Icons.BiDotsHorizontalRounded className="w-5 h-5 text-gray-500 dark:text-gray-300" />
           </button>
+
           {openMenu === f && (
             <>
               <div
@@ -104,10 +143,23 @@ export default function FileList({
                       Create new document
                     </button>
                   )}
+                  {can(Permission.File_Update) && (
+                    <button
+                      onClick={() => {
+                        setEditingFile(f);
+                        setNewName(f);
+                        setOpenMenu(null);
+                      }}
+                      className="px-4 py-2 text-sm text-blue-600 dark:text-blue-400 text-left 
+                        hover:bg-blue-50 dark:hover:bg-gray-700 transition cursor-pointer"
+                    >
+                      Rename file
+                    </button>
+                  )}
                   {can(Permission.File_Delete) && (
                     <button
                       onClick={() => {
-                        deleteFileMutation.mutate(f);
+                        deleteFile.mutate(f);
                         setOpenMenu(null);
                       }}
                       className="px-4 py-2 text-sm text-red-600 dark:text-red-400 text-left 

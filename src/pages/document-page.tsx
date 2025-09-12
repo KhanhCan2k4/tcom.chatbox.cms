@@ -14,8 +14,6 @@ import {
   useCreateDocument,
   useDocuments,
   useUpdateDocument,
-  useFiles,
-  useDeleteFile,
 } from "../hooks/document/use-document";
 import type {
   TCreateDocument,
@@ -25,6 +23,7 @@ import useDebounce from "../hooks/use-debounce";
 import { useCan } from "../hooks/auth/use-can";
 import { Permission } from "../constants/enum";
 import FileList from "../views/document/file-list";
+import { useFiles } from "../hooks/file/use-file";
 
 export default function DocumentPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -43,7 +42,6 @@ export default function DocumentPage() {
   );
   const { data } = useDocuments(page, size, keyword);
   const { data: filesData, isLoading: isLoadingFiles } = useFiles();
-  const deleteFileMutation = useDeleteFile();
   const createDocument = useCreateDocument();
   const updateDoc = useUpdateDocument();
   const { can } = useCan();
@@ -225,7 +223,6 @@ export default function DocumentPage() {
                   <FileList
                     filesData={filesData}
                     can={can}
-                    deleteFileMutation={deleteFileMutation}
                     setSelectedServerFile={setSelectedServerFile}
                     setFormDocument={setFormDocument}
                   />
