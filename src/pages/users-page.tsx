@@ -12,6 +12,8 @@ import UserModals from "../views/user-manager/user-modals";
 import MODAL_TYPES from "../constants/modal-type";
 import { usePagination } from "../hooks/pagination/use-pagination";
 import UserApi from "../api/user-api";
+import { Permission } from "../constants/enum";
+import { useCan } from "../hooks/auth/use-can";
 
 export default function UserPage() {
   const [users, setUsers] = useState<User[]>([]);
@@ -29,7 +31,7 @@ export default function UserPage() {
     () => searchParams.getAll("status"),
     [searchParams],
   );
-
+  const { can } = useCan();
   useEffect(() => {
     (async () => {
       try {
@@ -117,8 +119,9 @@ export default function UserPage() {
             title="User Manager"
             className="col-span-8 flex flex-col h-full"
             actions={[
-              { label: "Create User", onClick: () => openCreateModal() },
-              { label: "Export CSV" },
+              ...(can(Permission.User_Create)
+                ? [{ label: "Create User", onClick: () => openCreateModal() }]
+                : []),
             ]}
           >
             <UserFilter

@@ -1,3 +1,5 @@
+import { Role } from "../../constants/enum";
+
 type TTabOption = string | { label: string; value: string };
 type TFilterTabsProps = {
   label?: string;
@@ -49,6 +51,9 @@ export default function FilterTabs({
         {tabs.map((tab) => {
           const value = getValue(tab);
           const label = getLabel(tab);
+          if (label == Role.SuperAdmin) {
+            return null;
+          }
 
           return (
             <button
@@ -56,9 +61,9 @@ export default function FilterTabs({
               type="button"
               onClick={() => handleClick(tab)}
               disabled={isDisabled}
-              className={`capitalize text-sm transition-colors border border-gray-200 dark:border-gray-600  rounded px-3 py-2 min-w-16 ${
+              className={`capitalize text-sm transition-colors border  dark:border-gray-600 rounded-md py-2 px-3 min-w-16 hover:cursor-pointer ${
                 selectedTabs.includes(value)
-                  ? "text-black dark:text-white font-semibold underline"
+                  ? "text-black dark:text-white border-black"
                   : "text-gray-400 hover:text-black dark:hover:text-white "
               }`}
             >

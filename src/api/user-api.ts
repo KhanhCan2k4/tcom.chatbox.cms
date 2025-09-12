@@ -1,3 +1,4 @@
+import { API_END_POINTS } from "../constants/end-points";
 import api from "../lib/api";
 import type { ApiResponse } from "../models/api-response";
 import type { PaginatedResponse } from "../models/pagination";
@@ -5,12 +6,11 @@ import type { CreateUserDto, User } from "../models/user";
 import { buildUserQuery, type TUserFilter } from "../utils/user";
 
 const UserApi = {
-  // GET: list users with filters + pagination
   async getUsers(filters: TUserFilter) {
     const query = buildUserQuery(filters);
     try {
       const res = await api.get<PaginatedResponse<User>>(
-        `/users/list?${query}`,
+        API_END_POINTS.USER.GET(query),
       );
 
       return res.data.data;
@@ -20,34 +20,24 @@ const UserApi = {
     }
   },
 
-  // DEMO GET ROLE: get roles for list roles
-  async getRoles() {
-    try {
-      const res = await api.get<PaginatedResponse<User>>(`/roles/list`);
-
-      return res.data.data;
-    } catch (error) {
-      console.error("Error fetching users:", error);
-      throw error;
-    }
-  },
-
-  // GET: user by id
   async getUserById(id: string) {
     try {
-      const res = await api.get<ApiResponse<User>>(`/users/${id}`);
+      const res = await api.get<ApiResponse<User>>(
+        API_END_POINTS.USER.DETAIL(id),
+      );
       return res.data;
     } catch (error) {
       console.error("Error fetching user:", error);
-
       throw error;
     }
   },
 
-  // POST: create user
   async createUser(payload: CreateUserDto) {
     try {
-      const res = await api.post<ApiResponse<User>>(`/users/create`, payload);
+      const res = await api.post<ApiResponse<User>>(
+        API_END_POINTS.USER.CREATE,
+        payload,
+      );
       return res.data;
     } catch (error) {
       console.error("Error creating user:", error);
@@ -55,10 +45,12 @@ const UserApi = {
     }
   },
 
-  // PUT: update user
   async updateUser(payload: CreateUserDto) {
     try {
-      const res = await api.put<ApiResponse<User>>(`users/update`, payload);
+      const res = await api.put<ApiResponse<User>>(
+        API_END_POINTS.USER.UPDATE,
+        payload,
+      );
       return res.data;
     } catch (error) {
       console.error("Error updating user:", error);
@@ -66,10 +58,11 @@ const UserApi = {
     }
   },
 
-  // DELETE: remove user
   async deleteUser(id: string) {
     try {
-      const res = await api.delete<ApiResponse<null>>(`/users/${id}`);
+      const res = await api.delete<ApiResponse<null>>(
+        API_END_POINTS.USER.DELETE(id),
+      );
       return res.data;
     } catch (error) {
       console.error("Error deleting user:", error);

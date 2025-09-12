@@ -4,7 +4,7 @@ import FilterTabs from "../../components/common/filter-tabs";
 import type { CreateUserDto, User } from "../../models/user";
 import PasswordInput from "../../components/common/password-input";
 
-import { getAllRole } from "../../api/role-api";
+import { getAllRole, type TRole } from "../../api/role-api";
 import type { Role } from "../../models/role";
 
 type TEditModalProps = {
@@ -25,7 +25,7 @@ export default function EditContainer({
     ...(userData?.id ? { userId: userData.id } : {}),
     ...(userData?.status ? { status: userData?.status } : {}),
   });
-  const [roles, setRoles] = useState<Role[]>([]);
+  const [roles, setRoles] = useState<TRole[]>([]);
 
   const createdAt = moment(userData?.createdAt).format("DD/MM/YYYY");
   const updatedAt = moment(userData?.updatedAt).format("DD/MM/YYYY");
@@ -47,7 +47,7 @@ export default function EditContainer({
   const fetchRoles = async () => {
     try {
       const res = await getAllRole();
-      setRoles(res.roles);
+      setRoles(res.data.data);
     } catch (err) {
       console.error("Lỗi khi fetch roles:", err);
     }
@@ -58,8 +58,6 @@ export default function EditContainer({
   }, []);
 
   useEffect(() => {
-    console.log("User", user);
-
     if (!isView && handleUpdate) {
       handleUpdate(user);
     }
