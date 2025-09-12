@@ -50,8 +50,6 @@ export default function FileList({
 
   const handleRename = (oldName: string) => {
     if (newName.trim() && newName !== oldName) {
-      console.log(`Renaming file from ${oldName} to ${newName}`);
-
       renameFile.mutate({ filePath: oldName, fileName: newName });
     }
     setEditingFile(null);
