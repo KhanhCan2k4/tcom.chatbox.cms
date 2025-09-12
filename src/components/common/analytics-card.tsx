@@ -36,7 +36,10 @@ export default function AnalistCard({
 
   if (variant === "compact") {
     return (
-      <div className="bg-white  rounded-xl border border-gray-200 p-4 w-64 shadow-sm dark:bg-gray-900">
+      <div
+        className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm dark:bg-gray-900
+             flex-1 min-w-[200px] h-full"
+      >
         <p className="text-gray-400 text-sm">{title}</p>
         <div className="flex items-center justify-between mt-1">
           <p className="text-xl font-bold">{value}</p>

@@ -41,7 +41,7 @@ export default function ButtonCustom({
   };
 
   const variants: Record<string, string> = {
-    default: `${sizeMap[size]} ${colorMap[color]} bg-gray-100 border rounded-md`,
+    default: `${sizeMap[size]} ${colorMap[color]} bg-gray-100 dark:bg-gray-900 border rounded-md`,
     pill: `w-full ${sizeMap[size]} ${colorMap[color]} rounded-full`,
     circle: `${circleSizeMap[size]} ${colorMap[color]} rounded-full`,
     outline: `${sizeMap[size]} ${colorMap[color]} rounded-md min-w-20 border`,
