@@ -1,15 +1,29 @@
 import axios from "axios";
-import { API_URL } from "../constants/end-points";
+import Cookies from "js-cookie";
 import { getToken } from "../utils/storage";
 
 const api = axios.create({
-  // withCredentials: true,
-  baseURL: API_URL,
+  withCredentials: true,
+  baseURL: `${import.meta.env.VITE_API_URL}/api`,
   timeout: 5000,
   headers: {
     "Content-Type": "application/json",
     "x-client-id": "admin",
   },
+});
+
+// interceptor
+api.interceptors.request.use((config) => {
+  const token = Cookies.get("access_token");
+  const clientId = localStorage.getItem("clientId");
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  if (clientId) {
+    config.headers["x-client-id"] = clientId;
+  }
+  return config;
 });
 
 // Add request interceptor for debugging

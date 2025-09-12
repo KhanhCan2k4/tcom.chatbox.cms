@@ -24,6 +24,9 @@ import {
   usePermissionsByRole,
 } from "../hooks/permission/use-permission";
 import PermissionTable from "../views/permission/permission-table";
+import useDebounce from "../hooks/use-debounce";
+import { useCan } from "../hooks/auth/use-can";
+import { Permission } from "../constants/enum";
 
 const emptyRole: TRolePayload = {
   name: "",
@@ -35,17 +38,20 @@ export default function RolesPage() {
   const [showForm, setShowForm] = useState(false);
   const [editingRole, setEditingRole] = useState<TRole | null>(null);
   const [newRole, setNewRole] = useState<TRolePayload>(emptyRole);
-  const { page, size, handlePageChange } = usePagination(5);
-
-  const { data, isLoading } = useRoles(page, size);
+  const { page, size, searchKey, keyword, handlePageChange } = usePagination(
+    5,
+    "search",
+  );
+  const [searchValue, setSearchValue] = useState(searchKey ? keyword : "");
+  const { data, isLoading } = useRoles(page, size, searchValue.trim());
   const createRole = useCreateRole();
   const updateRole = useUpdateRole();
   const deleteRole = useDeleteRole();
-
+  const { data: rolePermsData } = usePermissionsByRole(editingRole?.id || "");
   const { data: permData } = usePermissions();
   const permissions: Record<string, TPermission[]> = permData?.data ?? {};
-  const { data: rolePermsData } = usePermissionsByRole(editingRole?.id ?? "");
-
+  const debouncedSearch = useDebounce(searchValue, 500);
+  const { can } = useCan();
   const openForm = (role?: TRole) => {
     if (role) {
       setEditingRole(role);
@@ -70,6 +76,10 @@ export default function RolesPage() {
     }
   }, [rolePermsData, editingRole]);
 
+  useEffect(() => {
+    handlePageChange(1, size, debouncedSearch.trim());
+  }, [debouncedSearch, size]);
+
   const generateRoleCode = (name: string) =>
     name
       .trim()
@@ -86,12 +96,11 @@ export default function RolesPage() {
       permissions: newRole.permissions,
     };
 
-    if (editingRole) {
+    if (editingRole?.id) {
       updateRole.mutate(
-        { id: editingRole.id, payload },
+        { roleId: editingRole.id, payload },
         { onSuccess: () => setShowForm(false) },
       );
-      setEditingRole(null);
     } else {
       createRole.mutate(payload, { onSuccess: () => setShowForm(false) });
     }
@@ -106,22 +115,42 @@ export default function RolesPage() {
       <TagPageCustom title="Roles" />
       <CardCustom
         title="Roles Manager"
-        actions={[{ label: "Add New Role", onClick: () => openForm() }]}
+        actions={[
+          ...(can(Permission.Role_Create)
+            ? [{ label: "Add New Role", onClick: () => openForm() }]
+            : []),
+        ]}
       >
+        <div className="mb-4">
+          <input
+            type="text"
+            placeholder="Search roles..."
+            value={searchValue}
+            onChange={(e) => setSearchValue(e.target.value)}
+            className="w-full px-4 py-2 rounded-md border border-gray-300 dark:border-gray-600
+              bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-gray-100
+              placeholder-gray-400 dark:placeholder-gray-500
+              focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+              outline-none transition-all shadow-sm"
+          />
+        </div>
+
         {isLoading ? (
           <div>Loading...</div>
         ) : (
           <>
             <RoleTable
-              roles={data?.roles ?? []}
+              roles={data?.data.data ?? []}
               onEdit={openForm}
               onDelete={handleDeleteRole}
             />
             <PaginationCustom
               page={page}
               size={size}
-              total={data?.total ?? 0}
-              onPageChange={handlePageChange}
+              total={data?.data.total ?? 0}
+              onPageChange={(newPage) =>
+                handlePageChange(newPage, size, debouncedSearch.trim())
+              }
             />
           </>
         )}

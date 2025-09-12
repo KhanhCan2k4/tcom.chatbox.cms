@@ -9,6 +9,9 @@ export default function StatusBadgeCustom({ status }: TStatusBadge) {
     Uploading:
       "bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-200",
     Error: "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-200",
+    Done: "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-200",
+    Progressing:
+      "bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-200",
   };
 
   return (

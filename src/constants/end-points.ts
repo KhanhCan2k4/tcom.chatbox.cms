@@ -8,10 +8,16 @@ const API_END_POINTS = {
     ME: `/auth/me`,
   },
   DOCUMENT: {
-    PAGINATED: `/documents/paginated`,
+    GET_ALL: `/documents`,
+    CREATE: `/documents`,
     DETAIL: (id: string) => `/documents/${id}`,
     UPDATED: (id: string) => `/documents/${id}`,
     DELETED: (id: string) => `/documents/${id}`,
+  },
+  DOCUMENT_CHUNK: {
+    GET_CHUNKS: (document_id: string) =>
+      `/document-chunks/${document_id}/chunks`,
+    DETAIL: (chunk_id: string) => `/document-chunks/${chunk_id}`,
   },
   CONVERSATION_HISTORY: {
     GET: `/chat/batched`,
@@ -37,7 +43,13 @@ const API_END_POINTS = {
   },
   PERMISSION: {
     GET: "/permissions",
-    BY_ROLE: (roleId: string) => `/permissions/by-role/${roleId}`,
+    BY_ROLE: (role_id: string) => `/permissions/by-role/${role_id}`,
+  },
+  FILE: {
+    GET: `/files`,
+    UPLOAD: `/files`,
+    DELETE: (filePath: string) => `/files/${filePath}`,
+    GET_BUFFER: (filePath: string) => `/files/${filePath}`,
   },
 };
 

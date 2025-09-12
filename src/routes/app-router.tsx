@@ -54,7 +54,7 @@ export default function AppRouter() {
               key={index}
               path={route.path}
               element={
-                <ProtectedRoute>
+                <ProtectedRoute permissionsRequired={route.permissionsRequired}>
                   <Layout>
                     <Element />
                   </Layout>

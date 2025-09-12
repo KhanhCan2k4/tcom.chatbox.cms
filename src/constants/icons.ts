@@ -2,6 +2,8 @@ import { FcGoogle } from "react-icons/fc";
 import { FaGithub, FaFacebook } from "react-icons/fa";
 import { TbError404, TbMessageChatbot, TbUsers } from "react-icons/tb";
 import { IoIosClose, IoIosCheckmark } from "react-icons/io";
+import { BiDotsHorizontalRounded } from "react-icons/bi";
+import { CiFileOn } from "react-icons/ci";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import {
   IoSettingsSharp,
@@ -17,10 +19,12 @@ import {
   IoArrowUpOutline,
   IoMenu,
   IoClose,
+  IoChevronDown,
 } from "react-icons/io5";
 import {
   MdKeyboardDoubleArrowLeft,
   MdKeyboardDoubleArrowRight,
+  MdOutlineBlock,
 } from "react-icons/md";
 import { RiUserSettingsLine } from "react-icons/ri";
 import { BsFiletypePdf, BsFiletypeDocx } from "react-icons/bs";
@@ -33,6 +37,7 @@ import {
   ViewIcon,
   BlockIcon,
   EditIcon,
+  CalendarIcon,
 } from "./svgs";
 
 const Icons: any = {
@@ -72,6 +77,11 @@ const Icons: any = {
   IoIosCheckmark,
   FiEye,
   FiEyeOff,
+  CalendarIcon,
+  MdOutlineBlock,
+  IoChevronDown,
+  CiFileOn,
+  BiDotsHorizontalRounded,
 };
 
 export default Icons;

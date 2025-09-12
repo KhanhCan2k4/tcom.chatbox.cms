@@ -1,6 +1,8 @@
+import { Permission } from "../constants/enum";
 import URLS from "../constants/urls";
-import ChatPage from "../pages/chat-page";
+import DocumentDetailPage from "../pages/document-detail-page";
 import DocumentPage from "../pages/document-page";
+import Forbidden from "../pages/forbidden";
 import HomePage from "../pages/home-page";
 import LoginPage from "../pages/login-page";
 import RolesPage from "../pages/role-page";
@@ -19,30 +21,69 @@ export const privateRoutes = [
     path: URLS.HOME,
     element: HomePage,
     layout: "main",
-    child: null,
-  },
-  {
-    path: URLS.CHATS,
-    element: ChatPage,
-    layout: "main",
-    child: null,
+    permissionsRequired: [],
   },
   {
     path: URLS.DOCUMENTS,
     element: DocumentPage,
     layout: "main",
-    child: null,
+    permissionsRequired: [
+      Permission.Document_Get,
+      Permission.Document_Create,
+      Permission.Document_Update,
+      Permission.Document_Delete,
+    ],
+    children: {
+      path: URLS.FORBIDDEN,
+      element: Forbidden,
+      layout: "main",
+      permissionsRequired: [],
+    },
+  },
+  {
+    path: URLS.DOCUMENT_DETAIL(":id"),
+    element: DocumentDetailPage,
+    layout: "main",
+    permissionsRequired: [Permission.Document_Get],
+    children: {
+      path: URLS.FORBIDDEN,
+      element: Forbidden,
+      layout: "main",
+      permissionsRequired: [],
+    },
   },
   {
     path: URLS.USERS,
     element: UsersPage,
     layout: "main",
-    child: null,
+    permissionsRequired: [
+      Permission.User_Get,
+      Permission.User_Create,
+      Permission.User_Update,
+      Permission.User_Delete,
+    ],
+    children: {
+      path: URLS.FORBIDDEN,
+      element: Forbidden,
+      layout: "main",
+      permissionsRequired: [],
+    },
   },
   {
     path: URLS.ROLES,
     element: RolesPage,
     layout: "main",
-    child: null,
+    permissionsRequired: [
+      Permission.Role_Get,
+      Permission.Role_Create,
+      Permission.Role_Update,
+      Permission.Role_Delete,
+    ],
+    children: {
+      path: URLS.FORBIDDEN,
+      element: Forbidden,
+      layout: "main",
+      permissionsRequired: [],
+    },
   },
 ];
