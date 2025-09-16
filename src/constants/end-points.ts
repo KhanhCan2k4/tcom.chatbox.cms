@@ -34,7 +34,7 @@ const API_END_POINTS = {
     GENERATE: `/openai/generate`,
   },
   USER: {
-    GET: (query: string) => `/users/list?${query}`,
+    GET: "/users/list",
     DETAIL: (id: string) => `/users/${id}`,
     CREATE: `/users/create`,
     UPDATE: `/users/update`,

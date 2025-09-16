@@ -6,7 +6,7 @@ import Forbidden from "../pages/forbidden";
 import HomePage from "../pages/home-page";
 import LoginPage from "../pages/login-page";
 import RolesPage from "../pages/role-page";
-import UsersPage from "../pages/users-page";
+import UsersPage from "../pages/user-page";
 
 export const publicRoutes = [
   {

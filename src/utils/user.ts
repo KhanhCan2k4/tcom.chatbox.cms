@@ -20,7 +20,7 @@ export function buildUserQuery(filter: TUserFilter): string {
   if (filter.status && filter.status.length > 0) {
     const mapped = filter.status.map((s) => {
       if (s.toLowerCase() === "active") return USER_STATUS.ACTIVE;
-      if (s.toLowerCase() === "block") return USER_STATUS.BLOCK;
+      if (s.toLowerCase() === "block") return USER_STATUS.BLOCKED;
       return s;
     });
     params.append("status", mapped.join(","));

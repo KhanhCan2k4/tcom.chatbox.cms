@@ -81,7 +81,7 @@ export default function RoleTable({ roles, onEdit, onDelete }: RoleTableProps) {
 
       <ModalCustom
         title={`Delete role "${deleteName}"?`}
-        description={`Are you sure you want to delete the role "${deleteName}"?`}
+        description={`Are you sure you want to delete role: "${deleteName}" ?`}
         open={showModal}
         onClose={() => setShowModal(false)}
         buttons={[
