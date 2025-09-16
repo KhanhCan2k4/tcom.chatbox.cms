@@ -3,11 +3,19 @@ import { API_END_POINTS } from "../constants/end-points";
 import api from "../lib/api";
 import type { ApiResponse } from "../models/api-response";
 import { AllowedFileTypes } from "../constants/enum";
+import type { Pagination } from "../models/pagination";
 
-export async function getAllFiles(): Promise<ApiResponse<string[]>> {
-  const response = await api.get<ApiResponse<string[]>>(
+export async function getAllFiles(
+  page: number,
+  size: number,
+): Promise<ApiResponse<Pagination<string>>> {
+  const response = await api.get<ApiResponse<Pagination<string>>>(
     API_END_POINTS.FILE.GET,
+    {
+      params: { page, size },
+    },
   );
+
   return response.data;
 }
 
