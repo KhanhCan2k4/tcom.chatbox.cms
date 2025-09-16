@@ -42,8 +42,8 @@ const InputCustom: React.FC<IInputProps> = ({
 
             top-1/2 -translate-y-1/2 text-base
 
-            peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:text-blue-500
-            peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:-translate-y-1/2 peer-not-placeholder-shown:text-xs peer-not-placeholder-shown:text-blue-500
+            peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:text-gray-500
+            peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:-translate-y-1/2 peer-not-placeholder-shown:text-xs peer-not-placeholder-shown:text-gray-500
 
             ${bgColor === "transparent" ? "px-0" : "px-1"}
             ${bgClasses[bgColor]}

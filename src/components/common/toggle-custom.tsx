@@ -9,7 +9,7 @@ export default function ToggleCustom({
   onToggle,
 }: TToggleCustomProps) {
   return (
-    <label className="relative inline-flex items-center cursor-pointer w-14 h-6">
+    <label className="relative inline-flex items-center cursor-pointer w-15 h-6">
       <input
         type="checkbox"
         className="sr-only"
@@ -32,7 +32,7 @@ export default function ToggleCustom({
       )}
 
       <div
-        className={`flex justify-center items-center absolute top-1 left-0 w-4 h-4 bg-white rounded-full transition-transform ${enabled ? "translate-x-9" : "translate-x-1"}`}
+        className={`flex justify-center items-center absolute top-1 left-0 w-4 h-4 bg-white rounded-full transition-transform ${enabled ? "translate-x-10" : "translate-x-1"}`}
       >
         {enabled ? (
           <Icons.IoIosCheckmark className="text-green-600" />

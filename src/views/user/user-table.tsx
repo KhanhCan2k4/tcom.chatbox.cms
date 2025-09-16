@@ -71,7 +71,7 @@ export default function UserTable({
           <thead className="bg-gray-100 dark:bg-gray-800 sticky top-0">
             <tr>
               <th className="text-left p-2">Fullname</th>
-              <th className="text-center p-2">Email</th>
+              <th className="text-left p-2">Email</th>
               <th className="text-center p-2">Role</th>
               <th className="text-center p-2">Status</th>
               <th className="text-center p-2">Actions</th>
