@@ -1,81 +1,63 @@
+import { API_END_POINTS } from "../constants/end-points";
 import api from "../lib/api";
 import type { ApiResponse } from "../models/api-response";
 import type { PaginatedResponse } from "../models/pagination";
-import type { CreateUserDto, User } from "../models/user";
-import { buildUserQuery, type TUserFilter } from "../utils/user";
+import type { Role } from "../models/role";
 
-const UserApi = {
-  // GET: list users with filters + pagination
-  async getUsers(filters: TUserFilter) {
-    const query = buildUserQuery(filters);
-    try {
-      const res = await api.get<PaginatedResponse<User>>(
-        `/users/list?${query}`,
-      );
-
-      return res.data.data;
-    } catch (error) {
-      console.error("Error fetching users:", error);
-      throw error;
-    }
-  },
-
-  // DEMO GET ROLE: get roles for list roles
-  async getRoles() {
-    try {
-      const res = await api.get<PaginatedResponse<User>>(`/roles/list`);
-
-      return res.data.data;
-    } catch (error) {
-      console.error("Error fetching users:", error);
-      throw error;
-    }
-  },
-
-  // GET: user by id
-  async getUserById(id: string) {
-    try {
-      const res = await api.get<ApiResponse<User>>(`/users/${id}`);
-      return res.data;
-    } catch (error) {
-      console.error("Error fetching user:", error);
-
-      throw error;
-    }
-  },
-
-  // POST: create user
-  async createUser(payload: CreateUserDto) {
-    try {
-      const res = await api.post<ApiResponse<User>>(`/users/create`, payload);
-      return res.data;
-    } catch (error) {
-      console.error("Error creating user:", error);
-      throw error;
-    }
-  },
-
-  // PUT: update user
-  async updateUser(payload: CreateUserDto) {
-    try {
-      const res = await api.put<ApiResponse<User>>(`users/update`, payload);
-      return res.data;
-    } catch (error) {
-      console.error("Error updating user:", error);
-      throw error;
-    }
-  },
-
-  // DELETE: remove user
-  async deleteUser(id: string) {
-    try {
-      const res = await api.delete<ApiResponse<null>>(`/users/${id}`);
-      return res.data;
-    } catch (error) {
-      console.error("Error deleting user:", error);
-      throw error;
-    }
-  },
+export type TUser = {
+  id: string;
+  email: string;
+  fullname: string;
+  password: string;
+  status: number;
+  role: Role;
+  createdByUserId: string;
+  updatedByUserId: string;
 };
 
-export default UserApi;
+export type TUserPayload = {
+  email?: string;
+  password?: string;
+  fullname?: string;
+  roleId?: string;
+  status?: number;
+  userId?: string;
+};
+
+export async function getAllUsers(
+  page = 1,
+  size = 10,
+  search = "",
+  status = 1,
+): Promise<ApiResponse<PaginatedResponse<TUser>>> {
+  const response = await api.get<ApiResponse<PaginatedResponse<TUser>>>(
+    API_END_POINTS.USER.GET,
+    {
+      params: { page, size, search, status },
+    },
+  );
+  return response.data;
+}
+
+export async function createUser(payload: TUserPayload) {
+  const res = await api.post<ApiResponse<TUser>>(
+    API_END_POINTS.USER.CREATE,
+    payload,
+  );
+  return res.data;
+}
+
+export async function updateUser(payload: TUserPayload) {
+  const res = await api.put<ApiResponse<TUser>>(
+    API_END_POINTS.USER.UPDATE,
+    payload,
+  );
+  return res.data;
+}
+
+export async function deleteUser(id: string) {
+  const res = await api.delete<ApiResponse<null>>(
+    API_END_POINTS.USER.DELETE(id),
+  );
+  return res.data;
+}

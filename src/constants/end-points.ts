@@ -33,7 +33,13 @@ const API_END_POINTS = {
   OPEN_AI: {
     GENERATE: `/openai/generate`,
   },
-  USER: {},
+  USER: {
+    GET: "/users/list",
+    DETAIL: (id: string) => `/users/${id}`,
+    CREATE: `/users/create`,
+    UPDATE: `/users/update`,
+    DELETE: (id: string) => `/users/${id}`,
+  },
   ROLE: {
     GET: "/roles",
     DETAIL: (id: string) => `/roles/${id}`,

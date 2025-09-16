@@ -157,7 +157,7 @@ export default function RolesPage() {
       </CardCustom>
 
       <ModalCustom
-        title={editingRole ? "Edit Role" : "Add New Role"}
+        title={editingRole ? "Edit Role" : "Add A New Role"}
         open={showForm}
         onClose={() => setShowForm(false)}
         size="xl"

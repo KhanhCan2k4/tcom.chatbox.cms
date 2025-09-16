@@ -1,68 +1,40 @@
-type TTabOption = string | { label: string; value: string };
-type TFilterTabsProps = {
-  label?: string;
-  tabs: TTabOption[];
-  selectedTabs: string[];
-  onSelectTab?: (tabs: string[]) => void;
-  multi?: boolean;
-  isDisabled?: boolean;
+import { Role } from "../../constants/enum";
+
+export type TTab = {
+  value: string;
+  label: string;
+};
+type TFilterTabProps = {
+  tabs: TTab[];
+  selectedTab: string;
+  onSelect: (value: string) => void;
 };
 
 export default function FilterTabs({
-  label,
   tabs,
-  selectedTabs,
-  onSelectTab,
-  multi = false,
-  isDisabled = false,
-}: TFilterTabsProps) {
-  const getValue = (tab: TTabOption) =>
-    typeof tab === "string" ? tab : tab.value;
-
-  const getLabel = (tab: TTabOption) =>
-    typeof tab === "string" ? tab : tab.label;
-
-  const handleClick = (tab: TTabOption) => {
-    if (isDisabled) return;
-    if (!onSelectTab) return;
-    const value = getValue(tab);
-
-    if (multi) {
-      if (selectedTabs.includes(value)) {
-        onSelectTab(selectedTabs.filter((t) => t !== value));
-      } else {
-        onSelectTab([...selectedTabs, value]);
-      }
-    } else {
-      if (selectedTabs.includes(value)) {
-        onSelectTab([]);
-      } else {
-        onSelectTab([value]);
-      }
-    }
-  };
-
+  selectedTab,
+  onSelect,
+}: TFilterTabProps) {
   return (
     <div className="flex flex-col gap-1">
-      {label && <label className="font-medium">{label}</label>}
-      <div className={`${label && "mt-2"} flex items-center flex-wrap gap-3 `}>
+      <div className={`flex items-center flex-wrap gap-3 `}>
         {tabs.map((tab) => {
-          const value = getValue(tab);
-          const label = getLabel(tab);
-
+          if (tab.label === Role.SuperAdmin) return null;
           return (
             <button
-              key={value}
+              key={tab.value}
               type="button"
-              onClick={() => handleClick(tab)}
-              disabled={isDisabled}
-              className={`capitalize text-sm transition-colors border border-gray-200 dark:border-gray-600  rounded px-3 py-2 min-w-16 ${
-                selectedTabs.includes(value)
-                  ? "text-black dark:text-white font-semibold underline"
-                  : "text-gray-400 hover:text-black dark:hover:text-white "
-              }`}
+              onClick={() => onSelect(tab.value)}
+              className={`
+              capitalize text-sm transition-colors border dark:border-gray-600 rounded-md py-2 px-3 min-w-16 hover:cursor-pointer 
+              ${
+                selectedTab === tab.value
+                  ? "text-gray-800 border-2 border-gray-500 bg-gray-200 hover:bg-gray-300"
+                  : "border-2 border-gray-300"
+              }
+              `}
             >
-              {label}
+              {tab.label}
             </button>
           );
         })}

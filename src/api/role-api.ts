@@ -33,7 +33,6 @@ export async function getAllRole(
       params: { page, size, search },
     },
   );
-
   return response.data;
 }
 

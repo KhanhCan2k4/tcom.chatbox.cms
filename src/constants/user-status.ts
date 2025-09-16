@@ -1,5 +1,5 @@
 const USER_STATUS = {
-  BLOCK: 0,
+  BLOCKED: 0,
   ACTIVE: 1,
 };
 
