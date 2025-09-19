@@ -58,6 +58,10 @@ const API_END_POINTS = {
     DELETE: (filePath: string) => `/files/${filePath}`,
     GET_BUFFER: (filePath: string) => `/files/${filePath}`,
   },
+  SETTING: {
+    GET: "/settings",
+    UPDATE: (id: string) => `/settings/${id}`,
+  },
 };
 
 export { API_URL, API_END_POINTS };
