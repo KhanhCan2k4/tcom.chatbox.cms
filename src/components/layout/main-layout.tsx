@@ -25,6 +25,11 @@ export default function AdminLayout({
       icon: <Icons.RolesIcon size={20} />,
       href: URLS.ROLES,
     },
+    {
+      name: "Settings",
+      icon: <Icons.BsGear size={20} />,
+      href: URLS.SETTINGS,
+    },
   ];
 
   return (

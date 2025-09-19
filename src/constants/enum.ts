@@ -35,4 +35,7 @@ export enum Permission {
   User_Create = "USER_CREATE",
   User_Update = "USER_UPDATE",
   User_Delete = "USER_DELETE",
+
+  Setting_Get = "SETTING_GET",
+  Setting_Update = "SETTING_UPDATE",
 }
