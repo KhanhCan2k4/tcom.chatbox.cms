@@ -16,6 +16,11 @@ export type TRole = {
   status: string;
 };
 
+export type TUsersCountInRole = {
+  role: string;
+  usersCount: number;
+};
+
 export type TRolePayload = {
   name: string;
   code: string;
@@ -34,6 +39,18 @@ export async function getAllRole(
     },
   );
   return response.data;
+}
+
+export async function getUsersCountInRoles(
+  size = 5,
+): Promise<TUsersCountInRole[]> {
+  const response = await api.get<ApiResponse<TUsersCountInRole[]>>(
+    API_END_POINTS.ROLE.GET_COUNT,
+    {
+      params: { size },
+    },
+  );
+  return response.data.data;
 }
 
 export async function createRole(

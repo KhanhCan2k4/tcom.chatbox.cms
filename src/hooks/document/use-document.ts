@@ -4,6 +4,7 @@ import {
   deleteDocument,
   getAllDocument,
   getDetailedDocument,
+  getQuatityLatesDocuments,
   updateDocument,
   type TCreateDocument,
 } from "../../api/document-api";
@@ -19,6 +20,13 @@ export const useDocuments = (
   return useQuery({
     queryKey: ["documents", page, size, searchTitleKeyword],
     queryFn: () => getAllDocument(page, size, searchTitleKeyword),
+  });
+};
+
+export const useGetQuatityLatesDocuments = () => {
+  return useQuery({
+    queryKey: ["documents"],
+    queryFn: () => getQuatityLatesDocuments(),
   });
 };
 
