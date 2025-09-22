@@ -19,10 +19,10 @@ export default function LinkCustom({
     ${
       isActive
         ? "text-blue-600 border-l-blue-600 shadow-[inset_8px_0_8px_-6px_rgba(59,130,246,0.7)]"
-        : "text-gray-600 dark:text-gray-300 hover:text-blue-500 hover:border-l-blue-600 border-l-transparent hover:shadow-[inset_8px_0_8px_-6px_rgba(59,130,246,0.7)]"
+        : "text-gray-600 hover:text-blue-500 hover:border-l-blue-600 border-l-transparent hover:shadow-[inset_8px_0_8px_-6px_rgba(59,130,246,0.7)]"
     }`;
   } else {
-    variantStyle = "text-gray-700 dark:text-gray-200 hover:text-blue-600";
+    variantStyle = "text-gray-700  hover:text-blue-600";
   }
 
   return (

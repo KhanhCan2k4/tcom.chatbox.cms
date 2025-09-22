@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import TagPageCustom from "../components/common/tag-page";
 import CardCustom from "../components/common/card-custom";
 import UserTable from "../views/user/user-table";
@@ -13,12 +13,11 @@ import {
 import { usePagination } from "../hooks/pagination/use-pagination";
 import { Permission } from "../constants/enum";
 import { useCan } from "../hooks/auth/use-can";
-import useDebounce from "../hooks/use-debounce";
 import Pagination from "../components/common/pagination";
 import { type TUserPayload, type TUser } from "../api/user-api";
-import { InputCustom, ModalCustom } from "../components/common";
-import FilterTabs from "../components/common/filter-tabs";
+import { ModalCustom } from "../components/common";
 import { getAllRole, type TRole } from "../api/role-api";
+import { UserModal } from "../views/user/user-modal";
 
 const emptyUser: TUserPayload = {
   email: "",
@@ -31,27 +30,46 @@ const emptyUser: TUserPayload = {
 export default function UserPage() {
   const [total, setTotal] = useState(0);
   const [editingUser, setEditingUser] = useState<TUser | null>(null);
+  const [formIsValid, setFormIsValid] = useState(false);
   const [newUser, setNewUser] = useState<TUserPayload>(emptyUser);
   const [roles, setRoles] = useState<TRole[]>([]);
   const [showForm, setShowForm] = useState(false);
+  const [triggerValidation, setTriggerValidation] = useState(false);
   const createUser = useCreateUser();
   const updateUser = useUpdateUser();
   const deleteUser = useDeleteUser();
   const { blockUser, unblockUser } = useBlockUser();
-
-  const { page, size, searchKey, keyword, handlePageChange, status } =
-    usePagination(5, "search", 1);
-  const [selectedStatus, setSelectedStatus] = useState<number>(
-    status ? status : 1,
-  );
+  const {
+    page,
+    size,
+    searchKey,
+    keyword,
+    handlePageChange,
+    status: initialStatuses,
+    role: initialRoles,
+  } = usePagination(5, "search");
+  const [selectedStatuses, setSelectedStatuses] =
+    useState<string[]>(initialStatuses);
+  const [selectedRoles, setSelectedRoles] = useState<string[]>(initialRoles);
   const [searchValue, setSearchValue] = useState(searchKey ? keyword : "");
-  const { data, isLoading } = useUsers(page, size, searchValue.trim(), status);
+  const { data, isLoading } = useUsers(
+    page,
+    size,
+    searchValue.trim(),
+    selectedStatuses.join(","),
+    selectedRoles.join(","),
+  );
   const { can } = useCan();
-  const debouncedSearch = useDebounce(searchValue, 500);
 
   useEffect(() => {
-    handlePageChange(1, size, debouncedSearch.trim(), selectedStatus);
-  }, [debouncedSearch, size, selectedStatus]);
+    handlePageChange(
+      1,
+      size,
+      searchValue.trim(),
+      selectedStatuses,
+      selectedRoles,
+    );
+  }, [searchValue, size, selectedStatuses, selectedRoles]);
 
   useEffect(() => {
     const fetchRoles = async () => {
@@ -78,7 +96,12 @@ export default function UserPage() {
     setShowForm(true);
   };
 
+  const handleValidChange = (isValid: boolean) => {
+    setFormIsValid(isValid);
+  };
   const handleSaveUser = async () => {
+    setTriggerValidation(true);
+
     if (
       !editingUser &&
       (!newUser.email ||
@@ -136,8 +159,11 @@ export default function UserPage() {
             <UserFilter
               searchValue={searchValue}
               onSearchChange={setSearchValue}
-              selectedStatus={selectedStatus}
-              onStatusChange={setSelectedStatus}
+              selectedStatuses={selectedStatuses}
+              setSelectedStatuses={setSelectedStatuses}
+              selectedRoles={selectedRoles}
+              setSelectedRoles={setSelectedRoles}
+              roles={roles}
             />
             {isLoading ? (
               <div>Loading...</div>
@@ -160,8 +186,9 @@ export default function UserPage() {
                     handlePageChange(
                       newPage,
                       size,
-                      debouncedSearch.trim(),
-                      status,
+                      searchValue.trim(),
+                      selectedStatuses,
+                      selectedRoles,
                     )
                   }
                 />
@@ -181,6 +208,7 @@ export default function UserPage() {
             onClick: () => {
               setShowForm(false);
               setEditingUser(null);
+              setTriggerValidation(false);
             },
             variant: "outline",
             size: "sm",
@@ -191,45 +219,18 @@ export default function UserPage() {
             onClick: () => handleSaveUser(),
             variant: "outline",
             size: "sm",
+            disabled: !formIsValid,
           },
         ]}
       >
-        <div className="flex flex-col gap-6">
-          <InputCustom
-            type="text"
-            label="Fullname"
-            value={newUser.fullname}
-            onChange={(e) =>
-              setNewUser({ ...newUser, fullname: e.target.value })
-            }
-          />
-          <InputCustom
-            type="email"
-            label="Email"
-            value={newUser.email}
-            onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
-          />
-
-          <InputCustom
-            type="text"
-            label="Password"
-            value={newUser.password}
-            onChange={(e) =>
-              setNewUser({ ...newUser, password: e.target.value })
-            }
-          />
-
-          <FilterTabs
-            tabs={roles.map((tab: TRole) => ({
-              label: tab.name,
-              value: tab.id,
-            }))}
-            selectedTab={newUser.roleId ? newUser.roleId : ""}
-            onSelect={(value: string) =>
-              setNewUser({ ...newUser, roleId: value })
-            }
-          />
-        </div>
+        <UserModal
+          isEditing={editingUser !== null}
+          newUser={newUser}
+          setNewUser={setNewUser}
+          roles={roles}
+          triggerValidation={triggerValidation}
+          onValidChange={handleValidChange}
+        />
       </ModalCustom>
     </>
   );

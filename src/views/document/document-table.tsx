@@ -86,7 +86,7 @@ export default function DocumentTable({
     <div className="flex flex-col h-full">
       <div className="flex-1 overflow-y-auto">
         <table className="w-full text-sm border-collapse">
-          <thead className="bg-gray-100 dark:bg-gray-800 sticky top-0">
+          <thead className="bg-gray-100 sticky top-0">
             <tr>
               <th className="text-start p-2">Document Name</th>
               <th className="text-center p-2">Size</th>
@@ -101,7 +101,7 @@ export default function DocumentTable({
               docs.map((d) => (
                 <tr
                   key={d.id}
-                  className="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/20"
+                  className="border-b border-gray-200  hover:bg-gray-50 "
                 >
                   <td
                     className="p-2 w-60 max-w-60 truncate cursor-pointer"
@@ -156,7 +156,7 @@ export default function DocumentTable({
               <tr>
                 <td
                   colSpan={6}
-                  className="p-4 text-center text-gray-500 dark:text-gray-400 italic"
+                  className="p-4 text-center text-gray-500 italic"
                 >
                   Not found documents!
                 </td>

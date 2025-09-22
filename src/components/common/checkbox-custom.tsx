@@ -6,19 +6,22 @@ export default function CheckboxCustom({
   variant = "default",
   onChange,
   checked,
+  label,
+  value,
 }: ICheckboxProps) {
   return (
     <>
-      <label className="inline-flex items-center justify-center cursor-pointer">
+      <label className="inline-flex text-sm items-center justify-start cursor-pointer gap-2 w-full ">
         <input
           type="checkbox"
-          className="peer hidden"
+          className="peer hidden "
           onChange={onChange}
-          checked={checked}
+          checked={!!checked}
+          value={value}
         />
         <Icons.CheckboxIcon
           className={clsx(
-            "w-5 h-5 flex-shrink-0 block text-transparent bg-transparent border-2 rounded-sm border-gray-400 transition-colors",
+            "w-4 h-4 flex-shrink-0 block text-transparent bg-transparent border-2 rounded-sm border-gray-400 transition-colors",
             {
               "peer-checked:text-gray-600 peer-checked:border-gray-600":
                 variant === "default",
@@ -29,6 +32,7 @@ export default function CheckboxCustom({
             },
           )}
         />
+        {label}
       </label>
     </>
   );

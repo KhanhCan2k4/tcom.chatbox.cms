@@ -32,18 +32,18 @@ export default function AdminLayout({
       <motion.div
         animate={{ width: isOpen ? 240 : 72 }}
         transition={{ duration: 0.25, ease: "easeInOut" }}
-        className="h-full bg-white/70 dark:bg-gray-900/80 backdrop-blur-md
-                   text-gray-800 dark:text-gray-100
-                   border-r border-gray-200 dark:border-gray-700
+        className="h-full bg-white/70 backdrop-blur-md
+                   text-gray-800 
+                   border-r border-gray-200 
                    flex flex-col relative shadow-lg"
       >
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="absolute -right-4 top-0 z-20 w-10 h-10
              flex items-center justify-center 
-             rounded-full bg-white dark:bg-gray-800 
-             text-indigo-600 dark:text-indigo-400 
-             border border-gray-200 dark:border-gray-700
+             rounded-full bg-white 
+             text-indigo-600  
+             border border-gray-200 
              shadow-lg hover:shadow-xl
              transition-all duration-200 hover:scale-110"
         >
@@ -65,8 +65,8 @@ export default function AdminLayout({
       <motion.div
         layout
         className="flex-1 overflow-y-auto 
-                   bg-gray-50 dark:bg-gray-800 
-                   text-gray-900 dark:text-gray-100 
+                   bg-gray-50 
+                   text-gray-900  
                    transition-colors duration-300 p-6"
       >
         {children}

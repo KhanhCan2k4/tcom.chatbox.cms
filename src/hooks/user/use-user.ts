@@ -14,11 +14,12 @@ export const useUsers = (
   page: number,
   size: number,
   search: string,
-  status: number,
+  status: string,
+  role: string,
 ) => {
   return useQuery({
-    queryKey: ["users", page, size, search, status],
-    queryFn: () => getAllUsers(page, size, search, status),
+    queryKey: ["users", page, size, search, status, role],
+    queryFn: () => getAllUsers(page, size, search, status, role),
   });
 };
 

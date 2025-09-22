@@ -23,10 +23,10 @@ import {
   usePermissions,
   usePermissionsByRole,
 } from "../hooks/permission/use-permission";
-import PermissionTable from "../views/permission/permission-table";
-import useDebounce from "../hooks/use-debounce";
 import { useCan } from "../hooks/auth/use-can";
 import { Permission } from "../constants/enum";
+import RoleFilter from "../views/role/role-filter";
+import { RoleModal } from "../views/role/role-modal";
 
 const emptyRole: TRolePayload = {
   name: "",
@@ -38,19 +38,20 @@ export default function RolesPage() {
   const [showForm, setShowForm] = useState(false);
   const [editingRole, setEditingRole] = useState<TRole | null>(null);
   const [newRole, setNewRole] = useState<TRolePayload>(emptyRole);
+  const [triggerValidation, setTriggerValidation] = useState(false);
+  const [formIsValid, setFormIsValid] = useState(false);
   const { page, size, searchKey, keyword, handlePageChange } = usePagination(
     5,
     "search",
   );
   const [searchValue, setSearchValue] = useState(searchKey ? keyword : "");
-  const { data, isLoading } = useRoles(page, size, searchValue.trim());
   const createRole = useCreateRole();
   const updateRole = useUpdateRole();
   const deleteRole = useDeleteRole();
   const { data: rolePermsData } = usePermissionsByRole(editingRole?.id || "");
   const { data: permData } = usePermissions();
   const permissions: Record<string, TPermission[]> = permData?.data ?? {};
-  const debouncedSearch = useDebounce(searchValue, 500);
+  const { data, isLoading } = useRoles(page, size, searchValue.trim());
   const { can } = useCan();
   const openForm = (role?: TRole) => {
     if (role) {
@@ -76,10 +77,6 @@ export default function RolesPage() {
     }
   }, [rolePermsData, editingRole]);
 
-  useEffect(() => {
-    handlePageChange(1, size, debouncedSearch.trim());
-  }, [debouncedSearch, size]);
-
   const generateRoleCode = (name: string) =>
     name
       .trim()
@@ -88,7 +85,11 @@ export default function RolesPage() {
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/\s+/g, "_");
 
+  const handleValidChange = (isValid: boolean) => {
+    setFormIsValid(isValid);
+  };
   const saveRole = async () => {
+    setTriggerValidation(true);
     if (!newRole.name.trim()) return;
     const payload: TRolePayload = {
       name: newRole.name,
@@ -122,16 +123,9 @@ export default function RolesPage() {
         ]}
       >
         <div className="mb-4">
-          <input
-            type="text"
-            placeholder="Search roles..."
-            value={searchValue}
-            onChange={(e) => setSearchValue(e.target.value)}
-            className="w-full px-4 py-2 rounded-md border border-gray-300 dark:border-gray-600
-              bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-gray-100
-              placeholder-gray-400 dark:placeholder-gray-500
-              focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-              outline-none transition-all shadow-sm"
+          <RoleFilter
+            onSearchChange={setSearchValue}
+            searchValue={searchValue}
           />
         </div>
 
@@ -149,7 +143,7 @@ export default function RolesPage() {
               size={size}
               total={data?.data.total ?? 0}
               onPageChange={(newPage) =>
-                handlePageChange(newPage, size, debouncedSearch.trim())
+                handlePageChange(newPage, size, searchValue.trim())
               }
             />
           </>
@@ -167,6 +161,7 @@ export default function RolesPage() {
             onClick: () => {
               setShowForm(false);
               setEditingRole(null);
+              setTriggerValidation(false);
             },
             variant: "outline",
             size: "sm",
@@ -177,22 +172,18 @@ export default function RolesPage() {
             onClick: () => saveRole(),
             variant: "outline",
             size: "sm",
+            disabled: !formIsValid,
           },
         ]}
       >
-        <div className="flex flex-col gap-6">
-          <InputCustom
-            type="text"
-            label="Role name"
-            value={newRole.name}
-            onChange={(e) => setNewRole({ ...newRole, name: e.target.value })}
-          />
-          <PermissionTable
-            permissions={permissions}
-            newRole={newRole}
-            setNewRole={setNewRole}
-          />
-        </div>
+        <RoleModal
+          newRole={newRole}
+          setNewRole={setNewRole}
+          permissions={permissions}
+          triggerValidation={triggerValidation}
+          isEditing={editingRole !== null}
+          onValidChange={handleValidChange}
+        />
       </ModalCustom>
     </div>
   );
