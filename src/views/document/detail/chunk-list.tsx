@@ -3,9 +3,8 @@ import Icons from "../../../constants/icons";
 import ChunkDetail from "./chunk-detail";
 import { PaginationCustom } from "../../../components/common";
 import type { TChunkResponse } from "../../../api/chunk-api";
-import type { Pagination } from "../../../models/pagination";
 type ChunkListProps = {
-  chunks: Pagination<TChunkResponse>;
+  chunks: TChunkResponse[];
   total: number;
   page: number;
   size: number;
