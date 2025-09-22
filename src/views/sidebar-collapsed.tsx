@@ -23,6 +23,13 @@ export default function SidebarCollapsed({ items }: { items: ISidebarItem[] }) {
           className="w-10 h-10 rounded-full border-2 border-indigo-500"
         />
         {items.map((item, idx) => {
+          if (item.href === URLS.HOME) {
+            return (
+              <span className="w-full" key={idx}>
+                <LinkCustom href={item.href} icon={item.icon} />
+              </span>
+            );
+          }
           return (
             can(item.permission) && (
               <span className="w-full" key={idx}>

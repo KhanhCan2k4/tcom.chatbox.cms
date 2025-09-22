@@ -33,15 +33,28 @@ export default function SidebarLeft({ items }: { items: ISidebarItem[] }) {
       </div>
       <nav className="flex-1 flex flex-col gap-2 overflow-hidden">
         {items.map((item, index) => {
-          return can(item.permission) ? (
-            <LinkCustom
-              key={index}
-              href={item.href}
-              icon={item.icon}
-              label={item.name}
-              variant="sidebar"
-            />
-          ) : null;
+          if (item.href === URLS.HOME) {
+            return (
+              <LinkCustom
+                key={index}
+                href={item.href}
+                icon={item.icon}
+                label={item.name}
+                variant="sidebar"
+              />
+            );
+          }
+          return (
+            can(item.permission) && (
+              <LinkCustom
+                key={index}
+                href={item.href}
+                icon={item.icon}
+                label={item.name}
+                variant="sidebar"
+              />
+            )
+          );
         })}
       </nav>
 
