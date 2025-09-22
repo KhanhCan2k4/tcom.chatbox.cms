@@ -5,6 +5,7 @@ const URLS = {
   DOCUMENT_DETAIL: (id: string) => `/documents/${id}`,
   USERS: "/users",
   ROLES: "/roles",
+  SETTINGS: "/settings",
   LOGOUT: "/logout",
   LOGIN: "/login",
   SETTING: "/setting",

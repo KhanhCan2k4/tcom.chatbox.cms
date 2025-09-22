@@ -27,7 +27,7 @@ import {
   MdOutlineBlock,
 } from "react-icons/md";
 import { RiUserSettingsLine } from "react-icons/ri";
-import { BsFiletypePdf, BsFiletypeDocx } from "react-icons/bs";
+import { BsFiletypePdf, BsFiletypeDocx, BsGear } from "react-icons/bs";
 import {
   CheckboxIcon,
   DeleteIcon,
@@ -85,6 +85,7 @@ const Icons: any = {
   IoChevronDown,
   CiFileOn,
   BiDotsHorizontalRounded,
+  BsGear,
 };
 
 export default Icons;

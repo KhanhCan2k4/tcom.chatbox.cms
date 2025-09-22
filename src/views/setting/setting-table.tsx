@@ -1,0 +1,110 @@
+import {
+  ButtonCustom,
+  ModalCustom,
+  StatusBadgeCustom,
+} from "../../components/common";
+import { Permission } from "../../constants/enum";
+import Icons from "../../constants/icons";
+import { useCan } from "../../hooks/auth/use-can";
+import type { TSetting } from "../../api/setting-api";
+import { useState } from "react";
+import dayjs from "dayjs";
+
+type TSettingTableProps = {
+  settings: TSetting[];
+  onEdit: (setting: TSetting) => void;
+};
+
+export default function SettingTable({ settings, onEdit }: TSettingTableProps) {
+  const { can } = useCan();
+
+  const [modalProps, setModalProps] = useState<{
+    open: boolean;
+    title: string;
+    description: string;
+    onConfirm: () => void;
+    confirmLabel?: string;
+    confirmColor?: "red" | "green" | "blue" | "yellow" | "gray" | undefined;
+  }>({ open: false, title: "", description: "", onConfirm: () => {} });
+
+  return (
+    <>
+      <div className="flex-1 overflow-y-auto">
+        <table className="w-full text-sm border-collapse">
+          <thead className="bg-gray-100 dark:bg-gray-800 sticky top-0">
+            <tr>
+              <th className="text-left p-2">Key</th>
+              <th className="text-left p-2">Value</th>
+              <th className="text-left p-2">Type</th>
+              <th className="text-center p-2">Description</th>
+              <th className="text-left p-2">Last Modified Date</th>
+              <th className="text-center p-2">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {settings.map((setting, index) => (
+              <tr
+                key={index}
+                className={`border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700`}
+              >
+                <td className="p-2 font-bold">{setting.key}</td>
+                <td className="p-2">{setting.value}</td>
+                <td className="p-2">
+                  <StatusBadgeCustom status={setting.type} />
+                </td>
+                <td className="p-2">
+                  {setting.description || (
+                    <i>There is no description to display</i>
+                  )}
+                </td>
+                <td className="p-2">{dayjs(setting.updatedAt).fromNow()}</td>
+                <td className="p-2 text-center space-x-2">
+                  {can(Permission.Setting_Update) && (
+                    <ButtonCustom
+                      variant="icon"
+                      color="yellow"
+                      size="sm"
+                      icon={<Icons.EditIcon />}
+                      onClick={() => onEdit(setting)}
+                    />
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <ModalCustom
+          title={modalProps.title}
+          description={modalProps.description}
+          open={modalProps.open}
+          onClose={() =>
+            setModalProps((prev) => ({
+              ...prev,
+              open: false,
+            }))
+          }
+          buttons={[
+            {
+              label: "Cancel",
+              variant: "outline",
+              onClick: () =>
+                setModalProps((prev) => ({
+                  ...prev,
+                  open: false,
+                })),
+              size: "sm",
+            },
+            {
+              label: modalProps.confirmLabel ?? "OK",
+              variant: "outline",
+              onClick: modalProps.onConfirm,
+              color: modalProps.confirmColor ?? "red",
+              size: "sm",
+            },
+          ]}
+        />
+      </div>
+    </>
+  );
+}
