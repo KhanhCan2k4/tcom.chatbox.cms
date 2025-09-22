@@ -4,9 +4,11 @@ import type { ISidebarItem } from "../constants/interfaces";
 import { useNavigate } from "react-router-dom";
 import URLS from "../constants/urls";
 import { useAuth } from "../hooks/auth/use-auth";
+import { useCan } from "../hooks/auth/use-can";
 
 export default function SidebarCollapsed({ items }: { items: ISidebarItem[] }) {
   const { logout, user } = useAuth();
+  const { can } = useCan();
   const navigate = useNavigate();
   function handleLogout() {
     logout();
@@ -22,9 +24,11 @@ export default function SidebarCollapsed({ items }: { items: ISidebarItem[] }) {
         />
         {items.map((item, idx) => {
           return (
-            <span className="w-full" key={idx}>
-              <LinkCustom href={item.href} icon={item.icon} />
-            </span>
+            can(item.permission) && (
+              <span className="w-full" key={idx}>
+                <LinkCustom href={item.href} icon={item.icon} />
+              </span>
+            )
           );
         })}
       </div>

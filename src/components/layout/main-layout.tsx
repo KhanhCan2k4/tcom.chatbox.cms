@@ -4,6 +4,7 @@ import SidebarLeft from "../../views/sidebar-left";
 import Icons from "../../constants/icons";
 import SidebarCollapsed from "../../views/sidebar-collapsed";
 import URLS from "../../constants/urls";
+import { Permission } from "../../constants/enum";
 
 export default function AdminLayout({
   children,
@@ -13,22 +14,35 @@ export default function AdminLayout({
   const [isOpen, setIsOpen] = useState(true);
 
   const dataMenu = [
-    { name: "Home", icon: <Icons.IoGrid size={20} />, href: URLS.HOME },
+    {
+      name: "Home",
+      icon: <Icons.IoGrid size={20} />,
+      href: URLS.HOME,
+      permission: "",
+    },
     {
       name: "Documents",
       icon: <Icons.IoDocumentsOutline size={20} />,
       href: URLS.DOCUMENTS,
+      permission: Permission.Document_Get,
     },
-    { name: "Users", icon: <Icons.TbUsers size={20} />, href: URLS.USERS },
+    {
+      name: "Users",
+      icon: <Icons.TbUsers size={20} />,
+      href: URLS.USERS,
+      permission: Permission.User_Get,
+    },
     {
       name: "Roles",
       icon: <Icons.RolesIcon size={20} />,
       href: URLS.ROLES,
+      permission: Permission.Role_Get,
     },
     {
       name: "Settings",
       icon: <Icons.BsGear size={20} />,
       href: URLS.SETTINGS,
+      permission: Permission.Setting_Get,
     },
   ];
 
