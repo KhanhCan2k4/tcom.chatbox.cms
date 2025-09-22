@@ -3,7 +3,6 @@ import {
   CardCustom,
   ModalCustom,
   TagPageCustom,
-  InputCustom,
   PaginationCustom,
 } from "../components/common";
 import RoleTable from "../views/role/role-table";

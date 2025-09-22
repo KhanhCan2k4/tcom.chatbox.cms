@@ -26,12 +26,13 @@ export async function getAllDocument(
   page = 1,
   size = 10,
   searchTitleKeyword = "",
-): Promise<ApiResponse<PaginatedResponse<DocumentResponseData>>> {
-  const response = await api.get<
-    ApiResponse<PaginatedResponse<DocumentResponseData>>
-  >(API_END_POINTS.DOCUMENT.GET_ALL, {
-    params: { page, size, searchTitleKeyword },
-  });
+): Promise<PaginatedResponse<DocumentResponseData>> {
+  const response = await api.get<PaginatedResponse<DocumentResponseData>>(
+    API_END_POINTS.DOCUMENT.GET_ALL,
+    {
+      params: { page, size, searchTitleKeyword },
+    },
+  );
   return response.data;
 }
 

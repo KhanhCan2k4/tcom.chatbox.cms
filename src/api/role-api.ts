@@ -26,8 +26,8 @@ export async function getAllRole(
   page = 1,
   size = 10,
   search = "",
-): Promise<ApiResponse<PaginatedResponse<TRole>>> {
-  const response = await api.get<ApiResponse<PaginatedResponse<TRole>>>(
+): Promise<PaginatedResponse<TRole>> {
+  const response = await api.get<PaginatedResponse<TRole>>(
     API_END_POINTS.ROLE.GET,
     {
       params: { page, size, search },
