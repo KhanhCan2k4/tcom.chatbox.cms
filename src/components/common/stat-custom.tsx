@@ -16,7 +16,7 @@ export default function StatCustom({ stats, className }: TStatsGridProps) {
       {stats.map((stat, idx) => (
         <div key={idx}>
           <p className="font-bold">{stat.value}</p>
-          <p className="text-gray-500 dark:text-gray-400">{stat.label}</p>
+          <p className="text-gray-500 ">{stat.label}</p>
         </div>
       ))}
     </div>

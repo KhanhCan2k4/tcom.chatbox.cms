@@ -8,6 +8,7 @@ import {
   useRenameFile,
 } from "../../hooks/file/use-file";
 import { ButtonCustom } from "../../components/common";
+import { validateValue } from "../../utils/validation";
 
 export default function FileList({
   can,
@@ -94,17 +95,26 @@ export default function FileList({
             key={f}
             className={`flex items-center justify-between py-2 px-2 relative transition border-none ${
               openMenu === f
-                ? "bg-gray-100 dark:bg-gray-700 overflow-visible"
-                : "hover:bg-gray-50 dark:hover:bg-gray-800"
+                ? "bg-gray-100 overflow-visible"
+                : "hover:bg-gray-50 "
             }`}
           >
-            <div className="flex items-center gap-2 min-w-0">
+            <div className="flex items-center gap-2 min-w-50">
               <Icons.CiFileOn className="w-6 h-6 text-gray-400 flex-shrink-0" />
               {editingFile === f ? (
                 <input
                   value={newName}
                   autoFocus
-                  onChange={(e) => setNewName(e.target.value)}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    const err = validateValue(val, "filename", {
+                      minLength: 0,
+                      maxLength: 100,
+                    });
+                    if (err === null) {
+                      setNewName(val);
+                    }
+                  }}
                   onBlur={() => handleRename(f)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") handleRename(f);
@@ -117,9 +127,9 @@ export default function FileList({
                     width: `${Math.max(f.length, 1)}ch`,
                     minWidth: "8rem",
                   }}
-                  className="text-sm px-2 py-1 rounded-md border border-gray-300 dark:border-gray-600
-             focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-             bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-200 transition duration-150"
+                  className="text-sm px-2 py-1 rounded-md border border-gray-300 
+             focus:outline-none focus:ring-1 focus:ring-gray-500 focus:border-gray-500
+             bg-white text-gray-900 transition duration-150"
                 />
               ) : (
                 <span
@@ -129,7 +139,7 @@ export default function FileList({
                       setNewName(f);
                     }
                   }}
-                  className="truncate text-sm text-gray-700 dark:text-gray-200 cursor-pointer"
+                  className="truncate text-sm text-gray-700 cursor-pointer"
                   title={f}
                 >
                   {f}
@@ -138,9 +148,9 @@ export default function FileList({
             </div>
             <button
               onClick={(e) => toggleMenu(f, e)}
-              className="p-1 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 cursor-pointer"
+              className="p-1 rounded-full hover:bg-gray-200 cursor-pointer"
             >
-              <Icons.BiDotsHorizontalRounded className="w-5 h-5 text-gray-500 dark:text-gray-300" />
+              <Icons.BiDotsHorizontalRounded className="w-5 h-5 text-gray-500 " />
             </button>
             {openMenu === f && (
               <>
@@ -150,7 +160,7 @@ export default function FileList({
                 />
                 <div
                   className={`absolute right-0 w-44 rounded-xl 
-                  bg-white dark:bg-gray-800 shadow-xl border-gray-200 border dark:border-gray-700 
+                  bg-white shadow-xl border-gray-200 border
                   ring-1 ring-black/5 z-20 overflow-hidden animate-fadeIn
                   ${menuDirection === "down" ? "top-1/3 mt-1" : "bottom-1/3 mb-1"}`}
                 >
@@ -166,8 +176,8 @@ export default function FileList({
                           });
                           setOpenMenu(null);
                         }}
-                        className="px-4 py-2 text-sm text-blue-600 dark:text-blue-400 text-left 
-                        hover:bg-blue-50 dark:hover:bg-gray-700 transition cursor-pointer"
+                        className="px-4 py-2 text-sm text-blue-600  text-left 
+                        hover:bg-blue-50 transition cursor-pointer"
                       >
                         Create new document
                       </button>
@@ -179,8 +189,8 @@ export default function FileList({
                           setNewName(f);
                           setOpenMenu(null);
                         }}
-                        className="px-4 py-2 text-sm text-blue-600 dark:text-blue-400 text-left 
-                        hover:bg-blue-50 dark:hover:bg-gray-700 transition cursor-pointer"
+                        className="px-4 py-2 text-sm text-blue-600 text-left 
+                        hover:bg-blue-50 transition cursor-pointer"
                       >
                         Rename file
                       </button>
@@ -191,8 +201,8 @@ export default function FileList({
                           deleteFile.mutate(f);
                           setOpenMenu(null);
                         }}
-                        className="px-4 py-2 text-sm text-red-600 dark:text-red-400 text-left 
-                        hover:bg-red-50 dark:hover:bg-gray-700 transition cursor-pointer"
+                        className="px-4 py-2 text-sm text-red-600 text-left 
+                        hover:bg-red-50 transition cursor-pointer"
                       >
                         Delete file
                       </button>
@@ -204,7 +214,7 @@ export default function FileList({
           </div>
         ))}
       </div>
-      <div className="flex justify-between items-center mt-3 text-sm text-gray-500 dark:text-gray-400">
+      <div className="flex justify-between items-center mt-3 text-sm text-gray-500">
         <span>
           Show {(currentPage - 1) * size + 1} –{" "}
           {(currentPage - 1) * size + totalInPage} / {total}

@@ -68,11 +68,11 @@ export default function UserTable({
     <>
       <div className="flex-1 overflow-y-auto">
         <table className="w-full text-sm border-collapse">
-          <thead className="bg-gray-100 dark:bg-gray-800 sticky top-0">
+          <thead className="bg-gray-100 sticky top-0">
             <tr>
               <th className="text-left p-2">Fullname</th>
               <th className="text-left p-2">Email</th>
-              <th className="text-center p-2">Role</th>
+              <th className="text-left p-2">Role</th>
               <th className="text-center p-2">Status</th>
               <th className="text-center p-2">Actions</th>
             </tr>
@@ -81,11 +81,11 @@ export default function UserTable({
             {users.map((user, index) => (
               <tr
                 key={index}
-                className={`border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 ${user.status != USER_STATUS.ACTIVE ? "text-gray-400" : ""}`}
+                className={`border-b border-gray-200 hover:bg-gray-50 ${user.status != USER_STATUS.ACTIVE ? "text-gray-400" : ""}`}
               >
                 <td className="p-2">{user.fullname}</td>
                 <td className="p-2">{user.email}</td>
-                <td className="p-2 text-center">{user.role.name}</td>
+                <td className="p-2">{user.role.name}</td>
                 <td className="p-2 text-center">
                   <ToggleCustom
                     enabled={user.status == USER_STATUS.ACTIVE ? true : false}
@@ -144,7 +144,7 @@ export default function UserTable({
               label: modalProps.confirmLabel ?? "OK",
               variant: "outline",
               onClick: modalProps.onConfirm,
-              color: modalProps.confirmColor ?? "red",
+              color: "red",
               size: "sm",
             },
           ]}

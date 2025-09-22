@@ -35,10 +35,10 @@ export default function RoleTable({ roles, onEdit, onDelete }: RoleTableProps) {
     <>
       <table className="w-full text-sm border-collapse">
         <thead>
-          <tr className="bg-gray-100 dark:bg-gray-700 text-center">
-            <th className="p-2 w-1/5">Role</th>
-            <th className="p-2 w-1/6">Code</th>
-            <th className="p-2 w-1/5">Actions</th>
+          <tr className="bg-gray-100  ">
+            <th className="p-2 w-1/5 text-start">Role</th>
+            <th className="p-2 w-1/6 text-start">Code</th>
+            <th className="py-2 px-14 w-1/5 text-right">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -47,11 +47,11 @@ export default function RoleTable({ roles, onEdit, onDelete }: RoleTableProps) {
             return (
               <tr
                 key={role.id}
-                className="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/20"
+                className="border-b border-gray-200 hover:bg-gray-50"
               >
-                <td className="p-2 text-center">{role.name}</td>
-                <td className="p-2 text-center font-bold">{role.code}</td>
-                <td className="p-2 text-center space-x-2">
+                <td className="p-2">{role.name}</td>
+                <td className="p-2 font-bold">{role.code}</td>
+                <td className="py-2 space-x-2 px-11 text-right">
                   {can(Permission.Role_Update) && (
                     <ButtonCustom
                       variant="icon"

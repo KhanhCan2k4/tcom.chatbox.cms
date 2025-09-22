@@ -5,14 +5,30 @@ export interface ICheckboxProps
   variant?: TCheckboxVariant;
   checked?: boolean;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
+  label?: string;
+  value?: string;
 }
 
 export interface IInputProps
   extends React.InputHTMLAttributes<HTMLInputElement> {
-  label?: string;
+  labelOut?: string;
+  labelIn?: string;
   error?: string;
   sizes?: "sm" | "md" | "lg" | "xs";
   bgColor?: "white" | "gray" | "blue" | "transparent";
+  variant?: "pill" | "outline" | "none";
+  isRequire?: boolean;
+}
+
+export interface ITextAreaProps
+  extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+  labelOut?: string;
+  labelIn?: string;
+  error?: string;
+  sizes?: "sm" | "md" | "lg" | "xs";
+  bgColor?: "white" | "gray" | "blue" | "transparent";
+  rows?: number;
+  variant?: "outline";
 }
 
 export interface ILinkCustomProps {

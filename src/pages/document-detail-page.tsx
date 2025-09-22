@@ -62,24 +62,14 @@ export default function DocumentDetailPage() {
             </p>
           </div>
           <div className="rounded-md">
+            <p>
+              <span className="font-medium">Description:</span>
+            </p>
             {doc.description && doc.description.trim() ? (
               <>
-                <button
-                  onClick={() => toggle("desc")}
-                  className="flex justify-between items-center w-full px-4 py-2 rounded-md border text-left text-sm font-medium hover:bg-gray-50"
-                >
-                  <span>Description</span>
-                  <Icons.IoChevronDown
-                    className={`w-5 h-5 transition-transform ${
-                      open === "desc" ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-                {open === "desc" && (
-                  <div className="px-4 py-3 text-sm text-gray-700 whitespace-pre-line bg-gray-50">
-                    {doc.description}
-                  </div>
-                )}
+                <div className="px-4 py-3 text-sm text-gray-700 whitespace-pre-line w-full bg-gray-50">
+                  {doc.description}
+                </div>
               </>
             ) : (
               <div className="px-4 py-3 text-sm text-gray-400 italic">
@@ -107,16 +97,6 @@ export default function DocumentDetailPage() {
           )}
         </div>
       </CardCustom>
-      <ModalCustom
-        open={open === "desc"}
-        onClose={() => setOpen(null)}
-        title="Document Description"
-        size="5xl"
-      >
-        <div className="p-6 text-gray-600 bg-gray-50 h-[500px] overflow-y-auto">
-          {doc.description}
-        </div>
-      </ModalCustom>
     </div>
   );
 }

@@ -4,8 +4,29 @@ export type TButton = {
   variant?: "circle" | "pill" | "default" | "outline" | "icon";
   icon?: React.ReactNode;
   disabled?: boolean;
-  color?: "green" | "red" | "blue" | "yellow" | "gray";
+  color?: "green" | "red" | "blue" | "yellow" | "gray" | "black";
   size?: "sm" | "md" | "lg";
+};
+
+export type TDropdown = {
+  label?: string;
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  variant?: "default";
+  disabled?: boolean;
+  dropdownButtonSize?: "sm" | "md" | "lg";
+  checkboxSize?: "sm" | "md" | "lg";
+  color?: "white";
+  rounded?: "sm" | "md" | "lg" | "full";
+  dropdownOpen: boolean;
+  setDropdownOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  onCheckboxChange: (statusValue: string, checked: boolean) => void;
+  checkboxItems?: TCheckboxItem[];
+  selectedValues: string[];
+};
+
+export type TCheckboxItem = {
+  label: string;
+  value: string;
 };
 
 export type TDocItem = {

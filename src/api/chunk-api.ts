@@ -13,12 +13,13 @@ export async function getDocumentChunks(
   documentId: string,
   page = 1,
   size = 10,
-): Promise<ApiResponse<PaginatedResponse<TChunkResponse>>> {
-  const response = await api.get<
-    ApiResponse<PaginatedResponse<TChunkResponse>>
-  >(API_END_POINTS.DOCUMENT_CHUNK.GET_CHUNKS(documentId), {
-    params: { page, size },
-  });
+): Promise<PaginatedResponse<TChunkResponse>> {
+  const response = await api.get<PaginatedResponse<TChunkResponse>>(
+    API_END_POINTS.DOCUMENT_CHUNK.GET_CHUNKS(documentId),
+    {
+      params: { page, size },
+    },
+  );
   return response.data;
 }
 

@@ -134,11 +134,9 @@ export default function HomePage() {
         ))}
       </div>
       <div className="  flex flex-1 gap-4">
-        <div className="  w-2/3  h-full shadow-sm  rounded-xl border-gray-200 border-1 bg-white dark:bg-gray-900">
+        <div className="  w-2/3  h-full shadow-sm  rounded-xl border-gray-200 border-1 bg-white ">
           <div className="w-full">
-            <div
-              className={` w-full bg-white text-gray-900  dark:bg-gray-900 dark:text-gray-100 dark:border-gray-700 rounded-xl p-4`}
-            >
+            <div className={` w-full bg-white text-gray-900 rounded-xl p-4`}>
               <div className="flex justify-between items-center mb-3">
                 <h2 className="font-semibold">
                   Recent Conversations (7 days )
@@ -159,8 +157,8 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="h-[580px] overflow-y-auto convo-scroll">
-                <table className="w-full text-sm border-collapse border-1 border-gray-200 dark:border-gray-700">
-                  <thead className="bg-gray-100 dark:bg-gray-800 sticky top-0 z-10">
+                <table className="w-full text-sm border-collapse border-1 border-gray-200">
+                  <thead className="bg-gray-100 sticky top-0 z-10">
                     <tr className="text-left">
                       <th className="p-3 font-semibold">Type</th>
                       <th className="p-3 font-semibold">Participants</th>
@@ -168,14 +166,14 @@ export default function HomePage() {
                       <th className="p-3 font-semibold">Date</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+                  <tbody className="divide-y divide-gray-200 ">
                     {filteredFile.slice(0, visibleCountConvo).map((f, i) => (
                       <tr
                         key={i}
-                        className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                        className="hover:bg-gray-50 transition-colors"
                       >
                         <td className="p-3">
-                          <span className="px-3 py-1 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900">
+                          <span className="px-3 py-1 text-xs rounded-md border border-gray-300 bg-white ">
                             {f.type}
                           </span>
                         </td>
@@ -196,7 +194,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="  flex-1  h-full flex flex-col gap-4">
-          <div className="bg-white dark:bg-gray-900 border-gray-200 border-1  rounded-xl h-full p-4 flex flex-col gap-3 shadow-sm">
+          <div className="bg-white border-gray-200 border-1  rounded-xl h-full p-4 flex flex-col gap-3 shadow-sm">
             <div className="flex justify-between items-center">
               <h2 className="font-semibold leading-none">
                 Recent Uploads (7 days )

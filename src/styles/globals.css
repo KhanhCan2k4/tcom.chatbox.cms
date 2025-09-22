@@ -1,1 +1,15 @@
 @import "tailwindcss";
+@theme {
+  --dark-mode: false;
+}
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+select::-ms-expand {
+  display: none;
+}

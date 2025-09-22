@@ -2,16 +2,13 @@ import type { TStatusBadge } from "../../constants/types";
 
 export default function StatusBadgeCustom({ status }: TStatusBadge) {
   const colors: Record<string, string> = {
-    Active: "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-200",
-    Block: "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-200",
-    Indexed:
-      "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-200",
-    Uploading:
-      "bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-200",
-    Error: "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-200",
-    Done: "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-200",
-    Progressing:
-      "bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-200",
+    Active: "bg-green-100 text-green-700",
+    Block: "bg-red-100 text-red-700",
+    Indexed: "bg-green-100 text-green-700",
+    Uploading: "bg-yellow-100 text-yellow-700",
+    Error: "bg-red-100 text-red-700",
+    Done: "bg-green-100 text-green-700",
+    Progressing: "bg-yellow-100 text-yellow-700",
   };
 
   return (

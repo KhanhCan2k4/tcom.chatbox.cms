@@ -11,7 +11,6 @@ export default function CardCustom({
     <div
       className={`
         bg-white text-gray-900 border border-gray-200
-        dark:bg-gray-900 dark:text-gray-100 dark:border-gray-700
         rounded-xl p-4
         ${className}
       `}
