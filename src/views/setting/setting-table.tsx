@@ -36,9 +36,9 @@ export default function SettingTable({ settings, onEdit }: TSettingTableProps) {
               <th className="text-left p-2">Key</th>
               <th className="text-left p-2">Value</th>
               <th className="text-left p-2">Type</th>
-              <th className="text-center p-2">Description</th>
+              <th className="text-left p-2">Description</th>
               <th className="text-left p-2">Last Modified Date</th>
-              <th className="text-center p-2">Actions</th>
+              <th className="text-left p-2">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -58,7 +58,7 @@ export default function SettingTable({ settings, onEdit }: TSettingTableProps) {
                   )}
                 </td>
                 <td className="p-2">{dayjs(setting.updatedAt).fromNow()}</td>
-                <td className="p-2 text-center space-x-2">
+                <td className="p-2 text-left space-x-2">
                   {can(Permission.Setting_Update) && (
                     <ButtonCustom
                       variant="icon"
