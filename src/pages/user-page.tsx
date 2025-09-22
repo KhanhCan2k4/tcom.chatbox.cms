@@ -1,4 +1,4 @@
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import TagPageCustom from "../components/common/tag-page";
 import CardCustom from "../components/common/card-custom";
 import UserTable from "../views/user/user-table";
@@ -28,7 +28,6 @@ const emptyUser: TUserPayload = {
 };
 
 export default function UserPage() {
-  const [total, setTotal] = useState(0);
   const [editingUser, setEditingUser] = useState<TUser | null>(null);
   const [formIsValid, setFormIsValid] = useState(false);
   const [newUser, setNewUser] = useState<TUserPayload>(emptyUser);
@@ -174,9 +173,6 @@ export default function UserPage() {
               <>
                 <UserTable
                   users={data?.data.data ?? []}
-                  page={page}
-                  size={size}
-                  total={total}
                   onBlock={onBlock}
                   onEdit={openForm}
                   onDelete={onDelete}

@@ -144,7 +144,7 @@ export default function UserTable({
               label: modalProps.confirmLabel ?? "OK",
               variant: "outline",
               onClick: modalProps.onConfirm,
-              color: modalProps.confirmColor ?? "red",
+              color: "red",
               size: "sm",
             },
           ]}

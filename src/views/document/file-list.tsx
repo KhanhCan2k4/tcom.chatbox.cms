@@ -7,7 +7,7 @@ import {
   useFiles,
   useRenameFile,
 } from "../../hooks/file/use-file";
-import { ButtonCustom, InputCustom } from "../../components/common";
+import { ButtonCustom } from "../../components/common";
 import { validateValue } from "../../utils/validation";
 
 export default function FileList({

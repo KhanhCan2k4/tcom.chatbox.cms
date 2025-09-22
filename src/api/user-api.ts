@@ -30,8 +30,8 @@ export async function getAllUsers(
   search = "",
   status = "",
   role = "",
-): Promise<ApiResponse<PaginatedResponse<TUser>>> {
-  const response = await api.get<ApiResponse<PaginatedResponse<TUser>>>(
+): Promise<PaginatedResponse<TUser>> {
+  const response = await api.get<PaginatedResponse<TUser>>(
     API_END_POINTS.USER.GET,
     {
       params: { page, size, search, status, role },
