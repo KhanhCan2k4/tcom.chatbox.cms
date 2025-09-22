@@ -38,7 +38,7 @@ const TextareaCustom: React.FC<ITextAreaProps & { type?: string }> = ({
     if (props.onBlur) props.onBlur(e);
     const valError = validateValue(e.target.value, type as InputType, {
       minLength: 0,
-      maxLength: 100,
+      maxLength: 500,
     });
     setInternalError(valError);
   };

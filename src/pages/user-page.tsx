@@ -18,6 +18,7 @@ import { type TUserPayload, type TUser } from "../api/user-api";
 import { ModalCustom } from "../components/common";
 import { getAllRole, type TRole } from "../api/role-api";
 import { UserModal } from "../views/user/user-modal";
+import useDebounce from "../hooks/use-debounce";
 
 const emptyUser: TUserPayload = {
   email: "",
@@ -52,10 +53,11 @@ export default function UserPage() {
     useState<string[]>(initialStatuses);
   const [selectedRoles, setSelectedRoles] = useState<string[]>(initialRoles);
   const [searchValue, setSearchValue] = useState(searchKey ? keyword : "");
+  const debouncedSearch = useDebounce(searchValue, 500);
   const { data, isLoading } = useUsers(
     page,
     size,
-    searchValue.trim(),
+    debouncedSearch.trim(),
     selectedStatuses.join(","),
     selectedRoles.join(","),
   );
@@ -65,11 +67,11 @@ export default function UserPage() {
     handlePageChange(
       1,
       size,
-      searchValue.trim(),
+      debouncedSearch.trim(),
       selectedStatuses,
       selectedRoles,
     );
-  }, [searchValue, size, selectedStatuses, selectedRoles]);
+  }, [debouncedSearch, size, selectedStatuses, selectedRoles]);
 
   useEffect(() => {
     const fetchRoles = async () => {
@@ -186,7 +188,7 @@ export default function UserPage() {
                     handlePageChange(
                       newPage,
                       size,
-                      searchValue.trim(),
+                      debouncedSearch.trim(),
                       selectedStatuses,
                       selectedRoles,
                     )

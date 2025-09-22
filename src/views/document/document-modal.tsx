@@ -59,7 +59,7 @@ export default function DocumentModal({
   useEffect(() => {
     const err = validateValue(documentDescription, "description", {
       minLength: 0,
-      maxLength: 100,
+      maxLength: 500,
       required: false,
     });
     setDocumentDescriptionError(err);

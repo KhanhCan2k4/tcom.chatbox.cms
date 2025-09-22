@@ -27,6 +27,7 @@ import { useCan } from "../hooks/auth/use-can";
 import { Permission } from "../constants/enum";
 import RoleFilter from "../views/role/role-filter";
 import { RoleModal } from "../views/role/role-modal";
+import useDebounce from "../hooks/use-debounce";
 
 const emptyRole: TRolePayload = {
   name: "",
@@ -45,13 +46,14 @@ export default function RolesPage() {
     "search",
   );
   const [searchValue, setSearchValue] = useState(searchKey ? keyword : "");
+  const debouncedSearch = useDebounce(searchValue, 500);
   const createRole = useCreateRole();
   const updateRole = useUpdateRole();
   const deleteRole = useDeleteRole();
   const { data: rolePermsData } = usePermissionsByRole(editingRole?.id || "");
   const { data: permData } = usePermissions();
   const permissions: Record<string, TPermission[]> = permData?.data ?? {};
-  const { data, isLoading } = useRoles(page, size, searchValue.trim());
+  const { data, isLoading } = useRoles(page, size, debouncedSearch.trim());
   const { can } = useCan();
   const openForm = (role?: TRole) => {
     if (role) {
@@ -143,7 +145,7 @@ export default function RolesPage() {
               size={size}
               total={data?.data.total ?? 0}
               onPageChange={(newPage) =>
-                handlePageChange(newPage, size, searchValue.trim())
+                handlePageChange(newPage, size, debouncedSearch.trim())
               }
             />
           </>
