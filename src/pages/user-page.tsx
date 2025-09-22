@@ -48,9 +48,12 @@ export default function UserPage() {
     status: initialStatuses,
     role: initialRoles,
   } = usePagination(5, "search");
-  const [selectedStatuses, setSelectedStatuses] =
-    useState<string[]>(initialStatuses);
-  const [selectedRoles, setSelectedRoles] = useState<string[]>(initialRoles);
+  const [selectedStatuses, setSelectedStatuses] = useState<string[]>(
+    initialStatuses ?? [],
+  );
+  const [selectedRoles, setSelectedRoles] = useState<string[]>(
+    initialRoles ?? [],
+  );
   const [searchValue, setSearchValue] = useState(searchKey ? keyword : "");
   const { data, isLoading } = useUsers(
     page,
