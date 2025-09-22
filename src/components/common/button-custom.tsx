@@ -10,16 +10,15 @@ export default function ButtonCustom({
   size = "md",
 }: TButton) {
   const baseStyle =
-    "inline-flex items-center justify-center font-medium transition-colors duration-200 cursor-pointer border disabled:opacity-50 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center transition-colors duration-200 cursor-pointer border disabled:opacity-50 disabled:cursor-not-allowed";
 
   const colorMap: Record<string, string> = {
-    gray: "text-gray-600 hover:text-gray-800 hover:bg-gray-200 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-600",
-    green:
-      "text-green-600 hover:text-white hover:bg-green-500 dark:text-green-400 dark:hover:text-white dark:hover:bg-green-600",
-    red: "text-red-600 hover:text-white hover:bg-red-500 dark:text-red-400 dark:hover:text-white dark:hover:bg-red-600",
-    blue: "text-blue-600 hover:text-white hover:bg-blue-500 dark:text-blue-400 dark:hover:text-white dark:hover:bg-blue-600",
-    yellow:
-      "text-yellow-600 hover:text-black hover:bg-yellow-400 dark:text-yellow-400 dark:hover:text-black dark:hover:bg-yellow-500",
+    gray: "font-medium text-gray-600 hover:text-gray-800 hover:bg-gray-200",
+    green: "font-medium text-green-600 hover:text-white hover:bg-green-500",
+    red: "font-medium text-red-600 hover:text-white hover:bg-red-500",
+    blue: "font-medium text-blue-600 hover:text-white hover:bg-blue-500",
+    yellow: "font-medium text-yellow-600 hover:text-black hover:bg-yellow-400",
+    black: "text-white text-sm font-light bg-black hover:bg-gray-800",
   };
 
   const sizeMap: Record<string, string> = {
@@ -41,7 +40,7 @@ export default function ButtonCustom({
   };
 
   const variants: Record<string, string> = {
-    default: `${sizeMap[size]} ${colorMap[color]} bg-gray-100 dark:bg-gray-900 border rounded-md`,
+    default: `${sizeMap[size]} ${colorMap[color]} bg-gray-100 border rounded-md`,
     pill: `w-full ${sizeMap[size]} ${colorMap[color]} rounded-full`,
     circle: `${circleSizeMap[size]} ${colorMap[color]} rounded-full`,
     outline: `${sizeMap[size]} ${colorMap[color]} rounded-md min-w-20 border`,

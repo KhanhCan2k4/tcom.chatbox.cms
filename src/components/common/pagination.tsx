@@ -18,7 +18,7 @@ export default function Pagination({
   const totalPages = Math.ceil(total / size);
 
   return (
-    <div className="flex justify-between items-center mt-3 text-sm text-gray-500 dark:text-gray-400">
+    <div className="flex justify-between items-center mt-3 text-sm text-gray-500 ">
       <span>
         Show {start} – {end} / {total}
       </span>

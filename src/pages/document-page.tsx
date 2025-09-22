@@ -23,13 +23,22 @@ import useDebounce from "../hooks/use-debounce";
 import { useCan } from "../hooks/auth/use-can";
 import { Permission } from "../constants/enum";
 import FileList from "../views/document/file-list";
+import DocumentFilter from "../views/document/document-filter";
+import DocumentModal from "../views/document/document-modal";
 
+export type TFormDocument = {
+  id: string;
+  title: string;
+  description: string;
+};
 export default function DocumentPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [selectedServerFile, setSelectedServerFile] = useState<string | null>(
     null,
   );
-  const [formDocument, setFormDocument] = useState({
+  const [triggerValidation, setTriggerValidation] = useState(false);
+  const [formIsValid, setFormIsValid] = useState(false);
+  const [formDocument, setFormDocument] = useState<TFormDocument>({
     id: "",
     title: "",
     description: "",
@@ -57,8 +66,11 @@ export default function DocumentPage() {
   const isInvalidFileName = (name: string) => {
     return /[\/\\:*?<>]/.test(name);
   };
-
+  const handleValidChange = (isValid: boolean) => {
+    setFormIsValid(isValid);
+  };
   const handleUpload = async () => {
+    setTriggerValidation(true);
     if (!can(Permission.Document_Create)) return;
 
     try {
@@ -144,7 +156,9 @@ export default function DocumentPage() {
   };
 
   const handleUpdate = async (docId: string) => {
-    if (!formDocument) return;
+    setTriggerValidation(true);
+
+    if (formDocument.title === "") return;
 
     try {
       const payload: Partial<TCreateDocument> = {
@@ -176,14 +190,14 @@ export default function DocumentPage() {
                   onDragOver={handleDrag}
                   onDrop={handleDrop}
                   className={`border-2 border-dashed rounded-lg h-40 flex items-center flex-col justify-center text-sm cursor-pointer transition
-        ${
-          dragActive
-            ? "border-green-500 bg-green-50 dark:bg-green-900/20"
-            : "border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400"
-        }`}
+                   ${
+                     dragActive
+                       ? "border-green-500 bg-green-50"
+                       : "border-gray-300 text-gray-500"
+                   }`}
                 >
                   {dragActive ? (
-                    <p className="text-green-600 dark:text-green-400 font-medium">
+                    <p className="text-green-600 font-medium">
                       Drop file here...
                     </p>
                   ) : (
@@ -233,17 +247,10 @@ export default function DocumentPage() {
             title="Document Management"
             className="col-span-8 flex flex-col"
           >
-            <div className="flex justify-between items-center mb-4">
-              <input
-                type="text"
-                placeholder="Search document..."
-                value={searchValue}
-                onChange={(e) => setSearchValue(e.target.value)}
-                className="w-full px-4 py-2 rounded-md border border-gray-300 dark:border-gray-600
-                    bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-gray-100
-                    placeholder-gray-400 dark:placeholder-gray-500
-                    focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-                    outline-none transition-all shadow-sm"
+            <div className="mb-4">
+              <DocumentFilter
+                searchValue={searchValue}
+                onSearchChange={setSearchValue}
               />
             </div>
             <DocumentTable
@@ -284,6 +291,7 @@ export default function DocumentPage() {
               setSelectedFile(null);
               setSelectedServerFile(null);
               setFormDocument({ id: "", title: "", description: "" });
+              setTriggerValidation(false);
             },
             variant: "outline",
             size: "sm",
@@ -291,12 +299,13 @@ export default function DocumentPage() {
           },
           {
             label: formDocument.id ? "Update" : "Upload",
-            onClick: () =>
-              formDocument.id ? handleUpdate(formDocument.id) : handleUpload(),
+            onClick: () => {
+              formDocument.id ? handleUpdate(formDocument.id) : handleUpload();
+            },
             disabled: Boolean(
-              formDocument.title.length === 0 ||
-                (!formDocument.id && !can(Permission.Document_Create)) ||
-                (formDocument.id && !can(Permission.Document_Update)),
+              (!formDocument.id && !can(Permission.Document_Create)) ||
+                (formDocument.id && !can(Permission.Document_Update)) ||
+                !formIsValid,
             ),
             variant: "outline",
             size: "sm",
@@ -304,49 +313,12 @@ export default function DocumentPage() {
           },
         ]}
       >
-        <div className="mt-3 space-y-3">
-          <label htmlFor="title" className="block">
-            <span className="block text-base font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Title Document
-            </span>
-            <input
-              id="title"
-              type="text"
-              placeholder="Optional custom name (no spaces)"
-              value={formDocument.title}
-              onChange={(e) =>
-                setFormDocument({ ...formDocument, title: e.target.value })
-              }
-              className="w-full px-4 py-2 rounded-full border border-gray-300 dark:border-gray-600
-            bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-gray-100
-            placeholder-gray-400 dark:placeholder-gray-500
-            focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-            outline-none transition-all shadow-sm"
-            />
-          </label>
-          <label htmlFor="desc" className="block">
-            <span className="block text-base font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Description Document
-            </span>
-            <textarea
-              id="desc"
-              placeholder="Enter description"
-              value={formDocument.description}
-              onChange={(e) =>
-                setFormDocument({
-                  ...formDocument,
-                  description: e.target.value,
-                })
-              }
-              rows={5}
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600
-        bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-gray-100
-        placeholder-gray-400 dark:placeholder-gray-500
-        focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-        outline-none transition-all shadow-sm resize-y"
-            />
-          </label>
-        </div>
+        <DocumentModal
+          triggerValidation={triggerValidation}
+          formDocument={formDocument}
+          setFormDocument={setFormDocument}
+          onValidChange={handleValidChange}
+        />
       </ModalCustom>
     </div>
   );

@@ -39,8 +39,11 @@ import {
   EditIcon,
   CalendarIcon,
 } from "./svgs";
+import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
 
 const Icons: any = {
+  EyeIcon,
+  EyeSlashIcon,
   FcGoogle,
   FaGithub,
   FaFacebook,
