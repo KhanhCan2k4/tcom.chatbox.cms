@@ -10,7 +10,7 @@ import useDebounce from "../hooks/use-debounce";
 import SettingTable from "../views/setting/setting-table";
 import { type TSetting, type TSettingPayload } from "../api/setting-api";
 import { castValue } from "../utils/cast-value";
-import SettingValueInput from "../views/setting/setting-value-input";
+import { SettingModal } from "../views/setting/setting-modal";
 
 function SettingPage() {
   const { can } = useCan();
@@ -20,6 +20,8 @@ function SettingPage() {
   const [searchValue, setSearchValue] = useState(searchKey ? keyword : "");
   const { result, isLoading } = useSettings(page, size, searchValue.trim());
   const debouncedSearch = useDebounce(searchValue, 500);
+  const [formIsValid, setFormIsValid] = useState(false);
+  const [triggerValidation, setTriggerValidation] = useState(false);
   const [editingSetting, setEditingSetting] = useState<
     (TSettingPayload & { key: string; type: string }) | undefined
   >();
@@ -34,6 +36,7 @@ function SettingPage() {
   };
 
   const handleUpdateSetting = () => {
+    setTriggerValidation(true);
     if (!editingSetting || !can(Permission.Setting_Update)) return;
 
     const payload: TSettingPayload = {
@@ -42,6 +45,9 @@ function SettingPage() {
       description: editingSetting.description,
     };
     updateSetting.mutate({ payload }, { onSuccess: () => setShowForm(false) });
+  };
+  const handleValidChange = (isValid: boolean) => {
+    setFormIsValid(isValid);
   };
 
   const handleInputValue = (value: string) => {
@@ -108,6 +114,7 @@ function SettingPage() {
             onClick: () => {
               setShowForm(false);
               setEditingSetting(undefined);
+              setTriggerValidation(false);
             },
             variant: "outline",
             size: "sm",
@@ -118,62 +125,17 @@ function SettingPage() {
             onClick: handleUpdateSetting,
             variant: "outline",
             size: "sm",
+            disabled: !formIsValid,
           },
         ]}
       >
-        <div className="flex flex-col gap-6">
-          <label htmlFor="key" className="block">
-            <span className="block text-base font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Setting Key
-            </span>
-            <input
-              id="key"
-              type="text"
-              placeholder="Optional custom name (no spaces)"
-              value={editingSetting?.key}
-              readOnly
-              className="w-full px-4 py-2 rounded-full border border-gray-300 dark:border-gray-600
-            bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-gray-100
-            placeholder-gray-400 dark:placeholder-gray-500
-            focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-            outline-none transition-all shadow-sm"
-            />
-          </label>
-
-          <div className="block">
-            <span className="block text-base font-medium text-gray-700 mb-1">
-              Setting Value
-            </span>
-            <SettingValueInput
-              value={editingSetting?.value}
-              type={editingSetting?.type as "string" | "boolean" | "number"}
-              onChange={handleInputValue}
-            />
-          </div>
-          <label htmlFor="desc" className="block">
-            <span className="block text-base font-medium text-gray-700 mb-1">
-              Description
-            </span>
-            <textarea
-              id="desc"
-              placeholder="Enter description"
-              value={editingSetting?.description}
-              onChange={(e) =>
-                editingSetting &&
-                setEditingSetting({
-                  ...editingSetting,
-                  description: e.target.value,
-                })
-              }
-              rows={5}
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600
-        bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-gray-100
-        placeholder-gray-400 dark:placeholder-gray-500
-        focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-        outline-none transition-all shadow-sm resize-y"
-            />
-          </label>
-        </div>
+        <SettingModal
+          editingSetting={editingSetting}
+          setEditingSetting={setEditingSetting}
+          handleInputValue={handleInputValue}
+          onValidChange={handleValidChange}
+          triggerValidation={triggerValidation}
+        />
       </ModalCustom>
     </>
   );
