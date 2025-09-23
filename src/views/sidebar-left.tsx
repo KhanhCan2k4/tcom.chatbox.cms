@@ -4,9 +4,11 @@ import type { ISidebarItem } from "../constants/interfaces";
 import { useAuth } from "../hooks/auth/use-auth";
 import { useNavigate } from "react-router-dom";
 import URLS from "../constants/urls";
+import { useCan } from "../hooks/auth/use-can";
 
 export default function SidebarLeft({ items }: { items: ISidebarItem[] }) {
   const { user, logout } = useAuth();
+  const { can } = useCan();
   const navigate = useNavigate();
   function handleLogout() {
     logout();
@@ -29,17 +31,33 @@ export default function SidebarLeft({ items }: { items: ISidebarItem[] }) {
           {user?.roleName}
         </span>
       </div>
-      <nav className="flex-1 flex flex-col gap-2 overflow-hidden ">
-        {items.map((item, index) => (
-          <LinkCustom
-            key={index}
-            href={item.href}
-            icon={item.icon}
-            label={item.name}
-            variant="sidebar"
-          />
-        ))}
+      <nav className="flex-1 flex flex-col gap-2 overflow-hidden">
+        {items.map((item, index) => {
+          if (item.href === URLS.HOME) {
+            return (
+              <LinkCustom
+                key={index}
+                href={item.href}
+                icon={item.icon}
+                label={item.name}
+                variant="sidebar"
+              />
+            );
+          }
+          return (
+            can(item.permission) && (
+              <LinkCustom
+                key={index}
+                href={item.href}
+                icon={item.icon}
+                label={item.name}
+                variant="sidebar"
+              />
+            )
+          );
+        })}
       </nav>
+
       <button
         onClick={handleLogout}
         className="cursor-pointer border-t border-gray-300 

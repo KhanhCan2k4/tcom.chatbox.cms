@@ -43,7 +43,8 @@ export default function RoleTable({ roles, onEdit, onDelete }: RoleTableProps) {
         </thead>
         <tbody>
           {roles.map((role) => {
-            const isSuperAdmin = role.name === Role.SuperAdmin;
+            const checkRole =
+              role.name === Role.SuperAdmin || role.name === Role.User;
             return (
               <tr
                 key={role.id}
@@ -59,7 +60,7 @@ export default function RoleTable({ roles, onEdit, onDelete }: RoleTableProps) {
                       color="yellow"
                       onClick={() => onEdit(role)}
                       icon={<Icons.EditIcon />}
-                      disabled={isSuperAdmin}
+                      disabled={checkRole}
                     />
                   )}
                   {can(Permission.Role_Delete) && (
@@ -69,7 +70,7 @@ export default function RoleTable({ roles, onEdit, onDelete }: RoleTableProps) {
                       variant="icon"
                       color="red"
                       icon={<Icons.DeleteIcon />}
-                      disabled={isSuperAdmin}
+                      disabled={checkRole}
                     />
                   )}
                 </td>

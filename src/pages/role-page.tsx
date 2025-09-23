@@ -101,10 +101,20 @@ export default function RolesPage() {
     if (editingRole?.id) {
       updateRole.mutate(
         { roleId: editingRole.id, payload },
-        { onSuccess: () => setShowForm(false) },
+        {
+          onSuccess: () => {
+            setShowForm(false);
+            setEditingRole(null);
+          },
+        },
       );
     } else {
-      createRole.mutate(payload, { onSuccess: () => setShowForm(false) });
+      createRole.mutate(payload, {
+        onSuccess: () => {
+          setShowForm(false);
+          setEditingRole(null);
+        },
+      });
     }
   };
 

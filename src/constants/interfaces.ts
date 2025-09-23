@@ -42,6 +42,7 @@ export interface ISidebarItem {
   name: string;
   icon?: React.ReactNode;
   href: string;
+  permission: string;
 }
 
 export interface IModalProps {
