@@ -34,7 +34,7 @@ export default function SettingFilter({
     <div className="flex gap-3 mb-4">
       <div className="w-[40%]">
         <InputCustom
-          placeholder="Search by key..."
+          placeholder="Search by key or description..."
           variant="pill"
           type="search"
           sizes="sm"

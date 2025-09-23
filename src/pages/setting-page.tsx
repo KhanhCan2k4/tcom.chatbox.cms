@@ -16,10 +16,10 @@ function SettingPage() {
   const { can } = useCan();
   const updateSetting = useUpdateSetting();
   const { page, size, searchKey, keyword, handlePageChange, status } =
-    usePagination(5, "search", 1);
+    usePagination(5, "search");
   const [searchValue, setSearchValue] = useState(searchKey ? keyword : "");
-  const { result, isLoading } = useSettings(page, size, searchValue.trim());
   const debouncedSearch = useDebounce(searchValue, 500);
+  const { result, isLoading } = useSettings(page, size, debouncedSearch);
   const [formIsValid, setFormIsValid] = useState(false);
   const [triggerValidation, setTriggerValidation] = useState(false);
   const [editingSetting, setEditingSetting] = useState<
