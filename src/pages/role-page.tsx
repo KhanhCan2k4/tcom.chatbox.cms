@@ -54,6 +54,10 @@ export default function RolesPage() {
   const permissions: Record<string, TPermission[]> = permData?.data ?? {};
   const { data, isLoading } = useRoles(page, size, debouncedSearch.trim());
   const { can } = useCan();
+
+  useEffect(() => {
+    document.title = "Roles - TCOM";
+  }, []);
   const openForm = (role?: TRole) => {
     if (role) {
       setEditingRole(role);

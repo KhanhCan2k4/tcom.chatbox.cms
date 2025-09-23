@@ -27,6 +27,10 @@ function SettingPage() {
   >();
   const [showForm, setShowForm] = useState(false);
 
+  useEffect(() => {
+    document.title = "Settings - TCOM";
+  }, []);
+
   const handleOpenEdit = (setting: TSetting) => {
     setEditingSetting({
       ...setting,

@@ -66,6 +66,9 @@ export default function UserPage() {
   const { can } = useCan();
 
   useEffect(() => {
+    document.title = "Users - TCOM";
+  }, []);
+  useEffect(() => {
     handlePageChange(
       1,
       size,

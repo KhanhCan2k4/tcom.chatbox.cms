@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useDetailDocument } from "../hooks/document/use-document";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePagination } from "../hooks/pagination/use-pagination";
 import { useDocumentChunks } from "../hooks/document/use-detail";
 import {
@@ -28,7 +28,9 @@ export default function DocumentDetailPage() {
   const doc = data?.data;
   const chunks = chunkData?.data?.data ?? [];
   const totalChunks = chunkData?.data?.total ?? 0;
-
+  useEffect(() => {
+    document.title = "Document Detail - TCOM";
+  }, []);
   const toggle = (key: string) => {
     setOpen(open === key ? null : key);
   };

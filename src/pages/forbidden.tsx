@@ -1,8 +1,12 @@
 import { Link } from "react-router-dom";
 import Icons from "../constants/icons";
 import URLS from "../constants/urls";
+import { useEffect } from "react";
 
 export default function Forbidden() {
+  useEffect(() => {
+    document.title = "Forbidden - TCOM";
+  }, []);
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 px-4">
       <div className="bg-white p-8 rounded-lg shadow-md max-w-md text-center">
