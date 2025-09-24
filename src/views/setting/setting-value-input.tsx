@@ -25,7 +25,7 @@ function SettingValueInput({ type, value, onChange }: SettingValueInputProps) {
       );
     case "boolean":
       return (
-        <label className="relative inline-flex items-center cursor-pointer w-15 h-6">
+        <label className="relative inline-flex items-center cursor-pointer w-17 h-6">
           <input
             type="checkbox"
             className="sr-only"
@@ -40,11 +40,11 @@ function SettingValueInput({ type, value, onChange }: SettingValueInputProps) {
           <span
             className={`absolute ${(value as boolean) ? "left" : "right"}-1.5  top-1/2 -translate-y-1/2 text-[10px] text-white font-semibold`}
           >
-            {(value as boolean) ? "True" : "False"}
+            {(value as boolean) ? "Allowed" : "Denied"}
           </span>
 
           <div
-            className={`flex justify-center items-center absolute top-1 left-0 w-4 h-4 bg-white rounded-full transition-transform ${(value as boolean) ? "translate-x-10" : "translate-x-1"}`}
+            className={`flex justify-center items-center absolute top-1 left-0 w-4 h-4 bg-white rounded-full transition-transform ${(value as boolean) ? "translate-x-12" : "translate-x-1"}`}
           >
             {(value as boolean) ? (
               <Icons.IoIosCheckmark className="text-green-600" />
