@@ -54,6 +54,7 @@ export type TCard = {
 
 export type TStatusBadge = {
   status: "Indexed" | "Uploading" | "Error" | string;
+  className?: string;
 };
 
 export type TTagPage = {
