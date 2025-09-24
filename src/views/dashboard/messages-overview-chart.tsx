@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -11,7 +11,7 @@ import {
 import { Bar } from "react-chartjs-2";
 import { Colors } from "../../constants/color";
 import { ButtonCustom, CardCustom } from "../../components/common";
-import DropdownCustom from "../../components/common/dropdown-custom";
+import DropdownCustom from "../../components/common/single-dropdown-custom";
 import {
   FILTER_DAYS,
   FILTER_HOURS,
