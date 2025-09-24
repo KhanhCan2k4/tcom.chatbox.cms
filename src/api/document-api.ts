@@ -24,6 +24,7 @@ export type DocumentResponseData = {
   filePath: string;
   size: number;
   status: DocumentStatus;
+  progress: number;
   createdAt: string;
   updatedAt: string;
   createdByUserId: string;
