@@ -1,56 +1,42 @@
-import { useEffect, useRef } from "react";
-import type { TDropdown } from "../../constants/types";
-import CheckboxCustom from "./checkbox-custom";
+import React, { useState, useRef, useEffect } from "react";
+import ButtonCustom from "./button-custom";
+import Icons from "../../constants/icons";
+
+type DropdownItem = {
+  label: string;
+  value: string;
+  icon?: React.ReactNode;
+};
+
+type DropdownCustomProps = {
+  label: string;
+  items: DropdownItem[];
+  onSelect: (value: string) => void;
+  color?: "gray" | "green" | "red" | "blue" | "yellow";
+  size?: "sm" | "md" | "lg";
+  disabled?: boolean;
+  variant?: "default" | "pill" | "outline";
+};
 
 export default function DropdownCustom({
   label,
+  items,
+  onSelect,
+  color = "gray",
+  size = "md",
+  disabled = false,
   variant = "default",
-  dropdownButtonSize = "sm",
-  checkboxSize = "sm",
-  color = "white",
-  rounded = "md",
-  dropdownOpen = false,
-  setDropdownOpen,
-  checkboxItems,
-  onCheckboxChange,
-  selectedValues,
-}: TDropdown) {
-  const colorMap: Record<string, string> = {
-    white: "text-gray-600 bg-white border border-gray-300",
-  };
-
-  const sizeMap: Record<string, string> = {
-    sm: "text-sm px-3 py-2 w-25",
-    md: "text-base px-5 py-2.5 w-30",
-    lg: "text-lg px-7 py-3.5 w-35",
-  };
-
-  const checkboxSizeMap: Record<string, string> = {
-    sm: "w-27",
-    md: "w-30",
-    lg: "w-45",
-  };
-
-  const roundedMap: Record<string, string> = {
-    sm: "rounded-md",
-    md: "rounded-lg",
-    lg: "rounded-xl",
-    full: "rounded-full",
-  };
-
-  const variants: Record<string, string> = {
-    default: `${sizeMap[dropdownButtonSize]} ${colorMap[color]} ${roundedMap[rounded]}`,
-  };
-
-  const wrapperRef = useRef<HTMLDivElement>(null);
+}: DropdownCustomProps) {
+  const [open, setOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
-        wrapperRef.current &&
-        !wrapperRef.current.contains(event.target as Node)
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
       ) {
-        setDropdownOpen(false);
+        setOpen(false);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -58,49 +44,37 @@ export default function DropdownCustom({
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+
   return (
-    <div className="relative" ref={wrapperRef}>
-      <button
-        type="button"
-        onClick={() => setDropdownOpen(!dropdownOpen)}
-        className={`${variants[variant]} font-semibold flex items-center justify-between cursor-pointer ${dropdownOpen ? " focus:outline-none focus:ring-2 focus:border-transparent focus:ring-gray-500" : ""}`}
-      >
-        <span>{label}</span>
-        <svg
-          className="w-4 h-4 ml-2"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            d="M19 9l-7 7-7-7"
-          />
-        </svg>
-      </button>
-      {dropdownOpen && (
-        <div
-          className={`${colorMap[color]} ${roundedMap[rounded]} ${checkboxSizeMap[checkboxSize]} absolute z-10 mt-1 shadow-lg cursor-pointer`}
-        >
-          <div className="p-2">
-            {checkboxItems?.map((checkboxItem) => {
-              const isChecked = selectedValues.includes(checkboxItem.value);
-              return (
-                <CheckboxCustom
-                  key={checkboxItem.value}
-                  label={checkboxItem.label}
-                  variant="success"
-                  value={checkboxItem.value}
-                  onChange={(e) =>
-                    onCheckboxChange(checkboxItem.value, e.target.checked)
-                  }
-                  checked={isChecked}
-                />
-              );
-            })}
-          </div>
+    <div className="relative inline-block text-left" ref={dropdownRef}>
+      <ButtonCustom
+        label={label}
+        onClick={() => setOpen(!open)}
+        color={color}
+        size={size}
+        variant={variant}
+        disabled={disabled}
+        icon={<Icons.ChevronDownIcon />}
+      />
+
+      {open && (
+        <div className="absolute mt-2 w-48 max-h-[200px] overflow-hidden overflow-y-auto rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-10">
+          <ul className="py-1">
+            {items.map((item) => (
+              <li key={item.value}>
+                <button
+                  onClick={() => {
+                    onSelect(item.value);
+                    setOpen(false);
+                  }}
+                  className="flex items-center gap-2 w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+                >
+                  {item.icon && <span>{item.icon}</span>}
+                  {item.label}
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </div>
