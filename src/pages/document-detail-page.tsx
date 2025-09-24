@@ -1,11 +1,10 @@
 import { useParams } from "react-router-dom";
 import { useDetailDocument } from "../hooks/document/use-document";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { usePagination } from "../hooks/pagination/use-pagination";
 import { useDocumentChunks } from "../hooks/document/use-detail";
 import {
   CardCustom,
-  ModalCustom,
   StatusBadgeCustom,
   TagPageCustom,
 } from "../components/common";
@@ -14,6 +13,7 @@ import { DocumentStatus } from "../constants/enum";
 import Icons from "../constants/icons";
 import dayjs from "dayjs";
 import ChunkList from "../views/document/detail/chunk-list";
+import ProgressBar from "../components/common/progress-bar";
 
 export default function DocumentDetailPage() {
   const { id = "" } = useParams<{ id: string }>();
@@ -24,16 +24,12 @@ export default function DocumentDetailPage() {
     page,
     size,
   );
-  const [open, setOpen] = useState<string | null>(null);
   const doc = data?.data;
   const chunks = chunkData?.data?.data ?? [];
   const totalChunks = chunkData?.data?.total ?? 0;
   useEffect(() => {
     document.title = "Document Detail - TCOM";
   }, []);
-  const toggle = (key: string) => {
-    setOpen(open === key ? null : key);
-  };
 
   if (!id) return <div className="p-6">Waiting for document ID...</div>;
   if (isLoading) return <div className="p-6">Loading document...</div>;
@@ -84,6 +80,7 @@ export default function DocumentDetailPage() {
       <CardCustom className="p-4 md:p-6">
         <div className="space-y-4">
           <h2 className="text-lg font-semibold">Content processed (Chunks)</h2>
+          <ProgressBar value={doc.progress} />
           {isLoadingChunks ? (
             <div className="text-gray-500 text-sm">Loading chunks...</div>
           ) : (
