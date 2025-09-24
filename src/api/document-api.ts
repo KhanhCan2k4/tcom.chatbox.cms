@@ -10,6 +10,13 @@ export type TCreateDocument = {
   filePath: string;
 };
 
+export type TQuantityLatestDocument = {
+  month: number;
+  pending: number;
+  progressing: number;
+  done: number;
+};
+
 export type DocumentResponseData = {
   id: string;
   title: string;
@@ -34,6 +41,15 @@ export async function getAllDocument(
     },
   );
   return response.data;
+}
+
+export async function getQuatityLatesDocuments(): Promise<
+  TQuantityLatestDocument[]
+> {
+  const response = await api.get<ApiResponse<TQuantityLatestDocument[]>>(
+    API_END_POINTS.DOCUMENT.GET_QUANTITY,
+  );
+  return response.data.data;
 }
 
 export async function createDocument(

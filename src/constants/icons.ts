@@ -38,6 +38,7 @@ import {
   BlockIcon,
   EditIcon,
   CalendarIcon,
+  ChevronDownIcon,
 } from "./svgs";
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
 
@@ -86,6 +87,7 @@ const Icons: any = {
   CiFileOn,
   BiDotsHorizontalRounded,
   BsGear,
+  ChevronDownIcon,
 };
 
 export default Icons;
