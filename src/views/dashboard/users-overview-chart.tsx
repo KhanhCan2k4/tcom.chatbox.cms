@@ -3,7 +3,7 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend, Title } from "chart.js";
 import { Pie } from "react-chartjs-2";
 import { Colors } from "../../constants/color";
 import type { TUsersCountInRole } from "../../api/role-api";
-import { CardCustom } from "../../components/common";
+import { CardCustom, TagPageCustom } from "../../components/common";
 
 ChartJS.register(ArcElement, Tooltip, Legend, Title);
 
@@ -51,16 +51,10 @@ const UsersOverviewChart: React.FC<UsersOverviewChartProps> = ({ data }) => {
     responsive: true,
     plugins: {
       title: {
-        display: true,
-        text: "Users Overview",
-        color: Colors.gray[900],
-        font: {
-          size: 18,
-          weight: "bold" as const,
-        },
+        display: false,
       },
       legend: {
-        position: "bottom" as const,
+        position: "top" as const,
         labels: {
           color: Colors.gray[700],
         },
@@ -69,8 +63,22 @@ const UsersOverviewChart: React.FC<UsersOverviewChartProps> = ({ data }) => {
   };
 
   return (
-    <CardCustom className="h-full min-w-[300px] p-4 bg-white rounded-xl shadow-md">
-      <Pie data={chartData} options={options} />
+    <CardCustom className="p-4 h-full bg-white rounded-xl shadow-md text-center">
+      <TagPageCustom title="Users Overview" />
+      <div className="w-[400px] inline-block">
+        <p className="text-left my-3">
+          <small>
+            <i>
+              * This visualization provides an overview of the distribution of
+              users across all system roles, helping to understand how many
+              users are assigned to each responsibility.
+            </i>
+          </small>
+        </p>
+      </div>
+      <div className="w-[350px] h-[350px] inline-block">
+        <Pie data={chartData} options={options} />
+      </div>
     </CardCustom>
   );
 };

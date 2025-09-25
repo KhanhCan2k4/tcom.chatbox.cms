@@ -13,7 +13,7 @@ import { Line } from "react-chartjs-2";
 import { Colors } from "../../constants/color";
 import type { TQuantityLatestDocument } from "../../api/document-api";
 import dayjs from "dayjs";
-import { CardCustom } from "../../components/common";
+import { CardCustom, TagPageCustom } from "../../components/common";
 
 ChartJS.register(
   CategoryScale,
@@ -64,15 +64,11 @@ const DocumentsOverviewChart: React.FC<DocumentsOverviewChartProps> = ({
 
   const options = {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: { position: "top" as const },
       title: {
-        display: true,
-        font: {
-          size: 18,
-          weight: "bold" as const,
-        },
-        text: "Documents Overview",
+        display: false,
       },
     },
     scales: {
@@ -91,12 +87,22 @@ const DocumentsOverviewChart: React.FC<DocumentsOverviewChartProps> = ({
   };
 
   return (
-    <CardCustom className="w-full h-full p-4 bg-white rounded-xl shadow-md text-center">
-      <Line
-        data={chartData}
-        options={options}
-        style={{ display: "inline-block" }}
-      />
+    <CardCustom className="w-full p-4 bg-white rounded-xl shadow-md text-center">
+      <TagPageCustom title="Documents Overview" />
+      <div className="w-[800px] inline-block">
+        <p className="text-left my-3">
+          <small>
+            <i>
+              * The chart provides an overview of document status changes over
+              time within latest 12 months, helping to track how many documents
+              are still pending, currently progressing, or already completed.
+            </i>
+          </small>
+        </p>
+      </div>
+      <div className="h-[400px] w-[800px] inline-block">
+        <Line data={chartData} options={options} />
+      </div>
     </CardCustom>
   );
 };

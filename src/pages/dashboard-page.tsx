@@ -15,12 +15,9 @@ const ROLE_LENGTH_TO_SHOW = 5;
 export default function DashBoardPage() {
   const [time, setTime] = useState(MessagesAnalysisType.D_MONDAY);
   const [period, setPeriod] = useState(Period.DAILY);
-  const { data: usersCountList, isLoading: isUsersCountLoaing } =
-    useGetUsersCountInRoles(ROLE_LENGTH_TO_SHOW);
-  const { data: latestDocsQuantity, isLoading: isLatestDocsQuantityLoading } =
-    useGetQuatityLatesDocuments();
-  const { data: analysisMessages, isLoading: isAnalysisMessagesLoading } =
-    useAnalysisMessages(time);
+  const { data: usersCountList } = useGetUsersCountInRoles(ROLE_LENGTH_TO_SHOW);
+  const { data: latestDocsQuantity } = useGetQuatityLatesDocuments();
+  const { data: analysisMessages } = useAnalysisMessages(time);
 
   const handleChangeTime = (scope: number) => {
     const filterTimes = Object.keys(MessagesAnalysisType);
@@ -44,36 +41,24 @@ export default function DashBoardPage() {
     <div className="flex flex-col h-screen gap-4">
       <TagPageCustom title="Dashboard" />
 
-      <div className="flex flex-row gap-4 min-h-[400px]">
-        <div className="">
-          {isUsersCountLoaing ? (
-            <div>Loading...</div>
-          ) : (
-            <UsersOverviewChart data={usersCountList ?? []} />
-          )}
+      <div className="flex flex-row gap-4">
+        <div className="w-[450px]">
+          <UsersOverviewChart data={usersCountList ?? []} />
         </div>
 
         <div className="flex-1">
-          {isLatestDocsQuantityLoading ? (
-            <div>Loading...</div>
-          ) : (
-            <DocumentsOverviewChart data={latestDocsQuantity ?? []} />
-          )}
+          <DocumentsOverviewChart data={latestDocsQuantity ?? []} />
         </div>
       </div>
 
       <div className="py-3">
-        {isAnalysisMessagesLoading ? (
-          <div>Loading...</div>
-        ) : (
-          <MessagesChart
-            data={analysisMessages ?? []}
-            time={time}
-            period={period}
-            onPeriodChange={setPeriod}
-            onChange={handleChangeTime}
-          />
-        )}
+        <MessagesChart
+          data={analysisMessages ?? []}
+          time={time}
+          period={period}
+          onPeriodChange={setPeriod}
+          onChange={handleChangeTime}
+        />
       </div>
     </div>
   );

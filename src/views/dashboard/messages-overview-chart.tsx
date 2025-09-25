@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -10,7 +10,11 @@ import {
 } from "chart.js";
 import { Bar } from "react-chartjs-2";
 import { Colors } from "../../constants/color";
-import { ButtonCustom, CardCustom } from "../../components/common";
+import {
+  ButtonCustom,
+  CardCustom,
+  TagPageCustom,
+} from "../../components/common";
 import DropdownCustom from "../../components/common/single-dropdown-custom";
 import {
   FILTER_DAYS,
@@ -41,6 +45,9 @@ type MessagesChartProps = {
   onPeriodChange: (period: Period) => void;
   onChange: (scope: number) => void;
 };
+
+const RATIO = 3 / 2;
+const MAX_Y_SCALE = 50;
 
 const MessagesChart: React.FC<MessagesChartProps> = ({
   data,
@@ -77,11 +84,26 @@ const MessagesChart: React.FC<MessagesChartProps> = ({
     onChange(0);
   }
 
+  labels =
+    period === Period.MONTHLY || isAM
+      ? labels.slice(0, 12)
+      : labels.slice(12, 24);
+
+  data =
+    period === Period.MONTHLY || isAM ? data.slice(0, 12) : data.slice(12, 24);
+
+  const suggestedMax = Math.ceil(
+    Math.max(
+      ...data.map((item) => item.aiMessagesCount),
+      ...data.map((item) => item.userMessagesCount),
+      MAX_Y_SCALE * (1 / RATIO),
+    ) * RATIO,
+  );
+
+  const stepSize = MAX_Y_SCALE / 10;
+
   const chartData = {
-    labels:
-      period === Period.MONTHLY || isAM
-        ? labels.slice(0, 12)
-        : labels.slice(12, 24),
+    labels,
     datasets: [
       {
         label: "AI Messages",
@@ -98,16 +120,11 @@ const MessagesChart: React.FC<MessagesChartProps> = ({
 
   const options = {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: { display: true, labels: { color: Colors.gray[900] } },
       title: {
-        display: true,
-        text:
-          (period === Period.DAILY ? "Messages Per Hour" : "Messages Per Day") +
-          " In " +
-          filter[scope]?.label,
-        color: Colors.gray[900],
-        font: { size: 18, weight: "bold" as const },
+        display: false,
       },
     },
     scales: {
@@ -119,18 +136,14 @@ const MessagesChart: React.FC<MessagesChartProps> = ({
       y: {
         stacked: false,
         beginAtZero: true,
-        ticks: { color: Colors.gray[900] },
+        ticks: { color: Colors.gray[900], stepSize },
         grid: { color: Colors.gray[200] },
-        suggestedMax:
-          (Math.max(
-            ...data.map((item) => item.aiMessagesCount),
-            ...data.map((item) => item.userMessagesCount),
-          ) *
-            3) /
-          2,
+        suggestedMax,
       },
     },
   };
+
+  const chartRef = useRef<any>(null);
 
   const handleSetScope = (value: string) => {
     const foundScope = filter.find((scope) => scope.value === value);
@@ -157,10 +170,34 @@ const MessagesChart: React.FC<MessagesChartProps> = ({
     }
   };
 
+  useEffect(() => {
+    if (chartRef.current) {
+      chartRef.current.resize();
+    }
+  }, []);
+
   return (
-    <CardCustom className="shadow-md">
-      <div className="flex flex-row mt-3">
-        <div className="flex flex-col min-w-[250px] justify-center items-center gap-4 ms-4">
+    <CardCustom className="shadow-md text-center">
+      <TagPageCustom
+        title={
+          (period === Period.DAILY ? "Messages Per Hour" : "Messages Per Day") +
+          " In " +
+          filter[scope]?.label
+        }
+      />
+      <div className="w-[1010px] inline-block">
+        <p className="my-3 text-center">
+          <small>
+            <i>
+              * The data illustrates how many AI messages and user messages were
+              sent in each hourly segment, helping to identify peak usage times
+              during the selected period.
+            </i>
+          </small>
+        </p>
+      </div>
+      <div className="flex flex-row mt-3 gap-5 justify-center items-center">
+        <div className="flex flex-col w-[300px] justify-center items-center gap-4 ms-4">
           <span className="block text-lg font-bold text-gray-700">
             Data Filters
           </span>
@@ -236,8 +273,8 @@ const MessagesChart: React.FC<MessagesChartProps> = ({
           </div>
         </div>
 
-        <div className="flex-1">
-          <Bar data={chartData} options={options} className="mx-10" />
+        <div className="h-[400px] w-[800px]">
+          <Bar data={chartData} options={options} />
         </div>
       </div>
     </CardCustom>
