@@ -42,7 +42,7 @@ export default function DocumentModal({
 
   useEffect(() => {
     const needRequired = triggerValidation || documentTitleTouched;
-    const err = validateValue(documentTitle, "text", {
+    const err = validateValue(documentTitle, "filename", {
       minLength: 0,
       maxLength: 50,
       required: needRequired,

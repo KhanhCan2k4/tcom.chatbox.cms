@@ -35,7 +35,7 @@ export default function RoleTable({ roles, onEdit, onDelete }: RoleTableProps) {
     <>
       <table className="w-full text-sm border-collapse">
         <thead>
-          <tr className="bg-gray-100  ">
+          <tr className="bg-gray-100">
             <th className="p-2 w-1/5 text-start">Role</th>
             <th className="p-2 w-1/6 text-start">Code</th>
             <th className="py-2 px-14 w-1/5 text-right">Actions</th>
@@ -85,8 +85,8 @@ export default function RoleTable({ roles, onEdit, onDelete }: RoleTableProps) {
       </table>
 
       <ModalCustom
-        title={`Delete role "${deleteName}"?`}
-        description={`Are you sure you want to delete role: "${deleteName}" ?`}
+        title={`Revoke Role: "${deleteName}"?`}
+        description={`Are you sure you want to remove the role "${deleteName}"? Deleting a role may cause errors such as unassigned permissions, users losing access rights, or system operations failing due to missing role definitions. This action cannot be undone.`}
         open={showModal}
         onClose={() => setShowModal(false)}
         buttons={[
