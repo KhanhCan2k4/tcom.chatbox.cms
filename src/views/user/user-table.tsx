@@ -34,8 +34,8 @@ export default function UserTable({
   const handleDeleteClick = (user: TUser) => {
     setModalProps({
       open: true,
-      title: `Delete user "${user.email}"?`,
-      description: `Are you sure you want to delete user: "${user.email}" ?`,
+      title: `Remove User: "${user.email}"?`,
+      description: `Are you sure you want to permanently delete this user "${user.email}"? Deleting a user may cause errors such as missing ownership of classes, broken references in messages, or lost historical records. This action cannot be undone.`,
       onConfirm: () => {
         onDelete(user.id);
         setModalProps((prev) => ({ ...prev, open: false }));
@@ -113,6 +113,10 @@ export default function UserTable({
                       disabled={user.role.name === Role.SuperAdmin}
                     />
                   )}
+                  {!can(Permission.User_Update) &&
+                    !can(Permission.User_Delete) && (
+                      <span className="text-gray-400 italic">No actions</span>
+                    )}
                 </td>
               </tr>
             ))}

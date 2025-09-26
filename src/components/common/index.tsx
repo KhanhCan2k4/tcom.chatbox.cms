@@ -8,3 +8,4 @@ export { default as TagPageCustom } from "./tag-page";
 export { default as CheckboxCustom } from "./checkbox-custom";
 export { default as ModalCustom } from "./modal-custom";
 export { default as PaginationCustom } from "./pagination-custom";
+export { default as AnalistCard } from "./analytics-card";

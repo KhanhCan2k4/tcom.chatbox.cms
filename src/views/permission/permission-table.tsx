@@ -1,26 +1,57 @@
 import type { TPermission, TRolePayload } from "../../api/role-api";
 import ToggleCustom from "../../components/common/toggle-custom";
 
+type TPermissionGroup = Record<string, TPermission[]>;
+
 export default function PermissionTable({
   permissions,
   newRole,
   setNewRole,
 }: {
-  permissions: TPermission[];
+  permissions: TPermissionGroup; // 👈 sửa thành object nhóm
   newRole: TRolePayload;
   setNewRole: React.Dispatch<React.SetStateAction<TRolePayload>>;
 }) {
-  const togglePermission = (perm_id: string) => {
+  const togglePermission = (
+    perm_id: string,
+    action: "get" | "create" | "update" | "delete",
+    group: string,
+  ) => {
     setNewRole((prev) => {
-      const exists = prev.permissions.includes(perm_id);
-      return {
-        ...prev,
-        permissions: exists
-          ? prev.permissions.filter((id) => id !== perm_id)
-          : [...prev.permissions, perm_id],
-      };
+      let updated = [...prev.permissions];
+      const exists = updated.includes(perm_id);
+
+      if (exists) {
+        // 👉 Nếu tắt "get" thì phải tắt luôn CUD
+        if (action === "get") {
+          const perms = permissions[group] ?? [];
+          ["create", "update", "delete"].forEach((act) => {
+            const related = perms.find((p) =>
+              p.name.toLowerCase().includes(act),
+            );
+            if (related) {
+              updated = updated.filter((id) => id !== related.id);
+            }
+          });
+        }
+        updated = updated.filter((id) => id !== perm_id);
+      } else {
+        // 👉 Nếu bật CUD thì auto bật "get"
+        if (["create", "update", "delete"].includes(action)) {
+          const viewPerm = permissions[group]?.find((p) =>
+            p.name.toLowerCase().includes("get"),
+          );
+          if (viewPerm && !updated.includes(viewPerm.id)) {
+            updated.push(viewPerm.id);
+          }
+        }
+        updated.push(perm_id);
+      }
+
+      return { ...prev, permissions: updated };
     });
   };
+
   return (
     <div className="overflow-x-auto">
       <table className="min-w-full border border-gray-300">
@@ -41,19 +72,23 @@ export default function PermissionTable({
             return (
               <tr key={group} className="hover:bg-gray-50">
                 <td className="px-4 py-2 font-semibold">{group}</td>
-                {["get", "create", "update", "delete"].map((action) => {
-                  const perm = getPerm(action);
-                  return (
-                    <td key={action} className="px-4 py-2 text-center">
-                      {perm && (
-                        <ToggleCustom
-                          enabled={newRole.permissions.includes(perm.id)}
-                          onToggle={() => togglePermission(perm.id)}
-                        />
-                      )}
-                    </td>
-                  );
-                })}
+                {(["get", "create", "update", "delete"] as const).map(
+                  (action) => {
+                    const perm = getPerm(action);
+                    return (
+                      <td key={action} className="px-4 py-2 text-center">
+                        {perm && (
+                          <ToggleCustom
+                            enabled={newRole.permissions.includes(perm.id)}
+                            onToggle={() =>
+                              togglePermission(perm.id, action, group)
+                            }
+                          />
+                        )}
+                      </td>
+                    );
+                  },
+                )}
               </tr>
             );
           })}

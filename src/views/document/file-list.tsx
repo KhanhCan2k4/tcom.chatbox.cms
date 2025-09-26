@@ -7,7 +7,7 @@ import {
   useFiles,
   useRenameFile,
 } from "../../hooks/file/use-file";
-import { ButtonCustom } from "../../components/common";
+import { ButtonCustom, ModalCustom } from "../../components/common";
 import { validateValue } from "../../utils/validation";
 
 export default function FileList({
@@ -37,6 +37,8 @@ export default function FileList({
   );
   const renameFile = useRenameFile();
   const deleteFile = useDeleteFile();
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deleteFileName, setDeleteFileName] = useState<string | null>(null);
 
   const toggleMenu = (file: string, e: React.MouseEvent<HTMLButtonElement>) => {
     if (openMenu === file) {
@@ -64,7 +66,13 @@ export default function FileList({
     setEditingFile(null);
     setNewName("");
   };
-
+  const handleConfirmDelete = () => {
+    if (deleteFileName) {
+      deleteFile.mutate(deleteFileName);
+    }
+    setShowDeleteModal(false);
+    setDeleteFileName(null);
+  };
   if (isLoadingFiles)
     return <div className="text-gray-500 text-sm">Loading files...</div>;
 
@@ -83,7 +91,10 @@ export default function FileList({
     totalPage,
     size,
   } = filesData.data;
-
+  const hasAnyPermission =
+    can(Permission.Document_Create) ||
+    can(Permission.File_Update) ||
+    can(Permission.File_Delete);
   return (
     <div className="flex flex-col gap-2">
       <div
@@ -146,13 +157,17 @@ export default function FileList({
                 </span>
               )}
             </div>
-            <button
-              onClick={(e) => toggleMenu(f, e)}
-              className="p-1 rounded-full hover:bg-gray-200 cursor-pointer"
-            >
-              <Icons.BiDotsHorizontalRounded className="w-5 h-5 text-gray-500 " />
-            </button>
-            {openMenu === f && (
+
+            {hasAnyPermission && (
+              <button
+                onClick={(e) => toggleMenu(f, e)}
+                className="p-1 rounded-full hover:bg-gray-200 cursor-pointer"
+              >
+                <Icons.BiDotsHorizontalRounded className="w-5 h-5 text-gray-500 " />
+              </button>
+            )}
+
+            {openMenu === f && hasAnyPermission && (
               <>
                 <div
                   className="fixed inset-0 bg-black/5 z-10"
@@ -198,7 +213,8 @@ export default function FileList({
                     {can(Permission.File_Delete) && (
                       <button
                         onClick={() => {
-                          deleteFile.mutate(f);
+                          setDeleteFileName(f);
+                          setShowDeleteModal(true);
                           setOpenMenu(null);
                         }}
                         className="px-4 py-2 text-sm text-red-600 text-left 
@@ -236,6 +252,27 @@ export default function FileList({
           />
         </div>
       </div>
+      <ModalCustom
+        title={`Erase File: "${deleteFileName}"?`}
+        description={`Are you sure you want to erase the file "${deleteFileName}"? Deleting a file may cause errors such as broken attachments, missing media in conversations, or unavailable resources for ongoing classes. This action cannot be undone.`}
+        open={showDeleteModal}
+        onClose={() => setShowDeleteModal(false)}
+        buttons={[
+          {
+            label: "Cancel",
+            variant: "outline",
+            onClick: () => setShowDeleteModal(false),
+            size: "sm",
+          },
+          {
+            label: "Delete",
+            variant: "outline",
+            color: "red",
+            onClick: handleConfirmDelete,
+            size: "sm",
+          },
+        ]}
+      />
     </div>
   );
 }

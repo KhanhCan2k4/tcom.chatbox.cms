@@ -23,7 +23,6 @@ import URLS from "../../constants/urls";
 import { toast } from "react-toastify";
 import { useCan } from "../../hooks/auth/use-can";
 import DOMPurify from "dompurify";
-
 export default function DocumentTable({
   docs,
   onEdit,
@@ -31,22 +30,24 @@ export default function DocumentTable({
   docs: DocumentResponseData[];
   onEdit: (doc: DocumentResponseData) => void;
 }) {
-  const [showModal, setShowModal] = useState(false);
   const deleteDoc = useDeleteDocument();
+  const navigate = useNavigate();
+  const { can } = useCan();
+  const [showViewModal, setShowViewModal] = useState(false);
   const [fileUrl, setFileUrl] = useState("");
   const [docHtml, setDocHtml] = useState<string | null>(null);
   const [contentType, setContentType] = useState<string | null>(
     AllowedFileTypes.pdf,
   );
-  const navigate = useNavigate();
-  const { can } = useCan();
-
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const detailDoc = useDetailDocument(selectedId || "");
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [deleteName, setDeleteName] = useState<string>("");
 
   const handleShowDocument = (doc: DocumentResponseData) => {
     setSelectedId(doc.id);
-    setShowModal(true);
+    setShowViewModal(true);
   };
 
   useEffect(() => {
@@ -58,7 +59,7 @@ export default function DocumentTable({
           );
           if (contentType !== AllowedFileTypes.pdf && !html) {
             toast.error("Cannot preview this document type!");
-            setShowModal(false);
+            setShowViewModal(false);
             return;
           }
           setFileUrl(fileURL);
@@ -66,18 +67,30 @@ export default function DocumentTable({
           setContentType(contentType);
         } catch (error) {
           toast.error("Failed to load document!");
-          setShowModal(false);
+          setShowViewModal(false);
         }
       }
     };
     fetchBuffer();
   }, [detailDoc.data?.data]);
 
-  const handleDeleteDocument = (id: string) => {
-    deleteDoc.mutate(id);
+  const handleOpenDelete = (doc: DocumentResponseData) => {
+    setDeleteId(doc.id);
+    setDeleteName(doc.title);
+    setShowDeleteModal(true);
   };
-  const handleCloseModal = () => {
-    setShowModal(false);
+
+  const confirmDelete = () => {
+    if (deleteId) {
+      deleteDoc.mutate(deleteId);
+    }
+    setShowDeleteModal(false);
+    setDeleteId(null);
+    setDeleteName("");
+  };
+
+  const handleCloseViewModal = () => {
+    setShowViewModal(false);
     setFileUrl("");
     setDocHtml(null);
     setSelectedId(null);
@@ -145,10 +158,15 @@ export default function DocumentTable({
                         variant="icon"
                         color="red"
                         size="sm"
-                        onClick={() => handleDeleteDocument(d.id)}
+                        onClick={() => handleOpenDelete(d)}
                         icon={<Icons.DeleteIcon />}
                       />
                     )}
+                    {!can(Permission.Document_Get) &&
+                      !can(Permission.Document_Update) &&
+                      !can(Permission.Document_Delete) && (
+                        <span className="text-gray-400 italic">No actions</span>
+                      )}
                   </td>
                 </tr>
               ))
@@ -166,8 +184,8 @@ export default function DocumentTable({
         </table>
       </div>
       <ModalCustom
-        open={showModal}
-        onClose={handleCloseModal}
+        open={showViewModal}
+        onClose={handleCloseViewModal}
         title="View Document"
         size="5xl"
       >
@@ -187,6 +205,27 @@ export default function DocumentTable({
           />
         )}
       </ModalCustom>
+      <ModalCustom
+        title={`Delete Document: ${deleteName}`}
+        description={`Are you sure you want to delete the document titled '${deleteName}'? Deleting this document may cause errors such as missing references in linked lessons, inaccessible study materials, or broken download links. This action cannot be undone.`}
+        open={showDeleteModal}
+        onClose={() => setShowDeleteModal(false)}
+        buttons={[
+          {
+            label: "Cancel",
+            variant: "outline",
+            onClick: () => setShowDeleteModal(false),
+            size: "sm",
+          },
+          {
+            label: "OK",
+            variant: "outline",
+            onClick: confirmDelete,
+            color: "red",
+            size: "sm",
+          },
+        ]}
+      />
     </div>
   );
 }
