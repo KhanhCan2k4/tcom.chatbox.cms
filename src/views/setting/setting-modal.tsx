@@ -9,14 +9,15 @@ type TSettingModalProps = {
   editingSetting:
     | (TSettingPayload & {
         key: string;
-        type: string;
+        type?: string;
       })
     | undefined;
   setEditingSetting: React.Dispatch<
     React.SetStateAction<
+      | any
       | (TSettingPayload & {
           key: string;
-          type: string;
+          type?: string;
         })
       | undefined
     >

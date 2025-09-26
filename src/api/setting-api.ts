@@ -12,11 +12,11 @@ export type TSetting = {
   updatedAt: Date;
 };
 
-export type AllowedSettingType = string | number | boolean;
+export type TAllowedSetting = string | number | boolean;
 
 export type TSettingPayload = {
   id: string;
-  value: AllowedSettingType;
+  value: TAllowedSetting;
   description: string;
 };
 

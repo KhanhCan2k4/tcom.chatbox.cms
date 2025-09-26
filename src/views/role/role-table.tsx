@@ -73,6 +73,10 @@ export default function RoleTable({ roles, onEdit, onDelete }: RoleTableProps) {
                       disabled={checkRole}
                     />
                   )}
+                  {!can(Permission.Role_Update) &&
+                    !can(Permission.Role_Delete) && (
+                      <span className="text-gray-400 italic">No actions</span>
+                    )}
                 </td>
               </tr>
             );

@@ -6,7 +6,7 @@ import {
 import { Permission } from "../../constants/enum";
 import Icons from "../../constants/icons";
 import { useCan } from "../../hooks/auth/use-can";
-import type { AllowedSettingType, TSetting } from "../../api/setting-api";
+import type { TAllowedSetting, TSetting } from "../../api/setting-api";
 import { useState } from "react";
 import dayjs from "dayjs";
 import { castValue } from "../../utils/cast-value";
@@ -28,7 +28,7 @@ export default function SettingTable({ settings, onEdit }: TSettingTableProps) {
     confirmColor?: "red" | "green" | "blue" | "yellow" | "gray" | undefined;
   }>({ open: false, title: "", description: "", onConfirm: () => {} });
 
-  const handleShowingValue = (value: AllowedSettingType) => {
+  const handleShowingValue = (value: TAllowedSetting) => {
     value = castValue(value.toString());
 
     if (typeof value === "boolean") {
@@ -84,6 +84,9 @@ export default function SettingTable({ settings, onEdit }: TSettingTableProps) {
                       icon={<Icons.EditIcon />}
                       onClick={() => onEdit(setting)}
                     />
+                  )}
+                  {!can(Permission.Setting_Update) && (
+                    <span className="text-gray-400 italic">No actions</span>
                   )}
                 </td>
               </tr>

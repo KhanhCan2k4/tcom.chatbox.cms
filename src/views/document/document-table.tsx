@@ -149,6 +149,11 @@ export default function DocumentTable({
                         icon={<Icons.DeleteIcon />}
                       />
                     )}
+                    {!can(Permission.Document_Get) &&
+                      !can(Permission.Document_Update) &&
+                      !can(Permission.Document_Delete) && (
+                        <span className="text-gray-400 italic">No actions</span>
+                      )}
                   </td>
                 </tr>
               ))

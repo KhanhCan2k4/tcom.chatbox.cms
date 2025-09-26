@@ -24,9 +24,9 @@ export default function DocumentDetailPage() {
     page,
     size,
   );
-  const doc = data?.data;
   const chunks = chunkData?.data?.data ?? [];
   const totalChunks = chunkData?.data?.total ?? 0;
+  const doc = data?.data;
   useEffect(() => {
     document.title = "Document Detail - TCOM";
   }, []);
@@ -56,7 +56,7 @@ export default function DocumentDetailPage() {
             </p>
             <p>
               <span className="font-medium">Author:</span>{" "}
-              {doc.createdByUserId || "Unknown"}
+              {doc.author || "Unknown"}
             </p>
           </div>
           <div className="rounded-md">
@@ -65,12 +65,12 @@ export default function DocumentDetailPage() {
             </p>
             {doc.description && doc.description.trim() ? (
               <>
-                <div className="px-4 py-3 text-sm text-gray-700 whitespace-pre-line w-full bg-gray-50">
+                <div className="py-3 text-sm text-gray-700 whitespace-pre-line w-full">
                   {doc.description}
                 </div>
               </>
             ) : (
-              <div className="px-4 py-3 text-sm text-gray-400 italic">
+              <div className="py-3 text-sm text-gray-400 italic">
                 No description available
               </div>
             )}

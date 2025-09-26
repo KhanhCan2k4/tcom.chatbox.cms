@@ -113,6 +113,10 @@ export default function UserTable({
                       disabled={user.role.name === Role.SuperAdmin}
                     />
                   )}
+                  {!can(Permission.User_Update) &&
+                    !can(Permission.User_Delete) && (
+                      <span className="text-gray-400 italic">No actions</span>
+                    )}
                 </td>
               </tr>
             ))}

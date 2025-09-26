@@ -45,13 +45,11 @@ export default function ChunkList({
                 }`}
               />
             </button>
-            <div
-              className={`px-4 py-3 bg-gray-50 ${
-                open === `chunk-${idx}` ? "block" : "hidden"
-              }`}
-            >
-              <ChunkDetail chunkId={chunk.id} />
-            </div>
+            {open === `chunk-${idx}` && (
+              <div className={`px-4 py-3 bg-gray-50`}>
+                <ChunkDetail chunkId={chunk.id} />
+              </div>
+            )}
           </div>
         ))}
       </div>

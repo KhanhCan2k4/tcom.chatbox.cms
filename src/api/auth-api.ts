@@ -1,7 +1,8 @@
+import { API_END_POINTS } from "../constants/end-points";
 import api from "../lib/api";
 
 export async function loginApi(email: string, password: string) {
-  const response = await api.post("/auth/login", {
+  const response = await api.post(API_END_POINTS.AUTH.LOGIN, {
     email,
     password,
   });
@@ -9,6 +10,6 @@ export async function loginApi(email: string, password: string) {
 }
 
 export async function meApi() {
-  const response = await api.get("/auth/me");
+  const response = await api.get(API_END_POINTS.AUTH.ME);
   return response.data;
 }

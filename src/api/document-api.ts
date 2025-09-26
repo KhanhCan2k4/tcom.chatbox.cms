@@ -28,6 +28,7 @@ export type DocumentResponseData = {
   createdAt: string;
   updatedAt: string;
   createdByUserId: string;
+  author?: string;
 };
 
 export async function getAllDocument(
