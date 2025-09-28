@@ -1,6 +1,7 @@
 const URLS = {
   HOME: "/home",
-  CHATS: "/chats",
+  CONVERSATION: "/conversation",
+  CONVERSATION_DETAIL: "/conversation/:id",
   DOCUMENTS: "/documents",
   DOCUMENT_DETAIL: (id: string) => `/documents/${id}`,
   USERS: "/users",
