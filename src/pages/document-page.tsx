@@ -55,6 +55,10 @@ export default function DocumentPage() {
   const [searchValue, setSearchValue] = useState(searchKey ? keyword : "");
   const debouncedSearch = useDebounce(searchValue, 500);
   useEffect(() => {
+    document.title = "Documents - TCOM";
+  }, []);
+
+  useEffect(() => {
     handlePageChange(1, size, debouncedSearch.trim());
   }, [debouncedSearch, size]);
 

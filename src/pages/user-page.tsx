@@ -35,10 +35,6 @@ export default function UserPage() {
   const [roles, setRoles] = useState<TRole[]>([]);
   const [showForm, setShowForm] = useState(false);
   const [triggerValidation, setTriggerValidation] = useState(false);
-  const createUser = useCreateUser();
-  const updateUser = useUpdateUser();
-  const deleteUser = useDeleteUser();
-  const { blockUser, unblockUser } = useBlockUser();
   const {
     page,
     size,
@@ -63,8 +59,21 @@ export default function UserPage() {
     selectedStatuses.join(","),
     selectedRoles.join(","),
   );
+  const createUser = useCreateUser();
+  const updateUser = useUpdateUser(
+    page,
+    size,
+    debouncedSearch.trim(),
+    selectedStatuses.join(","),
+    selectedRoles.join(","),
+  );
+  const deleteUser = useDeleteUser();
+  const { blockUser, unblockUser } = useBlockUser();
   const { can } = useCan();
 
+  useEffect(() => {
+    document.title = "Users - TCOM";
+  }, []);
   useEffect(() => {
     handlePageChange(
       1,

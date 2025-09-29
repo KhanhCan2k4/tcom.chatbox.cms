@@ -56,6 +56,9 @@ export default function HomePage() {
     setVisibleCountConvo(Math.min(LOADING_RECENT_CONVERSATION, data.length));
   };
   useEffect(() => {
+    document.title = "Home - TCOM";
+  }, []);
+  useEffect(() => {
     setVisibleCount(LOADING_DATA);
   }, [sortType]);
   useEffect(() => {

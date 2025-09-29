@@ -8,7 +8,7 @@ import {
 } from "../../api/chunk-api";
 
 export function useDocumentChunks(documentId: string, page = 1, size = 10) {
-  return useQuery<ApiResponse<PaginatedResponse<TChunkResponse>>>({
+  return useQuery<PaginatedResponse<TChunkResponse>>({
     queryKey: ["document-chunks", documentId, page, size],
     queryFn: () => getDocumentChunks(documentId, page, size),
     enabled: !!documentId,

@@ -3,6 +3,7 @@ import {
   createRole,
   deleteRole,
   getAllRole,
+  getUsersCountInRoles,
   updateRole,
   type TRolePayload,
 } from "../../api/role-api";
@@ -14,6 +15,13 @@ export const useRoles = (page: number, size: number, search: string) => {
   return useQuery({
     queryKey: ["roles", page, size, search],
     queryFn: () => getAllRole(page, size, search),
+  });
+};
+
+export const useGetUsersCountInRoles = (size: number) => {
+  return useQuery({
+    queryKey: ["roles", size],
+    queryFn: () => getUsersCountInRoles(size),
   });
 };
 

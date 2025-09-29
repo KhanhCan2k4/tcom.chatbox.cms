@@ -9,6 +9,7 @@ const API_END_POINTS = {
   },
   DOCUMENT: {
     GET_ALL: `/documents`,
+    GET_QUANTITY: `/documents/quantity-latest`,
     CREATE: `/documents`,
     DETAIL: (id: string) => `/documents/${id}`,
     UPDATED: (id: string) => `/documents/${id}`,
@@ -19,11 +20,8 @@ const API_END_POINTS = {
       `/document-chunks/${document_id}/chunks`,
     DETAIL: (chunk_id: string) => `/document-chunks/${chunk_id}`,
   },
-  CONVERSATION_HISTORY: {
-    GET: `/chat/batched`,
-    CREATE: `/chat`,
-    UPDATE: `/chat`,
-    DELETE: (id: string) => `/chat/${id}`,
+  MESSAGES: {
+    ANALYSIS: `/messages/analysis`,
   },
   GEMINI: {
     EMBEDDING: `/gemini/generate-embedding`,
@@ -42,6 +40,7 @@ const API_END_POINTS = {
   },
   ROLE: {
     GET: "/roles",
+    GET_COUNT: "/roles/users-count",
     DETAIL: (id: string) => `/roles/${id}`,
     CREATE: `/roles`,
     UPDATE: (id: string) => `/roles/${id}`,

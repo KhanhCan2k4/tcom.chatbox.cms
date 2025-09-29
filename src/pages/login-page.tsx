@@ -1,6 +1,10 @@
 import LoginForm from "../components/auth/login-form";
 import Logo from "../assets/images/logo.svg";
+import { useEffect } from "react";
 function LoginPage() {
+  useEffect(() => {
+    document.title = "Login - TCOM";
+  }, []);
   return (
     <div className="w-full max-w-sm ">
       <img src={Logo} alt="Logo" className="w-50 h-20 mx-auto my-2" />

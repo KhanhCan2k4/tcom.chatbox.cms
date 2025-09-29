@@ -6,9 +6,10 @@ import {
 import { Permission } from "../../constants/enum";
 import Icons from "../../constants/icons";
 import { useCan } from "../../hooks/auth/use-can";
-import type { TSetting } from "../../api/setting-api";
+import type { TAllowedSetting, TSetting } from "../../api/setting-api";
 import { useState } from "react";
 import dayjs from "dayjs";
+import { castValue } from "../../utils/cast-value";
 
 type TSettingTableProps = {
   settings: TSetting[];
@@ -27,6 +28,26 @@ export default function SettingTable({ settings, onEdit }: TSettingTableProps) {
     confirmColor?: "red" | "green" | "blue" | "yellow" | "gray" | undefined;
   }>({ open: false, title: "", description: "", onConfirm: () => {} });
 
+  const handleShowingValue = (value: TAllowedSetting) => {
+    value = castValue(value.toString());
+
+    if (typeof value === "boolean") {
+      return value ? (
+        <StatusBadgeCustom
+          status="Allowed"
+          className="bg-green-100 text-green-700"
+        />
+      ) : (
+        <StatusBadgeCustom
+          status="Denied"
+          className="bg-red-100 text-red-700"
+        />
+      );
+    }
+
+    return value.toString();
+  };
+
   return (
     <>
       <div className="flex-1 overflow-y-auto">
@@ -35,7 +56,6 @@ export default function SettingTable({ settings, onEdit }: TSettingTableProps) {
             <tr>
               <th className="text-left p-2">Key</th>
               <th className="text-left p-2">Value</th>
-              <th className="text-left p-2">Type</th>
               <th className="text-left p-2">Description</th>
               <th className="text-left p-2">Last Modified Date</th>
               <th className="text-left p-2">Actions</th>
@@ -48,10 +68,7 @@ export default function SettingTable({ settings, onEdit }: TSettingTableProps) {
                 className={`border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700`}
               >
                 <td className="p-2 font-bold">{setting.key}</td>
-                <td className="p-2">{setting.value}</td>
-                <td className="p-2">
-                  <StatusBadgeCustom status={setting.type} />
-                </td>
+                <td className="p-2">{handleShowingValue(setting.value)}</td>
                 <td className="p-2">
                   {setting.description || (
                     <i>There is no description to display</i>
@@ -67,6 +84,9 @@ export default function SettingTable({ settings, onEdit }: TSettingTableProps) {
                       icon={<Icons.EditIcon />}
                       onClick={() => onEdit(setting)}
                     />
+                  )}
+                  {!can(Permission.Setting_Update) && (
+                    <span className="text-gray-400 italic">No actions</span>
                   )}
                 </td>
               </tr>

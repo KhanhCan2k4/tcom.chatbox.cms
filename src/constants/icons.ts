@@ -20,6 +20,7 @@ import {
   IoMenu,
   IoClose,
   IoChevronDown,
+  IoArrowBackOutline,
 } from "react-icons/io5";
 import {
   MdKeyboardDoubleArrowLeft,
@@ -38,6 +39,8 @@ import {
   BlockIcon,
   EditIcon,
   CalendarIcon,
+  ChevronDownIcon,
+  RefreshIcon,
 } from "./svgs";
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
 
@@ -86,6 +89,9 @@ const Icons: any = {
   CiFileOn,
   BiDotsHorizontalRounded,
   BsGear,
+  ChevronDownIcon,
+  IoArrowBackOutline,
+  RefreshIcon,
 };
 
 export default Icons;

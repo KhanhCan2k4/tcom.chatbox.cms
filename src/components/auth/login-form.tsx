@@ -63,12 +63,12 @@ export default function LoginForm() {
         onChange={(e) => {
           const val = e.target.value;
           setEmail(val);
-          // clear the "required" error if user starts typing and there's an error
           if (emailError === "Email is required" && val.trim() !== "") {
             setEmailError(null);
-          }
-          // optionally also clear invalid format error once valid
-          else if (emailError && validateValue(val.trim(), "email") === null) {
+          } else if (
+            emailError &&
+            validateValue(val.trim(), "email") === null
+          ) {
             setEmailError(null);
           }
         }}
@@ -84,9 +84,7 @@ export default function LoginForm() {
           setPassword(val);
           if (passwordError === "Password is required" && val.trim() !== "") {
             setPasswordError(null);
-          }
-          // optionally also clear other errors when valid
-          else if (
+          } else if (
             passwordError &&
             validateValue(val.trim(), "password") === null
           ) {

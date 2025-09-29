@@ -3,12 +3,12 @@ import URLS from "../constants/urls";
 import DocumentDetailPage from "../pages/document-detail-page";
 import DocumentPage from "../pages/document-page";
 import Forbidden from "../pages/forbidden";
-import HomePage from "../pages/home-page";
 import LoginPage from "../pages/login-page";
 import RolesPage from "../pages/role-page";
 import UsersPage from "../pages/user-page";
 import SettingPage from "../pages/setting-page";
 import ConversationPage from "../pages/conversation-page";
+import DashBoardPage from "../pages/dashboard-page";
 
 export const publicRoutes = [
   {
@@ -21,10 +21,11 @@ export const publicRoutes = [
 export const privateRoutes = [
   {
     path: URLS.HOME,
-    element: HomePage,
+    element: DashBoardPage,
     layout: "main",
     permissionsRequired: [],
   },
+
   {
     path: URLS.DOCUMENTS,
     element: DocumentPage,

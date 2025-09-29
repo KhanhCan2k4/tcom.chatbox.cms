@@ -41,12 +41,20 @@ export const useCreateUser = () => {
   });
 };
 
-export const useUpdateUser = () => {
+export const useUpdateUser = (
+  page: number,
+  size: number,
+  search: string,
+  status: string,
+  role: string,
+) => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({ payload }: { payload: TUserPayload }) => updateUser(payload),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["users"] });
+      queryClient.invalidateQueries({
+        queryKey: ["users", page, size, search, status, role],
+      });
       toast.success("Update user successfully!");
     },
     onError: (error: AxiosError<ApiResponse>) => {
