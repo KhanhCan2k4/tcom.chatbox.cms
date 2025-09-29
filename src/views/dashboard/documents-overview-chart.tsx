@@ -29,6 +29,9 @@ type DocumentsOverviewChartProps = {
   data: TQuantityLatestDocument[];
 };
 
+const RATIO = 3 / 2;
+const MAX_Y_SCALE = 10;
+
 const DocumentsOverviewChart: React.FC<DocumentsOverviewChartProps> = ({
   data,
 }) => {
@@ -61,6 +64,15 @@ const DocumentsOverviewChart: React.FC<DocumentsOverviewChartProps> = ({
       },
     ],
   };
+  const suggestedMax = Math.ceil(
+    Math.max(
+      ...data.map((d) => d.pending),
+      ...data.map((d) => d.progressing),
+      ...data.map((d) => d.done),
+      MAX_Y_SCALE * (1 / RATIO),
+    ) * RATIO,
+  );
+  const stepSize = MAX_Y_SCALE / 10;
 
   const options = {
     responsive: true,
@@ -74,14 +86,8 @@ const DocumentsOverviewChart: React.FC<DocumentsOverviewChartProps> = ({
     scales: {
       y: {
         beginAtZero: true,
-        suggestedMax:
-          (Math.max(
-            ...data.map((d) => d.pending),
-            ...data.map((d) => d.progressing),
-            ...data.map((d) => d.done),
-          ) *
-            5) /
-          4,
+        ticks: { color: Colors.gray[900], stepSize },
+        suggestedMax,
       },
     },
   };

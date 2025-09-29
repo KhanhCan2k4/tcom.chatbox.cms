@@ -34,8 +34,8 @@ export default function UserTable({
   const handleDeleteClick = (user: TUser) => {
     setModalProps({
       open: true,
-      title: `Remove User: "${user.email}"?`,
-      description: `Are you sure you want to permanently delete this user "${user.email}"? Deleting a user may cause errors such as missing ownership of classes, broken references in messages, or lost historical records. This action cannot be undone.`,
+      title: `Remove User: "${user.fullname}"?`,
+      description: `Are you sure you want to permanently delete this user "${user.fullname}"? Deleting a user may cause errors such as missing ownership of classes, broken references in messages, or lost historical records. This action cannot be undone.`,
       onConfirm: () => {
         onDelete(user.id);
         setModalProps((prev) => ({ ...prev, open: false }));
