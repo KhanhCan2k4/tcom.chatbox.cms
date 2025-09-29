@@ -1,3 +1,4 @@
+import { API_END_POINTS } from "../constants/end-points";
 import api from "../lib/api";
 import type { ApiResponse } from "../models/api-response";
 import type { PaginatedResponse } from "../models/pagination";
@@ -46,7 +47,9 @@ export class ConversationAPI {
     PaginatedResponse<TConversation>
   > {
     try {
-      const res = await api.get(`/chat/batched?type=1`);
+      const res = await api.get(
+        `${API_END_POINTS.CONVERSATION.BATCHED}?type=1`,
+      );
       return res.data;
     } catch (error) {
       console.error("getAllConversations error:", error);
@@ -58,7 +61,9 @@ export class ConversationAPI {
     PaginatedResponse<TConversation>
   > {
     try {
-      const res = await api.get(`/chat/admin/list?type=1`);
+      const res = await api.get(
+        `${API_END_POINTS.CONVERSATION.PENDDING_SUPPORT_LIST}?type=1`,
+      );
       return res.data;
     } catch (error) {
       console.error("getPendingConversations error:", error);
@@ -68,7 +73,9 @@ export class ConversationAPI {
 
   static async getListMessages(id: string): Promise<TListMessages> {
     try {
-      const res = await api.get(`/messages?chatId=${id}`);
+      const res = await api.get(
+        `${API_END_POINTS.CONVERSATION.MESSAGES}?chatId=${id}`,
+      );
       return res.data.data;
     } catch (error) {
       console.error("getListMessages error:", error);
@@ -80,7 +87,9 @@ export class ConversationAPI {
     conversationId: string,
   ): Promise<ApiResponse<TConversation>> {
     try {
-      const res = await api.post(`/chat/admin/join/${conversationId}`);
+      const res = await api.post(
+        `${API_END_POINTS.CONVERSATION.JOIN_SUPPORT}/${conversationId}`,
+      );
       return res.data;
     } catch (error) {
       console.error("joinConversation error:", error);
@@ -92,7 +101,9 @@ export class ConversationAPI {
     conversationId: string,
   ): Promise<ApiResponse<TConversation>> {
     try {
-      const res = await api.get(`/chat/${conversationId}`);
+      const res = await api.get(
+        `${API_END_POINTS.CONVERSATION.CHAT}/${conversationId}`,
+      );
       return res.data;
     } catch (error) {
       console.error("getDetailConversation error:", error);
@@ -102,7 +113,7 @@ export class ConversationAPI {
 
   static async removeConversation(conversationId: string): Promise<boolean> {
     try {
-      await api.delete(`/chat/${conversationId}`);
+      await api.delete(`${API_END_POINTS.CONVERSATION.CHAT}/${conversationId}`);
       return true;
     } catch (error) {
       console.error("removeConversation error:", error);

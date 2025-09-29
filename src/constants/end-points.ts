@@ -62,6 +62,13 @@ const API_END_POINTS = {
     GET: "/settings",
     UPDATE: (id: string) => `/settings/${id}`,
   },
+  CONVERSATION: {
+    BATCHED: "/chat/batched",
+    PENDDING_SUPPORT_LIST: "chat/admin/list",
+    MESSAGES: "/messages",
+    JOIN_SUPPORT: "/chat/admin/join",
+    CHAT: "/chat",
+  },
 };
 
 export { API_URL, API_END_POINTS };
