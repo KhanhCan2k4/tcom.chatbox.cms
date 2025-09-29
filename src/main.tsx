@@ -12,6 +12,7 @@ import relativeTime from "dayjs/plugin/relativeTime";
 import "dayjs/locale/en";
 dayjs.extend(relativeTime);
 dayjs.locale("en");
+import "react-loading-skeleton/dist/skeleton.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

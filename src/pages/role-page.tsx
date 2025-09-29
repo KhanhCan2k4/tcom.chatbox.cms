@@ -143,26 +143,20 @@ export default function RolesPage() {
             searchValue={searchValue}
           />
         </div>
-
-        {isLoading ? (
-          <div>Loading...</div>
-        ) : (
-          <>
-            <RoleTable
-              roles={data?.data.data ?? []}
-              onEdit={openForm}
-              onDelete={handleDeleteRole}
-            />
-            <PaginationCustom
-              page={page}
-              size={size}
-              total={data?.data.total ?? 0}
-              onPageChange={(newPage) =>
-                handlePageChange(newPage, size, debouncedSearch.trim())
-              }
-            />
-          </>
-        )}
+        <RoleTable
+          isLoading={isLoading}
+          roles={data?.data.data ?? []}
+          onEdit={openForm}
+          onDelete={handleDeleteRole}
+        />
+        <PaginationCustom
+          page={page}
+          size={size}
+          total={data?.data.total ?? 0}
+          onPageChange={(newPage) =>
+            handlePageChange(newPage, size, debouncedSearch.trim())
+          }
+        />
       </CardCustom>
 
       <ModalCustom

@@ -179,32 +179,27 @@ export default function UserPage() {
               setSelectedRoles={setSelectedRoles}
               roles={roles}
             />
-            {isLoading ? (
-              <div>Loading...</div>
-            ) : (
-              <>
-                <UserTable
-                  users={data?.data.data ?? []}
-                  onBlock={onBlock}
-                  onEdit={openForm}
-                  onDelete={onDelete}
-                />
-                <Pagination
-                  page={page}
-                  total={data?.data.total ?? 0}
-                  size={size}
-                  onPageChange={(newPage) =>
-                    handlePageChange(
-                      newPage,
-                      size,
-                      debouncedSearch.trim(),
-                      selectedStatuses,
-                      selectedRoles,
-                    )
-                  }
-                />
-              </>
-            )}
+            <UserTable
+              isLoading={isLoading}
+              users={data?.data.data ?? []}
+              onBlock={onBlock}
+              onEdit={openForm}
+              onDelete={onDelete}
+            />
+            <Pagination
+              page={page}
+              total={data?.data.total ?? 0}
+              size={size}
+              onPageChange={(newPage) =>
+                handlePageChange(
+                  newPage,
+                  size,
+                  debouncedSearch.trim(),
+                  selectedStatuses,
+                  selectedRoles,
+                )
+              }
+            />
           </CardCustom>
         </div>
       </div>

@@ -81,29 +81,19 @@ function SettingPage() {
               searchValue={searchValue}
               onSearchChange={setSearchValue}
             />
-            {isLoading ? (
-              <div>Loading...</div>
-            ) : (
-              <>
-                <SettingTable
-                  settings={result?.data ?? []}
-                  onEdit={handleOpenEdit}
-                />
-                <Pagination
-                  page={page}
-                  total={result?.total ?? 0}
-                  size={size}
-                  onPageChange={(newPage) =>
-                    handlePageChange(
-                      newPage,
-                      size,
-                      debouncedSearch.trim(),
-                      status,
-                    )
-                  }
-                />
-              </>
-            )}
+            <SettingTable
+              settings={result?.data ?? []}
+              onEdit={handleOpenEdit}
+              isLoading={isLoading}
+            />
+            <Pagination
+              page={page}
+              total={result?.total ?? 0}
+              size={size}
+              onPageChange={(newPage) =>
+                handlePageChange(newPage, size, debouncedSearch.trim(), status)
+              }
+            />
           </CardCustom>
         </div>
       </div>

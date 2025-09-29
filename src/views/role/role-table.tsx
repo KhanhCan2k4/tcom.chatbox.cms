@@ -4,14 +4,20 @@ import { ButtonCustom, ModalCustom } from "../../components/common";
 import Icons from "../../constants/icons";
 import { Permission, Role } from "../../constants/enum";
 import { useCan } from "../../hooks/auth/use-can";
-
+import Skeleton from "react-loading-skeleton";
 type RoleTableProps = {
   roles: TRole[];
   onEdit: (role: TRole) => void;
   onDelete: (id: string) => void;
+  isLoading: boolean;
 };
 
-export default function RoleTable({ roles, onEdit, onDelete }: RoleTableProps) {
+export default function RoleTable({
+  roles,
+  onEdit,
+  onDelete,
+  isLoading,
+}: RoleTableProps) {
   const [showModal, setShowModal] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [deleteName, setDeleteName] = useState<string>("");
@@ -42,45 +48,72 @@ export default function RoleTable({ roles, onEdit, onDelete }: RoleTableProps) {
           </tr>
         </thead>
         <tbody>
-          {roles.map((role) => {
-            const checkRole =
-              role.name === Role.SuperAdmin || role.name === Role.User;
-            return (
-              <tr
-                key={role.id}
-                className="border-b border-gray-200 hover:bg-gray-50"
-              >
-                <td className="p-2">{role.name}</td>
-                <td className="p-2 font-bold">{role.code}</td>
-                <td className="py-2 space-x-2 px-11 text-right">
-                  {can(Permission.Role_Update) && (
-                    <ButtonCustom
-                      variant="icon"
-                      size="sm"
-                      color="yellow"
-                      onClick={() => onEdit(role)}
-                      icon={<Icons.EditIcon />}
-                      disabled={checkRole}
-                    />
-                  )}
-                  {can(Permission.Role_Delete) && (
-                    <ButtonCustom
-                      size="sm"
-                      onClick={() => handleDeleteClick(role.id, role.name)}
-                      variant="icon"
-                      color="red"
-                      icon={<Icons.DeleteIcon />}
-                      disabled={checkRole}
-                    />
-                  )}
-                  {!can(Permission.Role_Update) &&
-                    !can(Permission.Role_Delete) && (
-                      <span className="text-gray-400 italic">No actions</span>
+          {isLoading ? (
+            <>
+              {Array.from({ length: 5 }).map((_, rowIndex) => (
+                <tr key={rowIndex} className="border-b border-gray-200">
+                  <td className="p-2">
+                    <Skeleton height={20} width={120} />
+                  </td>
+                  <td className="p-2 font-bold">
+                    <Skeleton height={20} width={80} />
+                  </td>
+                  <td className="py-2 px-11 text-right">
+                    <div className="flex justify-end space-x-2">
+                      <Skeleton circle width={32} height={32} />
+                      <Skeleton circle width={32} height={32} />
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </>
+          ) : roles && roles.length > 0 ? (
+            roles.map((role) => {
+              const checkRole =
+                role.name === Role.SuperAdmin || role.name === Role.User;
+              return (
+                <tr
+                  key={role.id}
+                  className="border-b border-gray-200 hover:bg-gray-50"
+                >
+                  <td className="p-2">{role.name}</td>
+                  <td className="p-2 font-bold">{role.code}</td>
+                  <td className="py-2 space-x-2 px-11 text-right">
+                    {can(Permission.Role_Update) && (
+                      <ButtonCustom
+                        variant="icon"
+                        size="sm"
+                        color="yellow"
+                        onClick={() => onEdit(role)}
+                        icon={<Icons.EditIcon />}
+                        disabled={checkRole}
+                      />
                     )}
-                </td>
-              </tr>
-            );
-          })}
+                    {can(Permission.Role_Delete) && (
+                      <ButtonCustom
+                        size="sm"
+                        onClick={() => handleDeleteClick(role.id, role.name)}
+                        variant="icon"
+                        color="red"
+                        icon={<Icons.DeleteIcon />}
+                        disabled={checkRole}
+                      />
+                    )}
+                    {!can(Permission.Role_Update) &&
+                      !can(Permission.Role_Delete) && (
+                        <span className="text-gray-400 italic">No actions</span>
+                      )}
+                  </td>
+                </tr>
+              );
+            })
+          ) : (
+            <tr>
+              <td colSpan={3} className="p-4 text-center text-gray-500 italic">
+                Not found!
+              </td>
+            </tr>
+          )}
         </tbody>
       </table>
 

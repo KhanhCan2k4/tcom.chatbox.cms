@@ -9,6 +9,7 @@ import {
 } from "../../hooks/file/use-file";
 import { ButtonCustom, ModalCustom } from "../../components/common";
 import { validateValue } from "../../utils/validation";
+import Skeleton from "react-loading-skeleton";
 
 export default function FileList({
   can,
@@ -73,8 +74,26 @@ export default function FileList({
     setShowDeleteModal(false);
     setDeleteFileName(null);
   };
-  if (isLoadingFiles)
-    return <div className="text-gray-500 text-sm">Loading files...</div>;
+
+  if (isLoadingFiles) {
+    return (
+      <div className="divide-y divide-gray-200 rounded-lg relative max-h-96 overflow-y-auto min-h-60">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <div key={i} className="border-none px-2 py-2">
+            <Skeleton height={20} />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (!filesData?.data?.data || filesData?.data?.data.length === 0) {
+    return (
+      <div className="text-gray-400 text-sm text-center italic">
+        No files available
+      </div>
+    );
+  }
 
   if (!filesData?.data?.data || filesData?.data?.data.length === 0)
     return (
@@ -174,7 +193,7 @@ export default function FileList({
                   onClick={() => setOpenMenu(null)}
                 />
                 <div
-                  className={`absolute right-0 w-44 rounded-xl 
+                  className={`absolute right-0 w-fit rounded-xl 
                   bg-white shadow-xl border-gray-200 border
                   ring-1 ring-black/5 z-20 overflow-hidden animate-fadeIn
                   ${menuDirection === "down" ? "top-1/3 mt-1" : "bottom-1/3 mb-1"}`}
