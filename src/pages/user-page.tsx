@@ -43,7 +43,7 @@ export default function UserPage() {
     handlePageChange,
     status: initialStatuses,
     role: initialRoles,
-  } = usePagination(5, "search");
+  } = usePagination(10, "search");
   const [selectedStatuses, setSelectedStatuses] = useState<string[]>(
     initialStatuses ?? [],
   );
@@ -141,6 +141,7 @@ export default function UserPage() {
         onSuccess: () => setShowForm(false),
       });
     }
+    setTriggerValidation(false);
   };
 
   const onDelete = (id: string) => {
@@ -222,7 +223,9 @@ export default function UserPage() {
           {
             label: "Save",
             color: "green",
-            onClick: () => handleSaveUser(),
+            onClick: () => {
+              handleSaveUser();
+            },
             variant: "outline",
             size: "sm",
             disabled: !formIsValid,
