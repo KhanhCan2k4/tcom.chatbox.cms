@@ -6,7 +6,8 @@ export type InputType =
   | "password"
   | "search"
   | "description"
-  | "filename";
+  | "filename"
+  | "fullname";
 
 export const validateValue = (
   value: string,
@@ -76,6 +77,13 @@ export const validateValue = (
     case "filename": {
       const filenamePattern = /^[\p{L}\p{N}\s\-\._]+$/u;
       if (!filenamePattern.test(trimmed)) {
+        return `${type} contains invalid characters`;
+      }
+      break;
+    }
+    case "fullname": {
+      const fullnamePattern = /^[\p{L}\s]+$/u;
+      if (!fullnamePattern.test(trimmed)) {
         return `${type} contains invalid characters`;
       }
       break;

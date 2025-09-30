@@ -163,7 +163,7 @@ export default function FileList({
                 />
               ) : (
                 <span
-                  onClick={() => {
+                  onDoubleClick={() => {
                     if (can(Permission.File_Update)) {
                       setEditingFile(f);
                       setNewName(f);
