@@ -8,7 +8,7 @@ export default function PermissionTable({
   newRole,
   setNewRole,
 }: {
-  permissions: TPermissionGroup; // 👈 sửa thành object nhóm
+  permissions: TPermissionGroup;
   newRole: TRolePayload;
   setNewRole: React.Dispatch<React.SetStateAction<TRolePayload>>;
 }) {
@@ -22,7 +22,6 @@ export default function PermissionTable({
       const exists = updated.includes(perm_id);
 
       if (exists) {
-        // 👉 Nếu tắt "get" thì phải tắt luôn CUD
         if (action === "get") {
           const perms = permissions[group] ?? [];
           ["create", "update", "delete"].forEach((act) => {
@@ -36,7 +35,6 @@ export default function PermissionTable({
         }
         updated = updated.filter((id) => id !== perm_id);
       } else {
-        // 👉 Nếu bật CUD thì auto bật "get"
         if (["create", "update", "delete"].includes(action)) {
           const viewPerm = permissions[group]?.find((p) =>
             p.name.toLowerCase().includes("get"),

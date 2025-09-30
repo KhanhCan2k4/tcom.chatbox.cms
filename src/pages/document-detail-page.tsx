@@ -7,7 +7,6 @@ import {
   CardCustom,
   StatusBadgeCustom,
   TagPageCustom,
-  ButtonCustom,
 } from "../components/common";
 import { formatSize } from "../utils/document";
 import { DocumentStatus } from "../constants/enum";
@@ -15,23 +14,27 @@ import Icons from "../constants/icons";
 import dayjs from "dayjs";
 import ChunkList from "../views/document/detail/chunk-list";
 import ProgressBar from "../components/common/progress-bar";
+import URLS from "../constants/urls";
 
 export default function DocumentDetailPage() {
   const navigate = useNavigate();
   const { id = "" } = useParams<{ id: string }>();
-  const { page, size, keyword, handlePageChange } = usePagination(5);
+  const { page, size, keyword, handlePageChange } = usePagination(10);
+
   const {
     data,
     isLoading,
     error,
-    refetch: refetchChunks,
+    refetch: refetchDetailDocument,
+    isFetching: isFetchingDetail,
   } = useDetailDocument(id);
 
-  const { data: chunkData, isLoading: isLoadingChunks } = useDocumentChunks(
-    id,
-    page,
-    size,
-  );
+  const {
+    data: chunkData,
+    isLoading: isLoadingChunks,
+    refetch: refetchChunks,
+    isFetching: isFetchingChunks,
+  } = useDocumentChunks(id, page, size);
 
   const chunks = chunkData?.data?.data ?? [];
   const totalChunks = chunkData?.data?.total ?? 0;
@@ -40,6 +43,12 @@ export default function DocumentDetailPage() {
   useEffect(() => {
     document.title = "Document Detail - TCOM";
   }, []);
+
+  useEffect(() => {
+    if (data?.data.progress === 100) {
+      refetchChunks();
+    }
+  }, [data]);
 
   let mainContent;
 
@@ -97,12 +106,27 @@ export default function DocumentDetailPage() {
               <h2 className="text-lg font-semibold">
                 Content processed (Chunks)
               </h2>
-              <ButtonCustom
-                variant="icon"
-                size="sm"
-                icon={<Icons.RefreshIcon />}
-                onClick={() => refetchChunks()}
-              />
+              <button
+                onClick={() => refetchDetailDocument()}
+                title="Refresh"
+                disabled={data.data.progress == 100}
+                className={`
+    p-2 rounded-full border transition
+    ${
+      data.data.progress == 100
+        ? "cursor-not-allowed border-gray-200 bg-gray-100 text-gray-400 opacity-60"
+        : "cursor-pointer border-gray-200 bg-white hover:bg-gray-50 hover:shadow-sm active:scale-95"
+    }
+  `}
+              >
+                <Icons.RefreshIcon
+                  className={`w-4 h-4 ${
+                    isFetchingDetail || isFetchingChunks
+                      ? "animate-spin text-blue-500"
+                      : "text-gray-600"
+                  }`}
+                />
+              </button>
             </div>
 
             <ProgressBar value={doc.progress} />
@@ -127,7 +151,10 @@ export default function DocumentDetailPage() {
 
   return (
     <div className="p-6 flex flex-col gap-6">
-      <TagPageCustom title="Document detail" onBack={() => navigate(-1)} />
+      <TagPageCustom
+        title="Document detail"
+        onBack={() => navigate(URLS.DOCUMENTS)}
+      />
       {mainContent}
     </div>
   );
