@@ -6,12 +6,15 @@ import USER_STATUS from "../../constants/user-status";
 import { useCan } from "../../hooks/auth/use-can";
 import type { TUser } from "../../api/user-api";
 import { useState } from "react";
+import Skeleton from "react-loading-skeleton";
+import { useAuth } from "../../hooks/auth/use-auth";
 
 type TUserTableProps = {
   users: TUser[];
   onEdit: (user: TUser) => void;
   onBlock: (user: TUser) => void;
   onDelete: (id: string) => void;
+  isLoading: boolean;
 };
 
 export default function UserTable({
@@ -19,6 +22,7 @@ export default function UserTable({
   onBlock,
   onEdit,
   onDelete,
+  isLoading,
 }: TUserTableProps) {
   const { can } = useCan();
 
@@ -30,6 +34,8 @@ export default function UserTable({
     confirmLabel?: string;
     confirmColor?: string;
   }>({ open: false, title: "", description: "", onConfirm: () => {} });
+  const { user: authUser } = useAuth();
+  console.log("authUser", authUser);
 
   const handleDeleteClick = (user: TUser) => {
     setModalProps({
@@ -78,51 +84,99 @@ export default function UserTable({
             </tr>
           </thead>
           <tbody>
-            {users.map((user, index) => (
-              <tr
-                key={index}
-                className={`border-b border-gray-200 hover:bg-gray-50 ${user.status != USER_STATUS.ACTIVE ? "text-gray-400" : ""}`}
-              >
-                <td className="p-2">{user.fullname}</td>
-                <td className="p-2">{user.email}</td>
-                <td className="p-2">{user.role.name}</td>
-                <td className="p-2 text-center">
-                  <ToggleCustom
-                    enabled={user.status == USER_STATUS.ACTIVE ? true : false}
-                    onToggle={() => handleBlockClick(user)}
-                  />
-                </td>
-                <td className="p-2 text-center space-x-2">
-                  {can(Permission.User_Update) && (
-                    <ButtonCustom
-                      variant="icon"
-                      color="yellow"
-                      size="sm"
-                      icon={<Icons.EditIcon />}
-                      onClick={() => onEdit(user)}
-                      disabled={user.role.name === Role.SuperAdmin}
-                    />
-                  )}
-                  {can(Permission.User_Delete) && (
-                    <ButtonCustom
-                      variant="icon"
-                      color="red"
-                      size="sm"
-                      icon={<Icons.DeleteIcon />}
-                      onClick={() => handleDeleteClick(user)}
-                      disabled={user.role.name === Role.SuperAdmin}
-                    />
-                  )}
-                  {!can(Permission.User_Update) &&
-                    !can(Permission.User_Delete) && (
-                      <span className="text-gray-400 italic">No actions</span>
-                    )}
+            {isLoading ? (
+              <>
+                {Array.from({ length: 10 }).map((_, i) => (
+                  <tr key={i} className="border-b border-gray-200">
+                    <td className="p-2">
+                      <Skeleton width={120} height={20} />
+                    </td>
+                    <td className="p-2">
+                      <Skeleton width={180} height={20} />
+                    </td>
+                    <td className="p-2">
+                      <Skeleton width={100} height={20} />
+                    </td>
+                    <td className="p-2 text-center">
+                      <Skeleton width={40} height={24} borderRadius={12} />
+                    </td>
+                    <td className="p-2 text-center">
+                      <div className="flex justify-center space-x-2">
+                        <Skeleton circle width={32} height={32} />
+                        <Skeleton circle width={32} height={32} />
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </>
+            ) : users && users.length > 0 ? (
+              users.map((user, index) => {
+                const checkAuthUser = authUser.sub === user.id;
+                const checkRole =
+                  user.role.name === Role.SuperAdmin ||
+                  user.role.name === Role.User;
+                if (checkAuthUser) {
+                  return null;
+                }
+                return (
+                  <tr
+                    key={index}
+                    className={`border-b border-gray-200 hover:bg-gray-50 ${user.status != USER_STATUS.ACTIVE ? "text-gray-400" : ""}`}
+                  >
+                    <td className="p-2">{user.fullname}</td>
+                    <td className="p-2">{user.email}</td>
+                    <td className="p-2">{user.role.name}</td>
+                    <td className="p-2 text-center">
+                      <ToggleCustom
+                        enabled={
+                          user.status == USER_STATUS.ACTIVE ? true : false
+                        }
+                        onToggle={() => handleBlockClick(user)}
+                      />
+                    </td>
+                    <td className="p-2 text-center space-x-2">
+                      {can(Permission.User_Update) && (
+                        <ButtonCustom
+                          variant="icon"
+                          color="yellow"
+                          size="sm"
+                          icon={<Icons.EditIcon />}
+                          onClick={() => onEdit(user)}
+                          disabled={checkRole || checkAuthUser}
+                        />
+                      )}
+                      {can(Permission.User_Delete) && (
+                        <ButtonCustom
+                          variant="icon"
+                          color="red"
+                          size="sm"
+                          icon={<Icons.DeleteIcon />}
+                          onClick={() => handleDeleteClick(user)}
+                          disabled={checkRole || checkAuthUser}
+                        />
+                      )}
+                      {!can(Permission.User_Update) &&
+                        !can(Permission.User_Delete) && (
+                          <span className="text-gray-400 italic">
+                            No actions
+                          </span>
+                        )}
+                    </td>
+                  </tr>
+                );
+              })
+            ) : (
+              <tr>
+                <td
+                  colSpan={5}
+                  className="p-4 text-center text-gray-500 italic"
+                >
+                  Not found!
                 </td>
               </tr>
-            ))}
+            )}
           </tbody>
         </table>
-
         <ModalCustom
           title={modalProps.title}
           description={modalProps.description}

@@ -40,6 +40,7 @@ const API_END_POINTS = {
   },
   ROLE: {
     GET: "/roles",
+    GET_NO_PAGINATION: "/roles/no-pagination",
     GET_COUNT: "/roles/users-count",
     DETAIL: (id: string) => `/roles/${id}`,
     CREATE: `/roles`,

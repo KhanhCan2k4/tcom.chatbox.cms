@@ -39,7 +39,7 @@ export default function DashBoardPage() {
 
   return (
     <div className="flex flex-col h-screen gap-4">
-      <TagPageCustom title="Dashboard" />
+      <TagPageCustom title="Home" />
 
       <div className="flex flex-row gap-4">
         <div className="w-[450px]">

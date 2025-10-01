@@ -23,12 +23,15 @@ import URLS from "../../constants/urls";
 import { toast } from "react-toastify";
 import { useCan } from "../../hooks/auth/use-can";
 import DOMPurify from "dompurify";
+import Skeleton from "react-loading-skeleton";
 export default function DocumentTable({
   docs,
   onEdit,
+  isLoading,
 }: {
   docs: DocumentResponseData[];
   onEdit: (doc: DocumentResponseData) => void;
+  isLoading: boolean;
 }) {
   const deleteDoc = useDeleteDocument();
   const navigate = useNavigate();
@@ -110,7 +113,36 @@ export default function DocumentTable({
             </tr>
           </thead>
           <tbody>
-            {docs && docs.length > 0 ? (
+            {isLoading ? (
+              <>
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <tr key={i} className="border-b border-gray-200">
+                    <td className="p-2 w-60 max-w-60">
+                      <Skeleton width={200} height={20} />
+                    </td>
+                    <td className="p-2 text-center font-bold">
+                      <Skeleton width={60} height={20} />
+                    </td>
+                    <td className="p-2 text-center">
+                      <Skeleton width={80} height={24} />
+                    </td>
+                    <td className="p-2 text-center">
+                      <Skeleton width={100} height={20} />
+                    </td>
+                    <td className="p-2 text-center">
+                      <Skeleton width={100} height={20} />
+                    </td>
+                    <td className="p-2 text-center">
+                      <div className="flex justify-center space-x-2">
+                        <Skeleton circle width={32} height={32} />
+                        <Skeleton circle width={32} height={32} />
+                        <Skeleton circle width={32} height={32} />
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </>
+            ) : docs && docs.length > 0 ? (
               docs.map((d) => (
                 <tr
                   key={d.id}
@@ -176,7 +208,7 @@ export default function DocumentTable({
                   colSpan={6}
                   className="p-4 text-center text-gray-500 italic"
                 >
-                  Not found documents!
+                  Not found!
                 </td>
               </tr>
             )}

@@ -16,7 +16,7 @@ import { useCan } from "../hooks/auth/use-can";
 import Pagination from "../components/common/pagination";
 import { type TUserPayload, type TUser } from "../api/user-api";
 import { ModalCustom } from "../components/common";
-import { getAllRole, type TRole } from "../api/role-api";
+import { getRolesWithoutPagination, type TRole } from "../api/role-api";
 import { UserModal } from "../views/user/user-modal";
 import useDebounce from "../hooks/use-debounce";
 
@@ -43,7 +43,7 @@ export default function UserPage() {
     handlePageChange,
     status: initialStatuses,
     role: initialRoles,
-  } = usePagination(5, "search");
+  } = usePagination(10, "search");
   const [selectedStatuses, setSelectedStatuses] = useState<string[]>(
     initialStatuses ?? [],
   );
@@ -86,8 +86,8 @@ export default function UserPage() {
 
   useEffect(() => {
     const fetchRoles = async () => {
-      const res = await getAllRole();
-      setRoles(res.data.data);
+      const res = await getRolesWithoutPagination();
+      setRoles(res.data);
     };
     fetchRoles();
   }, []);
@@ -141,6 +141,7 @@ export default function UserPage() {
         onSuccess: () => setShowForm(false),
       });
     }
+    setTriggerValidation(false);
   };
 
   const onDelete = (id: string) => {
@@ -179,32 +180,27 @@ export default function UserPage() {
               setSelectedRoles={setSelectedRoles}
               roles={roles}
             />
-            {isLoading ? (
-              <div>Loading...</div>
-            ) : (
-              <>
-                <UserTable
-                  users={data?.data.data ?? []}
-                  onBlock={onBlock}
-                  onEdit={openForm}
-                  onDelete={onDelete}
-                />
-                <Pagination
-                  page={page}
-                  total={data?.data.total ?? 0}
-                  size={size}
-                  onPageChange={(newPage) =>
-                    handlePageChange(
-                      newPage,
-                      size,
-                      debouncedSearch.trim(),
-                      selectedStatuses,
-                      selectedRoles,
-                    )
-                  }
-                />
-              </>
-            )}
+            <UserTable
+              isLoading={isLoading}
+              users={data?.data.data ?? []}
+              onBlock={onBlock}
+              onEdit={openForm}
+              onDelete={onDelete}
+            />
+            <Pagination
+              page={page}
+              total={data?.data.total ?? 0}
+              size={size}
+              onPageChange={(newPage) =>
+                handlePageChange(
+                  newPage,
+                  size,
+                  debouncedSearch.trim(),
+                  selectedStatuses,
+                  selectedRoles,
+                )
+              }
+            />
           </CardCustom>
         </div>
       </div>
@@ -227,7 +223,9 @@ export default function UserPage() {
           {
             label: "Save",
             color: "green",
-            onClick: () => handleSaveUser(),
+            onClick: () => {
+              handleSaveUser();
+            },
             variant: "outline",
             size: "sm",
             disabled: !formIsValid,

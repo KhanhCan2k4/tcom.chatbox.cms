@@ -19,7 +19,7 @@ import URLS from "../constants/urls";
 export default function DocumentDetailPage() {
   const navigate = useNavigate();
   const { id = "" } = useParams<{ id: string }>();
-  const { page, size, keyword, handlePageChange } = usePagination(5);
+  const { page, size, keyword, handlePageChange } = usePagination(10);
 
   const {
     data,
@@ -107,15 +107,23 @@ export default function DocumentDetailPage() {
                 Content processed (Chunks)
               </h2>
               <button
-                onClick={() => {
-                  refetchDetailDocument();
-                }}
+                onClick={() => refetchDetailDocument()}
+                title="Refresh"
                 disabled={data.data.progress == 100}
-                className={`p-2 rounded-full border border-gray-100 bg-gray-100 hover:bg-gray-100 transition ${data.data.progress == 100 ? "cursor-not-allowed" : "cursor-pointer"}`}
+                className={`
+    p-2 rounded-full border transition
+    ${
+      data.data.progress == 100
+        ? "cursor-not-allowed border-gray-200 bg-gray-100 text-gray-400 opacity-60"
+        : "cursor-pointer border-gray-200 bg-white hover:bg-gray-50 hover:shadow-sm active:scale-95"
+    }
+  `}
               >
                 <Icons.RefreshIcon
                   className={`w-4 h-4 ${
-                    isFetchingDetail || isFetchingChunks ? "animate-spin" : ""
+                    isFetchingDetail || isFetchingChunks
+                      ? "animate-spin text-blue-500"
+                      : "text-gray-600"
                   }`}
                 />
               </button>
