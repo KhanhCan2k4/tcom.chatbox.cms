@@ -7,6 +7,8 @@ const URLS = {
   USERS: "/users",
   ROLES: "/roles",
   SETTINGS: "/settings",
+  MESSAGES: "/messages",
+  MESSAGE_DETAIL: (id: string) => `/messages/${id}`,
   LOGOUT: "/logout",
   LOGIN: "/login",
   SETTING: "/setting",

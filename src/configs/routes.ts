@@ -9,6 +9,7 @@ import UsersPage from "../pages/user-page";
 import SettingPage from "../pages/setting-page";
 import ConversationPage from "../pages/conversation-page";
 import DashBoardPage from "../pages/dashboard-page";
+import MessagePage from "../pages/message-page";
 
 export const publicRoutes = [
   {
@@ -94,6 +95,30 @@ export const privateRoutes = [
     element: SettingPage,
     layout: "main",
     permissionsRequired: [Permission.Setting_Get, Permission.Setting_Update],
+    children: {
+      path: URLS.FORBIDDEN,
+      element: Forbidden,
+      layout: "main",
+      permissionsRequired: [],
+    },
+  },
+  {
+    path: URLS.MESSAGES,
+    element: MessagePage,
+    layout: "main",
+    permissionsRequired: [],
+    children: {
+      path: URLS.FORBIDDEN,
+      element: Forbidden,
+      layout: "main",
+      permissionsRequired: [],
+    },
+  },
+  {
+    path: URLS.MESSAGE_DETAIL(":id"),
+    element: MessagePage,
+    layout: "main",
+    permissionsRequired: [],
     children: {
       path: URLS.FORBIDDEN,
       element: Forbidden,
