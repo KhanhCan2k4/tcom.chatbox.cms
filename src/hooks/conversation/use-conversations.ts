@@ -21,9 +21,7 @@ export function useConversations({
   const queryClient = useQueryClient();
 
   const queryKey =
-    mode === "pending"
-      ? ["conversations-pending"]
-      : ["conversations", searchKeyword];
+    mode === "pending" ? ["conversations-pending"] : ["conversations"];
 
   const query = useInfiniteQuery({
     queryKey,
@@ -66,6 +64,7 @@ export function useConversations({
 
   const updateConversation = (conversation: any, isUpdatePosision = true) => {
     queryClient.setQueryData(["conversations"], (oldData: any) => {
+      console.log("oldData", oldData);
       if (!oldData) return oldData;
       return {
         ...oldData,
@@ -74,6 +73,8 @@ export function useConversations({
           const index = conversations.findIndex(
             (conv: any) => conv.id === conversation.id,
           );
+
+          console.log("index---", index);
           if (index === -1) return page;
           const updatedConv = {
             ...conversations[index],
