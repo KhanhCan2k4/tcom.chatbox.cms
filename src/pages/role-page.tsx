@@ -120,6 +120,7 @@ export default function RolesPage() {
         },
       });
     }
+    setTriggerValidation(false);
   };
 
   const handleDeleteRole = (id: string) => {

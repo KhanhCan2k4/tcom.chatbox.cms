@@ -16,7 +16,7 @@ import { useCan } from "../hooks/auth/use-can";
 import Pagination from "../components/common/pagination";
 import { type TUserPayload, type TUser } from "../api/user-api";
 import { ModalCustom } from "../components/common";
-import { getAllRole, type TRole } from "../api/role-api";
+import { getRolesWithoutPagination, type TRole } from "../api/role-api";
 import { UserModal } from "../views/user/user-modal";
 import useDebounce from "../hooks/use-debounce";
 
@@ -86,8 +86,8 @@ export default function UserPage() {
 
   useEffect(() => {
     const fetchRoles = async () => {
-      const res = await getAllRole();
-      setRoles(res.data.data);
+      const res = await getRolesWithoutPagination();
+      setRoles(res.data);
     };
     fetchRoles();
   }, []);

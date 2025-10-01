@@ -7,6 +7,7 @@ import { useCan } from "../../hooks/auth/use-can";
 import type { TUser } from "../../api/user-api";
 import { useState } from "react";
 import Skeleton from "react-loading-skeleton";
+import { useAuth } from "../../hooks/auth/use-auth";
 
 type TUserTableProps = {
   users: TUser[];
@@ -33,6 +34,8 @@ export default function UserTable({
     confirmLabel?: string;
     confirmColor?: string;
   }>({ open: false, title: "", description: "", onConfirm: () => {} });
+  const { user: authUser } = useAuth();
+  console.log("authUser", authUser);
 
   const handleDeleteClick = (user: TUser) => {
     setModalProps({
@@ -107,48 +110,61 @@ export default function UserTable({
                 ))}
               </>
             ) : users && users.length > 0 ? (
-              users.map((user, index) => (
-                <tr
-                  key={index}
-                  className={`border-b border-gray-200 hover:bg-gray-50 ${user.status != USER_STATUS.ACTIVE ? "text-gray-400" : ""}`}
-                >
-                  <td className="p-2">{user.fullname}</td>
-                  <td className="p-2">{user.email}</td>
-                  <td className="p-2">{user.role.name}</td>
-                  <td className="p-2 text-center">
-                    <ToggleCustom
-                      enabled={user.status == USER_STATUS.ACTIVE ? true : false}
-                      onToggle={() => handleBlockClick(user)}
-                    />
-                  </td>
-                  <td className="p-2 text-center space-x-2">
-                    {can(Permission.User_Update) && (
-                      <ButtonCustom
-                        variant="icon"
-                        color="yellow"
-                        size="sm"
-                        icon={<Icons.EditIcon />}
-                        onClick={() => onEdit(user)}
-                        disabled={user.role.name === Role.SuperAdmin}
+              users.map((user, index) => {
+                const checkAuthUser = authUser.sub === user.id;
+                const checkRole =
+                  user.role.name === Role.SuperAdmin ||
+                  user.role.name === Role.User;
+                if (checkAuthUser) {
+                  return null;
+                }
+                return (
+                  <tr
+                    key={index}
+                    className={`border-b border-gray-200 hover:bg-gray-50 ${user.status != USER_STATUS.ACTIVE ? "text-gray-400" : ""}`}
+                  >
+                    <td className="p-2">{user.fullname}</td>
+                    <td className="p-2">{user.email}</td>
+                    <td className="p-2">{user.role.name}</td>
+                    <td className="p-2 text-center">
+                      <ToggleCustom
+                        enabled={
+                          user.status == USER_STATUS.ACTIVE ? true : false
+                        }
+                        onToggle={() => handleBlockClick(user)}
                       />
-                    )}
-                    {can(Permission.User_Delete) && (
-                      <ButtonCustom
-                        variant="icon"
-                        color="red"
-                        size="sm"
-                        icon={<Icons.DeleteIcon />}
-                        onClick={() => handleDeleteClick(user)}
-                        disabled={user.role.name === Role.SuperAdmin}
-                      />
-                    )}
-                    {!can(Permission.User_Update) &&
-                      !can(Permission.User_Delete) && (
-                        <span className="text-gray-400 italic">No actions</span>
+                    </td>
+                    <td className="p-2 text-center space-x-2">
+                      {can(Permission.User_Update) && (
+                        <ButtonCustom
+                          variant="icon"
+                          color="yellow"
+                          size="sm"
+                          icon={<Icons.EditIcon />}
+                          onClick={() => onEdit(user)}
+                          disabled={checkRole || checkAuthUser}
+                        />
                       )}
-                  </td>
-                </tr>
-              ))
+                      {can(Permission.User_Delete) && (
+                        <ButtonCustom
+                          variant="icon"
+                          color="red"
+                          size="sm"
+                          icon={<Icons.DeleteIcon />}
+                          onClick={() => handleDeleteClick(user)}
+                          disabled={checkRole || checkAuthUser}
+                        />
+                      )}
+                      {!can(Permission.User_Update) &&
+                        !can(Permission.User_Delete) && (
+                          <span className="text-gray-400 italic">
+                            No actions
+                          </span>
+                        )}
+                    </td>
+                  </tr>
+                );
+              })
             ) : (
               <tr>
                 <td
