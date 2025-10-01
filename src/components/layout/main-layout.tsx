@@ -23,6 +23,12 @@ export default function AdminLayout({
       permission: "",
     },
     {
+      name: "Messages",
+      icon: <Icons.TbMessageChatbot size={20} />,
+      href: URLS.MESSAGES,
+      permission: "",
+    },
+    {
       name: "Documents",
       icon: <Icons.IoDocumentsOutline size={20} />,
       href: URLS.DOCUMENTS,
