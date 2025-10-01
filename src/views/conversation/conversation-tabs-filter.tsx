@@ -1,4 +1,4 @@
-import React from "react";
+import { ConversationTabsConstrant } from "../../constants/conversation-tabs.constrant";
 
 interface IConversationTabsFilter {
   tabs?: { key: string; label: string }[];
@@ -7,10 +7,7 @@ interface IConversationTabsFilter {
 }
 
 export default function ConversationTabsFilter({
-  tabs = [
-    { key: "all", label: "All" },
-    { key: "pending", label: "Pending" },
-  ],
+  tabs = ConversationTabsConstrant,
   activeTab,
   onChange,
 }: IConversationTabsFilter) {

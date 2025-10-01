@@ -1,11 +1,9 @@
 import dayjs from "dayjs";
 import { RiQuestionAnswerLine } from "react-icons/ri";
-import { Link } from "react-router-dom";
 import { useAppProvider } from "../../providers/app-provider";
 import { avatarUrl } from "../../constants/avatar-url";
 
 interface IConversationItem {
-  id: string;
   title: string;
   lastMessage: {
     content: string;
@@ -16,13 +14,16 @@ interface IConversationItem {
     id: string;
     fullname: string;
   };
+  countUnread?: number;
+  onClick: () => void;
 }
 export default function ConversationItem({
-  id,
   title,
   lastMessage,
   isSelected,
   sender,
+  countUnread = 0,
+  onClick,
 }: IConversationItem) {
   const { onlineUserIds } = useAppProvider();
   const lastMessageContent =
@@ -30,8 +31,8 @@ export default function ConversationItem({
       ? `${lastMessage.content.substring(0, 50)}...`
       : lastMessage?.content;
   return (
-    <Link
-      to={`/conversation/${id}`}
+    <div
+      onClick={onClick}
       className={`w-full p-2 rounded-xl ${isSelected ? "bg-[#f1f5fd]" : "bg-white"} flex items-start mb-3 cursor-pointer`}
     >
       <div className="h-12 w-14 rounded-full mr-3 relative">
@@ -65,12 +66,18 @@ export default function ConversationItem({
           </div>
         </div>
         <div className="flex items-center justify-between">
-          <div className="text-xs text-gray-400">{lastMessageContent}</div>
-          <div className="h-4 w-4 text-xs flex items-center justify-center text-white rounded-full bg-gradient-to-r from-[#0b72ff] to-[#1c43af] ml-auto">
-            1
+          <div
+            className={`text-xs ${countUnread > 0 ? "font-medium" : "text-gray-400 "}`}
+          >
+            {lastMessageContent}
           </div>
+          {countUnread !== 0 && (
+            <div className="h-4 w-4 text-[10px] flex items-center justify-center text-white rounded-full bg-gradient-to-r from-[#0b72ff] to-[#1c43af] ml-auto">
+              {countUnread > 99 ? "99+" : countUnread}
+            </div>
+          )}
         </div>
       </div>
-    </Link>
+    </div>
   );
 }

@@ -32,7 +32,6 @@ const AppProvider = ({ children }: { children: React.ReactNode }) => {
           userId: user.sub,
         });
       });
-      socket.on(SocketType.RESPONSE_MESSAGE, (data: any) => {});
 
       socket.on(SocketType.ONLINE_USERS, (data: any) => {
         setOnlineUserIds(data);
@@ -40,7 +39,6 @@ const AppProvider = ({ children }: { children: React.ReactNode }) => {
     }
     return () => {
       socket.off(SocketType.CONNECT);
-      socket.off(SocketType.RESPONSE_MESSAGE);
       socket.off(SocketType.ONLINE_USERS);
       socket.disconnect();
     };

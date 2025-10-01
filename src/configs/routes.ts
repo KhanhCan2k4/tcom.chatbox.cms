@@ -102,7 +102,7 @@ export const privateRoutes = [
     },
   },
   {
-    path: URLS.CONVERSATION,
+    path: URLS.CONVERSATIONS,
     element: ConversationPage,
     layout: "main",
     permissionsRequired: [],

@@ -11,6 +11,7 @@ export type TConversation = {
   type: number;
   receiver: TReceiver | null;
   isAccepted?: boolean;
+  countUnread?: number;
 };
 
 export type TReceiver = {
@@ -43,56 +44,77 @@ export type TListMessages = {
 };
 
 export class ConversationAPI {
-  static async getAllConversations(): Promise<
-    PaginatedResponse<TConversation>
-  > {
+  static async getAllConversations({
+    page = 1,
+    size = 10,
+    type = 1,
+    searchKeyword = "",
+  }: {
+    page: number;
+    size?: number;
+    type?: number;
+    searchKeyword?: string;
+  }): Promise<PaginatedResponse<TConversation>> {
     try {
       const res = await api.get(
-        `${API_END_POINTS.CONVERSATION.BATCHED}?type=1`,
+        `${API_END_POINTS.CONVERSATION.BATCHED}?page=${page}&size=${size}&type=${type}&searchKeyword=${searchKeyword}`,
       );
       return res.data;
     } catch (error) {
-      console.error("getAllConversations error:", error);
       throw error;
     }
   }
 
-  static async getPendingConversations(): Promise<
-    PaginatedResponse<TConversation>
-  > {
+  static async getPendingConversations({
+    page = 1,
+    size = 10,
+    type = 1,
+  }: {
+    page: number;
+    size?: number;
+    type?: number;
+  }): Promise<PaginatedResponse<TConversation>> {
     try {
       const res = await api.get(
-        `${API_END_POINTS.CONVERSATION.PENDDING_SUPPORT_LIST}?type=1`,
+        `${API_END_POINTS.CONVERSATION.PENDDING_SUPPORT_LIST}?page=${page}&size=${size}&type=${type}`,
       );
       return res.data;
     } catch (error) {
-      console.error("getPendingConversations error:", error);
       throw error;
     }
   }
 
-  static async getListMessages(id: string): Promise<TListMessages> {
+  static async getListMessages(params: {
+    chatId: string;
+    direction: string;
+    cursor: string;
+    size: number;
+  }): Promise<TListMessages> {
     try {
-      const res = await api.get(
-        `${API_END_POINTS.CONVERSATION.MESSAGES}?chatId=${id}`,
-      );
+      const res = await api.get(`${API_END_POINTS.CONVERSATION.MESSAGES}`, {
+        params,
+      });
       return res.data.data;
     } catch (error) {
-      console.error("getListMessages error:", error);
       throw error;
     }
   }
 
   static async joinConversation(
     conversationId: string,
+    contentMessage: string,
   ): Promise<ApiResponse<TConversation>> {
     try {
+      const payload = {
+        chatId: conversationId,
+        content: contentMessage,
+      };
       const res = await api.post(
-        `${API_END_POINTS.CONVERSATION.JOIN_SUPPORT}/${conversationId}`,
+        `${API_END_POINTS.CONVERSATION.JOIN_SUPPORT}`,
+        payload,
       );
       return res.data;
     } catch (error) {
-      console.error("joinConversation error:", error);
       throw error;
     }
   }
@@ -106,7 +128,6 @@ export class ConversationAPI {
       );
       return res.data;
     } catch (error) {
-      console.error("getDetailConversation error:", error);
       throw error;
     }
   }
@@ -116,7 +137,6 @@ export class ConversationAPI {
       await api.delete(`${API_END_POINTS.CONVERSATION.CHAT}/${conversationId}`);
       return true;
     } catch (error) {
-      console.error("removeConversation error:", error);
       return false;
     }
   }

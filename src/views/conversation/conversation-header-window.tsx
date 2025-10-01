@@ -1,14 +1,16 @@
 import { useParams } from "react-router-dom";
-import { useConversation } from "../../hooks/conversation/use-conversation";
 import { MdOutlineContactSupport, MdOutlineMailOutline } from "react-icons/md";
 import { CiClock2 } from "react-icons/ci";
 import dayjs from "dayjs";
 import { useAppProvider } from "../../providers/app-provider";
 import { avatarUrl } from "../../constants/avatar-url";
+import { useConversations } from "../../hooks/conversation/use-conversations";
 
 export default function ConversationHeaderWindow() {
   const { id } = useParams();
-  const { conversationData } = useConversation(id || null);
+  const {
+    detailQuery: { data },
+  } = useConversations({ selectedId: id });
   const { onlineUserIds } = useAppProvider();
   return (
     <div className="w-full p-3 border-b-1 border-gray-300">
@@ -22,38 +24,36 @@ export default function ConversationHeaderWindow() {
           >
             <div className="h-30 w-full bg-gradient-to-r from-violet-200 to-pink-200 relative">
               <img
-                src={`${avatarUrl}${conversationData?.receiver?.fullname}`}
+                src={`${avatarUrl}${data?.data?.receiver?.fullname}`}
                 className="w-15 h-15 object-cover rounded-full absolute top-[50%] translate-y-0.5 left-2 border-2 border-white"
               />
             </div>
             <div className="h-full w-full pt-[calc(3.75rem/2)] px-3">
               <h5 className="text-black font-medium mb-2 text-start">
-                {conversationData?.receiver?.fullname}
+                {data?.data?.receiver?.fullname}
               </h5>
               <div className="flex items-center gap-2 text-xs text-gray-400 mb-1">
                 <MdOutlineMailOutline size={20} />
-                <span>{conversationData?.receiver?.email}</span>
+                <span>{data?.data?.receiver?.email}</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-gray-400 mb-1">
                 <CiClock2 size={20} />
                 <span>
-                  {dayjs(conversationData?.receiver?.createdAt).format(
-                    "DD/MM/YYYY",
-                  )}
+                  {dayjs(data?.data?.receiver?.createdAt).format("DD/MM/YYYY")}
                 </span>
               </div>
             </div>
           </div>
         </button>
         <p className="font-medium text-xl text-black mr-2">
-          {conversationData?.title === "default"
-            ? conversationData?.receiver?.fullname
-            : conversationData?.title}
+          {data?.data?.title === "default"
+            ? data?.data?.receiver?.fullname
+            : data?.data?.title}
         </p>
       </div>
       <div className="flex items-center">
-        {conversationData?.receiver &&
-        onlineUserIds.includes(conversationData?.receiver?.id) ? (
+        {data?.data?.receiver &&
+        onlineUserIds.includes(data?.data?.receiver?.id) ? (
           <>
             <div className="w-2 h-2 rounded-full bg-green-500 mr-1"></div>
             <div className="text-xs text-gray-400">online</div>
