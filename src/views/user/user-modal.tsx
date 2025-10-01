@@ -27,93 +27,101 @@ export function UserModal({
   const [confirmPassword, setConfirmPassword] = useState("");
   const [roleId, setRoleId] = useState(newUser.roleId ?? "");
 
-  const [fullnameError, setFullnameError] = useState<string | null>(null);
-  const [emailError, setEmailError] = useState<string | null>(null);
-  const [passwordError, setPasswordError] = useState<string | null>(null);
-  const [confirmPasswordError, setConfirmPasswordError] = useState<
-    string | null
-  >(null);
-  const [roleIdError, setRoleIdError] = useState<string | null>(null);
+  const [errorFields, setErrorFields] = useState<any>({
+    fullname: null,
+    email: null,
+    password: null,
+    confirmPassword: null,
+    roleId: null,
+  });
 
-  const [fullnameTouched, setFullnameTouched] = useState(false);
-  const [emailTouched, setEmailTouched] = useState(false);
-  const [passwordTouched, setPasswordTouched] = useState(false);
-  const [confirmPasswordTouched, setConfirmPasswordTouched] = useState(false);
-  const [roleTouched, setRoleTouched] = useState(false);
+  const [touchedFields, setTouchedFields] = useState<any>({
+    fullname: false,
+    email: false,
+    password: false,
+    confirmPassword: false,
+    roleId: false,
+  });
+
+  useEffect(() => {
+    setTouchedFields({
+      fullname: false,
+      email: false,
+      password: false,
+      confirmPassword: false,
+      roleId: false,
+    });
+  }, []);
 
   useEffect(() => {
     const formHasError =
-      Boolean(fullnameError) ||
-      Boolean(emailError) ||
-      Boolean(passwordError) ||
-      Boolean(confirmPasswordError) ||
-      Boolean(roleIdError);
+      Boolean(errorFields.fullname) ||
+      Boolean(errorFields.email) ||
+      Boolean(errorFields.password) ||
+      Boolean(errorFields.confirmPassword) ||
+      Boolean(errorFields.roleId);
 
     const isValid = !formHasError;
 
     if (onValidChange) {
       onValidChange(isValid);
     }
-  }, [
-    fullnameError,
-    emailError,
-    passwordError,
-    roleIdError,
-    confirmPasswordError,
-    onValidChange,
-  ]);
+  }, [errorFields, onValidChange]);
 
   useEffect(() => {
-    const needRequired = !isEditing && (triggerValidation || fullnameTouched);
-    const err = validateValue(fullname, "text", {
+    const needRequired =
+      !isEditing && (triggerValidation || touchedFields.fullname);
+    const err = validateValue(fullname, "fullname", {
       minLength: 0,
       maxLength: 50,
       required: needRequired,
     });
-    setFullnameError(err);
+    setErrorFields((prev: any) => ({ ...prev, fullname: err }));
     if (!err) {
       setNewUser({
         ...newUser,
         fullname: fullname.trim() !== "" ? fullname : "",
       });
     }
-  }, [fullname, triggerValidation, fullnameTouched, isEditing]);
+  }, [fullname, triggerValidation, touchedFields.fullname, isEditing]);
 
   useEffect(() => {
-    const needRequired = !isEditing && (triggerValidation || emailTouched);
+    const needRequired =
+      !isEditing && (triggerValidation || touchedFields.email);
     const err = validateValue(email, "email", {
       minLength: 0,
-      maxLength: 50,
+      maxLength: 255,
       required: needRequired,
     });
-    setEmailError(err);
+    setErrorFields((prev: any) => ({ ...prev, email: err }));
     if (!err) {
       setNewUser({
         ...newUser,
         email: email.trim() !== "" ? email : "",
       });
     }
-  }, [email, triggerValidation, emailTouched, isEditing]);
+  }, [email, triggerValidation, touchedFields.email, isEditing]);
 
   useEffect(() => {
-    const needRequired = !isEditing && (triggerValidation || passwordTouched);
+    const needRequired =
+      !isEditing && (triggerValidation || touchedFields.password);
     const err = validateValue(password, "password", {
       minLength: 0,
       maxLength: 50,
       required: needRequired,
     });
-    setPasswordError(err);
+    setErrorFields((prev: any) => ({ ...prev, password: err }));
     if (!err) {
       setNewUser({
         ...newUser,
         password: password.trim() !== "" ? password : "",
       });
     }
-  }, [password, triggerValidation, passwordTouched, isEditing]);
+  }, [password, triggerValidation, touchedFields.password, isEditing]);
 
   useEffect(() => {
     const needRequired =
-      !isEditing && (triggerValidation || confirmPasswordTouched);
+      !isEditing && (triggerValidation || touchedFields.confirmPassword);
 
     const err = validateValue(confirmPassword, "password", {
       minLength: 0,
@@ -122,44 +130,48 @@ export function UserModal({
     });
 
     if (err) {
-      setConfirmPasswordError(err);
+      setErrorFields((prev: any) => ({ ...prev, confirmPassword: err }));
       return;
     }
 
     if (password === "" || confirmPassword === "") {
-      setConfirmPasswordError(null);
+      setErrorFields((prev: any) => ({ ...prev, confirmPassword: null }));
       return;
     }
 
     if (password !== confirmPassword) {
-      setConfirmPasswordError("Passwords do not match");
+      setErrorFields((prev: any) => ({
+        ...prev,
+        confirmPassword: "Passwords do not match",
+      }));
       return;
     }
 
-    setConfirmPasswordError(null);
+    setErrorFields((prev: any) => ({ ...prev, confirmPassword: null }));
   }, [
     confirmPassword,
     password,
     triggerValidation,
-    confirmPasswordTouched,
+    touchedFields.confirmPassword,
     isEditing,
   ]);
 
   useEffect(() => {
-    const needRequired = !isEditing && (triggerValidation || roleTouched);
+    const needRequired =
+      !isEditing && (triggerValidation || touchedFields.roleId);
     const err = validateValue(roleId, "text", {
       minLength: 0,
       maxLength: 50,
       required: needRequired,
     });
-    setRoleIdError(err);
+    setErrorFields((prev: any) => ({ ...prev, roleId: err }));
     if (!err) {
       setNewUser({
         ...newUser,
         roleId: roleId.trim() !== "" ? roleId : "",
       });
     }
-  }, [roleId, triggerValidation, roleTouched, isEditing]);
+  }, [roleId, triggerValidation, touchedFields.roleId, isEditing]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -169,8 +181,8 @@ export function UserModal({
         placeholder="Fullname"
         value={fullname}
         onChange={(e) => setFullname(e.target.value)}
-        onBlur={() => setFullnameTouched(true)}
-        error={fullnameError ?? undefined}
+        onBlur={() => setTouchedFields({ ...touchedFields, fullname: true })}
+        error={errorFields.fullname ?? undefined}
         isRequire={true}
       />
       <InputCustom
@@ -179,8 +191,8 @@ export function UserModal({
         placeholder="Email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        onBlur={() => setEmailTouched(true)}
-        error={emailError ?? undefined}
+        onBlur={() => setTouchedFields({ ...touchedFields, email: true })}
+        error={errorFields.email ?? undefined}
         isRequire={true}
       />
 
@@ -190,8 +202,8 @@ export function UserModal({
         placeholder="Password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
-        onBlur={() => setPasswordTouched(true)}
-        error={passwordError ?? undefined}
+        onBlur={() => setTouchedFields({ ...touchedFields, password: true })}
+        error={errorFields.password ?? undefined}
         isRequire={!isEditing}
       />
       <InputCustom
@@ -200,8 +212,10 @@ export function UserModal({
         placeholder="Confirm Password"
         value={confirmPassword}
         onChange={(e) => setConfirmPassword(e.target.value)}
-        onBlur={() => setConfirmPasswordTouched(true)}
-        error={confirmPasswordError ?? undefined}
+        onBlur={() =>
+          setTouchedFields({ ...touchedFields, confirmPassword: true })
+        }
+        error={errorFields.confirmPassword ?? undefined}
         isRequire={!isEditing}
       />
 
@@ -215,7 +229,7 @@ export function UserModal({
         onSelect={(value: string) => {
           setRoleId(value);
         }}
-        error={roleIdError ?? undefined}
+        error={errorFields.roleId ?? undefined}
         isRequired={!isEditing}
       />
     </div>

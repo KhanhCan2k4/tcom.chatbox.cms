@@ -42,7 +42,6 @@ const InputCustom: React.FC<IInputProps & { type?: string }> = ({
     if (props.onBlur) props.onBlur(e);
     const valError = validateValue(e.target.value, type as InputType, {
       minLength: 0,
-      maxLength: 100,
     });
     setInternalError(valError);
   };
@@ -61,7 +60,7 @@ const InputCustom: React.FC<IInputProps & { type?: string }> = ({
           onBlur={handleBlur}
           className={`peer w-full border border-gray-300 rounded-full          
             focus:outline-none focus:ring-2 focus:border-transparent focus:ring-gray-500
-            ${variants[variant]} ${className} ${error || internalError ? "border-red-500" : ""}`}
+            ${variants[variant]} ${className} ${error || internalError ? "border-red-500" : ""} ${type === "password" ? "pr-12" : "pr-4"}`}
           placeholder={props.placeholder || " "}
         />
         {type === "password" && (

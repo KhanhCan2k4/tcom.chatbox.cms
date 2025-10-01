@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import ButtonCustom from "./button-custom";
 import type { IModalProps } from "../../constants/interfaces";
+import { useEffect } from "react";
 
 export default function ModalCustom({
   title,
@@ -20,6 +21,15 @@ export default function ModalCustom({
     "5xl": "max-w-5xl",
   };
 
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [open, onClose]);
+
   return (
     <AnimatePresence>
       {open && (
@@ -36,10 +46,11 @@ export default function ModalCustom({
             exit={{ y: 40, opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
             className={`relative overflow-hidden bg-white rounded-2xl shadow-lg w-full ${sizeMap[size]}`}
+            onClick={(e) => e.stopPropagation()}
           >
             <div className="p-6">
               {isLoading && (
-                <div className="bg-black/7 absolute inset-0 m-0 z-20 flex items-center justify-center">
+                <div className="bg-black/10 absolute inset-0 m-0 z-20 flex items-center justify-center">
                   <div className="bg-white p-6 rounded-lg shadow-md">
                     <div className="w-8 h-8 border-3 border-t-blue-500 border-gray-300 rounded-full animate-spin"></div>
                   </div>

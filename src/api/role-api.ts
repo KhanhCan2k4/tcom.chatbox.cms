@@ -27,6 +27,15 @@ export type TRolePayload = {
   permissions: string[];
 };
 
+export async function getRolesWithoutPagination(): Promise<
+  ApiResponse<TRole[]>
+> {
+  const response = await api.get<ApiResponse<TRole[]>>(
+    API_END_POINTS.ROLE.GET_NO_PAGINATION,
+  );
+  return response.data;
+}
+
 export async function getAllRole(
   page = 1,
   size = 10,

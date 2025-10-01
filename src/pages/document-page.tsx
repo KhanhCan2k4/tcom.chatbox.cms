@@ -48,7 +48,7 @@ export default function DocumentPage() {
     5,
     "searchTitleKeyword",
   );
-  const { data } = useDocuments(page, size, keyword);
+  const { data, isLoading } = useDocuments(page, size, keyword);
   const createDocument = useCreateDocument();
   const updateDoc = useUpdateDocument();
   const { can } = useCan();
@@ -79,10 +79,14 @@ export default function DocumentPage() {
 
     try {
       let filePath = "";
-
       if (selectedServerFile) {
         filePath = selectedServerFile;
       } else if (selectedFile) {
+        if (selectedFile.size > 10 * 1024 * 1024) {
+          toast.error("File size must be less than 10MB!");
+          return;
+        }
+
         let finalName = selectedFile.name
           .replace(/[\/\\:*?<>]/g, "")
           .replaceAll(" ", "_");
@@ -150,6 +154,12 @@ export default function DocumentPage() {
         toast.error("Only PDF and DOCX files are allowed for upload!");
         return;
       }
+
+      if (file.size > 10 * 1024 * 1024) {
+        toast.error("File size must be less than 10MB!");
+        return;
+      }
+
       setSelectedFile(file);
       let finalName = file.name;
       const fnArr = finalName.split(".");
@@ -261,6 +271,7 @@ export default function DocumentPage() {
               docs={
                 (data?.data?.data as DocumentResponseData[] | undefined) ?? []
               }
+              isLoading={isLoading}
               onEdit={(doc) => {
                 setFormDocument({
                   id: doc.id,
