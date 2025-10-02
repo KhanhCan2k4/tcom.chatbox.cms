@@ -35,7 +35,6 @@ export default function UserTable({
     confirmColor?: string;
   }>({ open: false, title: "", description: "", onConfirm: () => {} });
   const { user: authUser } = useAuth();
-  console.log("authUser", authUser);
 
   const handleDeleteClick = (user: TUser) => {
     setModalProps({
@@ -112,9 +111,7 @@ export default function UserTable({
             ) : users && users.length > 0 ? (
               users.map((user, index) => {
                 const checkAuthUser = authUser.sub === user.id;
-                const checkRole =
-                  user.role.name === Role.SuperAdmin ||
-                  user.role.name === Role.User;
+                const checkRole = user.role.name === Role.SuperAdmin;
                 if (checkAuthUser) {
                   return null;
                 }

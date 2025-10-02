@@ -11,7 +11,7 @@ export default function CheckboxCustom({
 }: ICheckboxProps) {
   return (
     <>
-      <label className="inline-flex text-sm items-center justify-start cursor-pointer gap-2 w-full ">
+      <label className="inline-flex text-sm items-center justify-start cursor-pointer gap-2 w-full text-nowrap">
         <input
           type="checkbox"
           className="peer hidden "

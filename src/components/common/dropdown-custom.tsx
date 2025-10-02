@@ -84,7 +84,7 @@ export default function DropdownCustom({
         <div
           className={`${colorMap[color]} ${roundedMap[rounded]} ${checkboxSizeMap[checkboxSize]} absolute z-10 mt-1 shadow-lg cursor-pointer`}
         >
-          <div className="p-2">
+          <div className="p-2 max-h-60 overflow-y-auto">
             {checkboxItems?.map((checkboxItem) => {
               const isChecked = selectedValues.includes(checkboxItem.value);
               return (

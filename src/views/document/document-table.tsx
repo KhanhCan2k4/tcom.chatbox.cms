@@ -115,7 +115,7 @@ export default function DocumentTable({
           <tbody>
             {isLoading ? (
               <>
-                {Array.from({ length: 5 }).map((_, i) => (
+                {Array.from({ length: 10 }).map((_, i) => (
                   <tr key={i} className="border-b border-gray-200">
                     <td className="p-2 w-60 max-w-60">
                       <Skeleton width={200} height={20} />

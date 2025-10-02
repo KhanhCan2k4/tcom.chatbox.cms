@@ -26,7 +26,7 @@ export default function AdminLayout({
       name: "Messages",
       icon: <Icons.TbMessageChatbot size={20} />,
       href: URLS.MESSAGES,
-      permission: "",
+      permission: Permission.Message_Get,
     },
     {
       name: "Documents",

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TagPageCustom from "../components/common/tag-page";
 import { useGetQuatityLatesDocuments } from "../hooks/document/use-document";
 import { useAnalysisMessages } from "../hooks/message/use-message";
@@ -36,13 +36,16 @@ export default function DashBoardPage() {
     }
     setTime(MessagesAnalysisType[time]);
   };
+  useEffect(() => {
+    document.title = "Home - TCOM";
+  }, []);
 
   return (
-    <div className="flex flex-col h-screen gap-4">
+    <div className="flex flex-col h-screen gap-6">
       <TagPageCustom title="Home" />
 
-      <div className="flex flex-row gap-4">
-        <div className="w-[450px]">
+      <div className="flex flex-row gap-6">
+        <div className="w-[400px]">
           <UsersOverviewChart data={usersCountList ?? []} />
         </div>
 
@@ -51,7 +54,7 @@ export default function DashBoardPage() {
         </div>
       </div>
 
-      <div className="py-3">
+      <div className="pb-6">
         <MessagesChart
           data={analysisMessages ?? []}
           time={time}

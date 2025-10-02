@@ -106,7 +106,7 @@ export const privateRoutes = [
     path: URLS.MESSAGES,
     element: MessagePage,
     layout: "main",
-    permissionsRequired: [],
+    permissionsRequired: [Permission.Message_Get],
     children: {
       path: URLS.FORBIDDEN,
       element: Forbidden,
@@ -118,7 +118,7 @@ export const privateRoutes = [
     path: URLS.MESSAGE_DETAIL(":id"),
     element: MessagePage,
     layout: "main",
-    permissionsRequired: [],
+    permissionsRequired: [Permission.Message_Get],
     children: {
       path: URLS.FORBIDDEN,
       element: Forbidden,

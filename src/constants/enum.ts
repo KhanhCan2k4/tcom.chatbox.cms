@@ -38,6 +38,9 @@ export enum Permission {
 
   Setting_Get = "SETTING_GET",
   Setting_Update = "SETTING_UPDATE",
+
+  Message_Get = "CONVERSATION_GET",
+  Message_Update = "CONVERSATION_UPDATE",
 }
 
 export enum MessagesAnalysisType {

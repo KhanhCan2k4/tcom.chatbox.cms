@@ -43,9 +43,10 @@ export default function DocumentPage() {
     title: "",
     description: "",
   });
+  const [isProcessing, setIsProcessing] = useState(false);
   const [dragActive, setDragActive] = useState(false);
   const { page, size, searchKey, keyword, handlePageChange } = usePagination(
-    5,
+    10,
     "searchTitleKeyword",
   );
   const { data, isLoading } = useDocuments(page, size, keyword);
@@ -78,6 +79,7 @@ export default function DocumentPage() {
     if (!can(Permission.Document_Create)) return;
 
     try {
+      setIsProcessing(true);
       let filePath = "";
       if (selectedServerFile) {
         filePath = selectedServerFile;
@@ -115,7 +117,7 @@ export default function DocumentPage() {
           description: formDocument.description,
           filePath,
         };
-        createDocument.mutate(payload);
+        await createDocument.mutateAsync(payload);
       }
 
       setSelectedFile(null);
@@ -123,6 +125,8 @@ export default function DocumentPage() {
       setFormDocument({ id: "", title: "", description: "" });
     } catch (error) {
       console.error(error);
+    } finally {
+      setIsProcessing(false);
     }
   };
 
@@ -175,15 +179,18 @@ export default function DocumentPage() {
     if (formDocument.title === "") return;
 
     try {
+      setIsProcessing(true);
       const payload: Partial<TCreateDocument> = {
         title: formDocument.title,
         description: formDocument.description,
       };
 
-      updateDoc.mutate({ id: docId, payload });
+      await updateDoc.mutateAsync({ id: docId, payload });
       setFormDocument({ id: "", title: "", description: "" });
     } catch (error) {
       console.error(error);
+    } finally {
+      setIsProcessing(false);
     }
   };
 
@@ -222,7 +229,10 @@ export default function DocumentPage() {
                         <input
                           type="file"
                           hidden
-                          onChange={(e) => handleFileSelect(e.target.files)}
+                          onChange={(e) => {
+                            handleFileSelect(e.target.files);
+                            e.target.value = "";
+                          }}
                         />
                       </label>
                       <br />
@@ -317,14 +327,19 @@ export default function DocumentPage() {
             onClick: () => {
               formDocument.id ? handleUpdate(formDocument.id) : handleUpload();
             },
-            disabled: Boolean(
-              (!formDocument.id && !can(Permission.Document_Create)) ||
-                (formDocument.id && !can(Permission.Document_Update)) ||
-                !formIsValid,
-            ),
+            disabled:
+              isProcessing ||
+              Boolean(
+                (!formDocument.id && !can(Permission.Document_Create)) ||
+                  (formDocument.id && !can(Permission.Document_Update)) ||
+                  !formIsValid,
+              ),
             variant: "outline",
             size: "sm",
             color: "green",
+            icon: isProcessing ? (
+              <Icons.ImSpinner8 className="animate-spin h-4 w-4" />
+            ) : null,
           },
         ]}
       >
