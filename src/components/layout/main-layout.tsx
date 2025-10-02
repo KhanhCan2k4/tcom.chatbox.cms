@@ -5,6 +5,8 @@ import Icons from "../../constants/icons";
 import SidebarCollapsed from "../../views/sidebar-collapsed";
 import URLS from "../../constants/urls";
 import { Permission } from "../../constants/enum";
+import AppProvider from "../../providers/app-provider";
+import { CiChat1 } from "react-icons/ci";
 
 export default function AdminLayout({
   children,
@@ -39,6 +41,12 @@ export default function AdminLayout({
       permission: Permission.Role_Get,
     },
     {
+      name: "Conversations",
+      icon: <CiChat1 size={20} />,
+      href: URLS.CONVERSATIONS,
+      permission: Permission.Setting_Get,
+    },
+    {
       name: "Settings",
       icon: <Icons.BsGear size={20} />,
       href: URLS.SETTINGS,
@@ -47,49 +55,51 @@ export default function AdminLayout({
   ];
 
   return (
-    <div className="flex h-screen w-full overflow-hidden">
-      <motion.div
-        animate={{ width: isOpen ? 240 : 72 }}
-        transition={{ duration: 0.25, ease: "easeInOut" }}
-        className="h-full bg-white/70 backdrop-blur-md
+    <AppProvider>
+      <div className="flex h-screen w-full overflow-hidden">
+        <motion.div
+          animate={{ width: isOpen ? 240 : 72 }}
+          transition={{ duration: 0.25, ease: "easeInOut" }}
+          className="h-full bg-white/70 backdrop-blur-md
                    text-gray-800 
                    border-r border-gray-200 
                    flex flex-col relative shadow-lg"
-      >
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="absolute -right-4 top-0 z-20 w-10 h-10
+        >
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="absolute -right-4 top-0 z-20 w-10 h-10
              flex items-center justify-center 
              rounded-full bg-white 
              text-indigo-600  
              border border-gray-200 
              shadow-lg hover:shadow-xl
              transition-all duration-200 hover:scale-110"
-        >
-          {isOpen ? (
-            <Icons.MdKeyboardDoubleArrowLeft size={20} />
-          ) : (
-            <Icons.MdKeyboardDoubleArrowRight size={20} />
-          )}
-        </button>
-        <div className="flex-1 overflow-hidden">
-          {isOpen ? (
-            <SidebarLeft items={dataMenu} />
-          ) : (
-            <SidebarCollapsed items={dataMenu} />
-          )}
-        </div>
-      </motion.div>
+          >
+            {isOpen ? (
+              <Icons.MdKeyboardDoubleArrowLeft size={20} />
+            ) : (
+              <Icons.MdKeyboardDoubleArrowRight size={20} />
+            )}
+          </button>
+          <div className="flex-1 overflow-hidden">
+            {isOpen ? (
+              <SidebarLeft items={dataMenu} />
+            ) : (
+              <SidebarCollapsed items={dataMenu} />
+            )}
+          </div>
+        </motion.div>
 
-      <motion.div
-        layout
-        className="flex-1 overflow-y-auto 
+        <motion.div
+          layout
+          className="flex-1 overflow-y-auto 
                    bg-gray-50 
                    text-gray-900  
                    transition-colors duration-300 p-6"
-      >
-        {children}
-      </motion.div>
-    </div>
+        >
+          {children}
+        </motion.div>
+      </div>
+    </AppProvider>
   );
 }

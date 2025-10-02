@@ -1,3 +1,5 @@
+import type { Socket } from "socket.io-client";
+
 export type TButton = {
   label?: string;
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
@@ -66,4 +68,14 @@ export type TPaginationProps = {
   size: number;
   total: number;
   onPageChange: (page: number) => void;
+};
+export type TPostProps = {
+  postId: string;
+  socket: Socket;
+  author: string;
+  content: string;
+  isLast: boolean;
+  createdAt: string;
+  deletedAt?: string;
+  isLastRead?: boolean;
 };
