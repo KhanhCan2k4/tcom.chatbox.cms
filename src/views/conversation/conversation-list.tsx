@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { useConversations } from "../../hooks/conversation/use-conversations";
 import type { TConversation } from "../../api/conversation-api";
 import URLS from "../../constants/urls";
+import ConversationListSkeleton from "./skeleton/conversation-list-skeleton";
 interface ConversationListProps {
   data: any;
   isLoading: boolean;
@@ -37,6 +38,7 @@ export default function ConversationList({
     updateConversation(updateConv, IS_UPDATE_POSISION);
     navigate(`${URLS.CONVERSATIONS}/${conversation.id}`);
   };
+
   return (
     <div className="h-full w-full overflow-y-auto">
       {data?.pages &&
@@ -66,6 +68,9 @@ export default function ConversationList({
           </Fragment>
         ))}
 
+      <div className="text-center py-2 text-sm text-gray-500 z-10">
+        {isFetching && !isFetchingNextPage && <ConversationListSkeleton />}
+      </div>
       <div className="text-center py-3">
         <button
           ref={refObserver as any}
@@ -74,18 +79,26 @@ export default function ConversationList({
           className="flex items-center justify-center gap-2 mx-auto"
         >
           {isFetchingNextPage && (
-            <AiOutlineLoading3Quarters className="animate-spin" />
+            <>
+              <AiOutlineLoading3Quarters className="animate-spin" />
+              Loading...
+            </>
           )}
+
           {!isFetchingNextPage &&
             !hasNextPage &&
-            (data?.pages && data.pages.length > 0
-              ? "Nothing more to load"
-              : "Nothing conversation")}
-        </button>
-      </div>
+            data?.pages?.length > 0 &&
+            data?.pages[0].data.length > 0 && <>Nothing more to load</>}
 
-      <div className="text-center py-2 text-sm text-gray-500">
-        {isFetching && !isFetchingNextPage ? "Background Updating..." : null}
+          {!isFetchingNextPage &&
+            !isFetching &&
+            (!data?.pages ||
+              (data.pages.length === 1 && data.pages[0].data.length === 0)) && (
+              <>No conversations</>
+            )}
+
+          {!isFetchingNextPage && hasNextPage && <>Load more</>}
+        </button>
       </div>
     </div>
   );

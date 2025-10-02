@@ -9,7 +9,7 @@ import {
   type TConversation,
 } from "../../api/conversation-api";
 interface UseConversationsOptions {
-  mode?: "normal" | "pending";
+  mode?: "normal" | "pending" | "search";
   selectedId?: string;
   searchKeyword?: string;
 }
@@ -21,7 +21,11 @@ export function useConversations({
   const queryClient = useQueryClient();
 
   const queryKey =
-    mode === "pending" ? ["conversations-pending"] : ["conversations"];
+    mode === "pending"
+      ? ["conversations-pending"]
+      : mode === "search"
+        ? ["conversations-search", searchKeyword]
+        : ["conversations"];
 
   const query = useInfiniteQuery({
     queryKey,
@@ -31,10 +35,21 @@ export function useConversations({
         response = await ConversationAPI.getPendingConversations({
           page: pageParam,
         });
-      } else {
+      } else if (mode === "search") {
+        if (!searchKeyword) {
+          return {
+            data: [],
+            currentPage: 1,
+            totalPages: 1,
+          };
+        }
         response = await ConversationAPI.getAllConversations({
           page: pageParam,
           searchKeyword,
+        });
+      } else {
+        response = await ConversationAPI.getAllConversations({
+          page: pageParam,
         });
       }
       const data = response.data.data;
@@ -64,7 +79,6 @@ export function useConversations({
 
   const updateConversation = (conversation: any, isUpdatePosision = true) => {
     queryClient.setQueryData(["conversations"], (oldData: any) => {
-      console.log("oldData", oldData);
       if (!oldData) return oldData;
       return {
         ...oldData,
