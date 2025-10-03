@@ -67,7 +67,7 @@ const InputCustom: React.FC<IInputProps & { type?: string }> = ({
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className={`absolute right-3 ${
+            className={`absolute right-2 ${
               error || internalError ? "top-6" : "top-1/2"
             } -translate-y-1/2 p-2 text-gray-500 focus:outline-none cursor-pointer hover:bg-gray-200 rounded-full`}
           >

@@ -7,8 +7,8 @@ import LoginPage from "../pages/login-page";
 import RolesPage from "../pages/role-page";
 import UsersPage from "../pages/user-page";
 import SettingPage from "../pages/setting-page";
-import ConversationPage from "../pages/conversation-page";
 import DashBoardPage from "../pages/dashboard-page";
+import MessagePage from "../pages/message-page";
 
 export const publicRoutes = [
   {
@@ -102,15 +102,27 @@ export const privateRoutes = [
     },
   },
   {
-    path: URLS.CONVERSATIONS,
-    element: ConversationPage,
+    path: URLS.MESSAGES,
+    element: MessagePage,
     layout: "main",
-    permissionsRequired: [],
+    permissionsRequired: [Permission.Message_Get],
+    children: {
+      path: URLS.FORBIDDEN,
+      element: Forbidden,
+      layout: "main",
+      permissionsRequired: [],
+    },
   },
   {
-    path: URLS.CONVERSATION_DETAIL,
-    element: ConversationPage,
+    path: URLS.MESSAGE_DETAIL(":id"),
+    element: MessagePage,
     layout: "main",
-    permissionsRequired: [],
+    permissionsRequired: [Permission.Message_Get],
+    children: {
+      path: URLS.FORBIDDEN,
+      element: Forbidden,
+      layout: "main",
+      permissionsRequired: [],
+    },
   },
 ];

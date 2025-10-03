@@ -10,9 +10,9 @@ type TUserFilterProps = {
   searchValue: string;
   onSearchChange: (value: string) => void;
   selectedStatuses: string[];
-  setSelectedStatuses: (value: string[]) => void;
+  setSelectedStatuses: React.Dispatch<React.SetStateAction<string[]>>;
   selectedRoles: string[];
-  setSelectedRoles: (value: string[]) => void;
+  setSelectedRoles: React.Dispatch<React.SetStateAction<string[]>>;
   roles: TRole[];
 };
 

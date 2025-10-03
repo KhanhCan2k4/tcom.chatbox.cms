@@ -43,7 +43,7 @@ import {
   RefreshIcon,
 } from "./svgs";
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
-
+import { ImSpinner8 } from "react-icons/im";
 const Icons: any = {
   EyeIcon,
   EyeSlashIcon,
@@ -92,6 +92,7 @@ const Icons: any = {
   ChevronDownIcon,
   IoArrowBackOutline,
   RefreshIcon,
+  ImSpinner8,
 };
 
 export default Icons;

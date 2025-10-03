@@ -88,7 +88,7 @@ export default function DocumentDetailPage() {
                 <span className="font-medium">Description:</span>
               </p>
               {doc.description && doc.description.trim() ? (
-                <div className="py-3 text-sm text-gray-700 whitespace-pre-line w-full">
+                <div className="py-3 text-sm text-gray-700 whitespace-pre-wrap break-words w-full">
                   {doc.description}
                 </div>
               ) : (
