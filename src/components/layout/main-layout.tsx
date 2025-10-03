@@ -6,7 +6,6 @@ import SidebarCollapsed from "../../views/sidebar-collapsed";
 import URLS from "../../constants/urls";
 import { Permission } from "../../constants/enum";
 import AppProvider from "../../providers/app-provider";
-import { CiChat1 } from "react-icons/ci";
 
 export default function AdminLayout({
   children,
@@ -45,12 +44,6 @@ export default function AdminLayout({
       icon: <Icons.RolesIcon size={20} />,
       href: URLS.ROLES,
       permission: Permission.Role_Get,
-    },
-    {
-      name: "Conversations",
-      icon: <CiChat1 size={20} />,
-      href: URLS.CONVERSATIONS,
-      permission: Permission.Setting_Get,
     },
     {
       name: "Settings",

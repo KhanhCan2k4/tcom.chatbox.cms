@@ -7,7 +7,6 @@ import LoginPage from "../pages/login-page";
 import RolesPage from "../pages/role-page";
 import UsersPage from "../pages/user-page";
 import SettingPage from "../pages/setting-page";
-import ConversationPage from "../pages/conversation-page";
 import DashBoardPage from "../pages/dashboard-page";
 import MessagePage from "../pages/message-page";
 
@@ -125,17 +124,5 @@ export const privateRoutes = [
       layout: "main",
       permissionsRequired: [],
     },
-  },
-  {
-    path: URLS.CONVERSATIONS,
-    element: ConversationPage,
-    layout: "main",
-    permissionsRequired: [],
-  },
-  {
-    path: URLS.CONVERSATION_DETAIL,
-    element: ConversationPage,
-    layout: "main",
-    permissionsRequired: [],
   },
 ];
